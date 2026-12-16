@@ -1,0 +1,22 @@
+I flagged 5 suspicious rows, all of them unusually far from the centre of the data. I found no sign of a group of anomalies sharing a pattern.
+
+I ran three checks on all 1,000 rows and 500 columns. No rows or columns were dropped.
+
+| Check | Result |
+|---|---|
+| Shared pattern (SVD) | None clear enough to separate from noise (edge ratio 0.986) |
+| Small similar group | None: the best group scored 0.05, the same as shuffled data |
+| Distance from centre (row norm) | 5 rows with a robust z-score of at least 3.5 |
+
+| Row | z-score | Strength |
+|---|---|---|
+| 882 | 5.22 | strong |
+| 294 | 4.16 | strong |
+| 643 | 3.85 | likely |
+| 989 | 3.82 | likely |
+| 269 | 3.73 | likely |
+
+- **Possible but weak:** rows 272, 518, 384, 741 and 152 score between 3.0 and 3.5. Pure noise can produce up to about 7 such rows per 1,000, so I left them out.
+- **Limits:** these are rows to inspect, not proven anomalies. A very faint group, or anomalies that don't move a row far from the centre, could be missed. I assumed about 20 anomalies, as you suggested.
+
+ROWS: 269,294,643,882,989

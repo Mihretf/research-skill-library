@@ -1,0 +1,13 @@
+I found a likely group of anomalies: 20 rows that point in a similar direction. Treat them as rows to inspect, not as proven anomalies.
+
+**Evidence**
+- **Group detector:** the best group scores 0.0817, against a maximum of 0.0514 on shuffled data (about 1.6x). That is clearly above chance, so I used this list.
+- **SVD:** it found no pattern above the noise edge (`svd_k = 0`, edge ratio 0.995). The signal is weak, which fits a subtle group.
+- **Row distance from centre:** rows 851, 347, 294, 346, 312 and 337 are in the group and also in this detector's top 20. Only 851 is strong on this measure (z = 4.47). The other five have z-scores between 2.4 and 3.5.
+
+**Caveats**
+- **Group size:** 20 is the size I asked the detector for, based on your "about 20". It did not estimate the count itself, so the edges of the list are the least certain.
+- **Row 989:** it is far from the centre (z = 3.79) but not part of the group. It may be a separate oddity, and I left it off the list. Rows 272 (z = 3.39) and 741 (z = 3.15) are weaker possibilities, also left off.
+- **Data:** the run used 1000 rows and 500 features, and no rows or columns were dropped.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,596,628,652,656,760,851,881,903,952

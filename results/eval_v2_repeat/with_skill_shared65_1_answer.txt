@@ -1,0 +1,13 @@
+I found a group of suspicious rows that lean in the same direction. These are candidates to inspect, not proven anomalies.
+
+**Evidence**
+- **Group check:** this is the main signal. The best group scores 0.082, against a maximum of 0.051 for the same data shuffled (about 1.6 times higher). That suggests a real group.
+- **SVD check:** no shared pattern cleared the noise threshold (ratio 0.995, just below it). This is consistent with a weak group.
+- **Row-distance check:** rows 851, 347, 294, 346, 312 and 337 are flagged by both this and the group check, so I'd look at them first. Their distance scores vary, and only 851 (z = 4.47) is strong on distance alone.
+
+**Caveats**
+- **List size:** the count of 20 comes from your "about 20", not from the data. The rows near the bottom of the group list are less certain, and there could be somewhat more or fewer.
+- **Row 989:** it is unusually far from the centre (z = 3.79) but isn't part of the group, so I left it off the list. It's worth a separate look. Rows 272 (z = 3.39), 741 (3.15) and 347 (3.47, already listed) are only possible to weak outliers on distance.
+- **Data:** all 1,000 rows and 500 columns were used, with nothing dropped.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,596,628,652,656,760,851,881,903,952

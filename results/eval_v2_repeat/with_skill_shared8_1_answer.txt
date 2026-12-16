@@ -1,0 +1,14 @@
+I found a group of suspicious rows that share a pattern. The list is the 19 rows flagged by both the SVD and group detectors, out of 1,000 rows and 500 numeric features. No columns or rows were dropped.
+
+- **Group signal:** the group quality is 0.117, against a maximum of 0.051 for shuffled data (about 2.3 times higher), so it is unlikely to be chance.
+- **SVD signal:** there is one shared direction above the noise edge, but only narrowly (ratio 1.08).
+- **Also unusually far from the centre (norm):** 851 is the strongest (z = 5.3), followed by 347, 294 and 346 (z of about 3.7 to 4.2). 312, 337 and 126 are weaker (z of 3.0 to 3.3). The rest of the list rests mainly on the shared pattern.
+
+**Left out, but worth a look:**
+- **989:** flagged only by the norm check (z = 3.8). It doesn't appear to belong to the group, and could be a separate, isolated anomaly.
+- **841 and 115:** each was flagged by only one of the two group-finding detectors (SVD for 841, group for 115).
+- **272 and 741:** flagged only by the norm check, at a weak level (z of 3.1 to 3.4).
+
+These are rows to inspect, not proven anomalies. I ran the detectors assuming about 20 anomalies, as you suggested, so where the list cuts off is approximate.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

@@ -1,0 +1,14 @@
+I found only one row worth reporting, row 989, and the evidence for it is modest. I checked 1000 rows and 500 numeric columns; no rows or columns were dropped.
+
+| Check | Result |
+|---|---|
+| Shared pattern across many rows (SVD) | None cleared the noise threshold (ratio to threshold 0.986). |
+| Small group of similar rows | None. The best group scored 0.0497, and shuffled data reached 0.0508. |
+| Individual rows far from the centre | Row 989 stands out somewhat (robust z = 3.8). |
+
+- **Row 989:** flagged by the distance check only. Pure noise produces about one row this extreme or more per 1000 at z 3.5–4, so it could easily be chance. Treat it as a row to inspect, not a confirmed anomaly.
+- **Weaker possibilities, not listed:** rows 272 (z = 3.41) and 741 (z = 3.15). Pure noise can produce several rows at this level.
+
+The SVD ratio is close to 1, so a very weak shared pattern can't be ruled out. The group check didn't support one.
+
+ROWS: 989

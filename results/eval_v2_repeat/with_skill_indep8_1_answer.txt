@@ -1,0 +1,16 @@
+I found 5 suspicious rows. They are unusually far from the centre of the data, but they don't appear to share a common pattern.
+
+| Row | Robust z of row norm | Strength | Flagged by |
+|---|---|---|---|
+| 882 | 5.22 | strong | norm |
+| 294 | 4.16 | strong | norm |
+| 643 | 3.85 | likely | norm |
+| 989 | 3.82 | likely | norm |
+| 269 | 3.73 | likely | norm |
+
+- **Shared-pattern checks:** neither found anything. The SVD check found no pattern above the noise level (`svd_k` = 0, edge ratio 0.986). The group check's best score (0.05) was the same as on shuffled data (0.05), so I ignored both of their row lists.
+- **Borderline rows (not included):** 272, 518, 384, 741 and 152 have z between 3.0 and 3.5. Pure noise can produce several rows like these, so they are only possible anomalies.
+- **Confidence:** these are rows to inspect, not proven anomalies. In 1000 rows of pure noise, about one row can reach z 3.5–4, so the three "likely" rows are less certain than 882 and 294.
+- **Data:** all 1000 rows and 500 columns were used. No rows or columns were dropped.
+
+ROWS: 269,294,643,882,989

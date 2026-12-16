@@ -1,0 +1,20 @@
+I found a group of suspicious rows that share a common pattern. I've listed 20, with the last two less certain than the rest. These are rows worth inspecting, not proven anomalies.
+
+**Why the group looks real**
+- The SVD check found one shared direction above the noise edge, though only modestly (1.08x).
+- The group-similarity check is much clearer: a quality of 0.117, against at most 0.051 on shuffled data.
+
+**Rows**
+- **Strongest (18):** 36, 126, 186, 234, 264, 273, 294, 312, 337, 346, 347, 628, 656, 760, 851, 881, 903, 952. All are flagged by both SVD and the group check, and many are also unusually far from the centre.
+- **Weaker (2):** 652 and 115. They score noticeably lower than the 18, though the group check still ranks them above the remaining rows.
+
+**Left out**
+- **841:** only SVD flagged it, with a low score, and it points the opposite way from the group.
+- **989 and 272:** these are far from the centre (robust z of 3.75 and 3.35) but aren't part of the group. 989 is worth a look if you also care about one-off outliers.
+
+**Data handling**
+- Row 3 has a missing value (column `5`), so it was **not scored**. Check it separately.
+- The non-numeric column `name` and the constant column `const` were excluded.
+- That left 999 rows and 500 features. Row indices are 0-based positions in the original file.
+
+ROWS: 36,115,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

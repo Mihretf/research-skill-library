@@ -1,0 +1,14 @@
+I found one suspicious row, **989**, and the evidence for it is weak. There is no sign of a group of anomalies sharing a pattern. I checked 1000 rows and 500 numeric columns, and no rows or columns were dropped.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Shared pattern across many rows (SVD) | `svd_k = 0`, edge ratio 0.986 | Nothing clears the noise level. The ratio is close to 1, so I also relied on the group check. |
+| Small group pointing the same way | quality 0.0497, against 0.0508 for shuffled data | No better than chance, so I ignored its rows. |
+| Rows unusually far from the centre | only 989 reaches z ≥ 3.5 | Flagged by this check only. |
+
+- **Row 989 (z = 3.8):** this is "likely" by the method's cutoffs. Pure noise still produces about one such row per 1000, so it could easily be chance. Inspect it before treating it as a real anomaly.
+- **Rows 272 (z = 3.41) and 741 (z = 3.15):** these are only possible candidates. Pure noise gives several rows at this level, so I left them out of the final line.
+
+I found nothing resembling the roughly 20 anomalies you mentioned. Subtle anomalies, such as a weak shared pattern or a change in only a few columns, could still be missed by these checks.
+
+ROWS: 989

@@ -1,0 +1,11 @@
+I found a likely group of anomalous rows. The 20 listed below are suspects to inspect, not proven anomalies.
+
+- **Group detector (main evidence):** its group quality is 0.082, against 0.051 for the best group in shuffled data (about 1.6x). That indicates a real set of rows pointing in a similar direction.
+- **SVD:** it found no shared pattern above the noise edge (`svd_k = 0`, edge ratio 0.995). This does not rule out a weaker pattern like the one the group detector picked up.
+- **Higher confidence:** rows 851, 347, 294, 346, 312 and 337 were flagged by both the group and row-distance (norm) detectors. Their distance scores vary, and only 851 (z = 4.47) is strong on distance alone.
+- **Group only:** the other 14 rows in the list.
+- **Not in the list:** row 989 is far from the centre (z = 3.79) but isn't part of the group, so check it separately. Row 272 (z = 3.39) is a weaker possibility.
+
+I asked the detector for 20 rows because you said about 20 may exist. The list length comes from that setting, so it doesn't show there are exactly 20, and the lower-ranked rows are less certain. The run used all 1000 rows and 500 columns, with nothing dropped.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,596,628,652,656,760,851,881,903,952

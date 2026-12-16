@@ -1,0 +1,21 @@
+I found **19 suspicious rows**. They appear to form one group sharing a common pattern. These are rows to inspect, not proven anomalies.
+
+**Rows:** 36, 126, 186, 234, 264, 273, 294, 312, 337, 346, 347, 628, 652, 656, 760, 851, 881, 903, 952
+
+**Why these rows**
+- All 19 were flagged by both the shared-pattern (SVD) detector and the group-similarity detector.
+- The group signal is clear: its quality is 0.117, against at most 0.051 on shuffled data (about 2.3 times higher).
+- The SVD signal is weaker but agrees: one direction sits about 8% above the noise threshold.
+- 12 of the 19 also rank in the top 20 for distance from the centre: 126, 264, 294, 312, 337, 346, 347, 656, 760, 851, 881 and 952.
+
+**Borderline rows, left out of the list**
+- **989:** unusually far from the centre (robust z = 3.75) but not part of the group. It is the one I would check next.
+- **115 and 841:** each was picked by only one of the group or SVD detectors.
+
+I asked the detectors for 20 rows because you said about 20 may exist, so the exact cut-off is approximate.
+
+**Data changes before scoring**
+- I dropped the non-numeric column `name` and the constant column `const`.
+- **Row 3 was not scored** because it has a missing value (column `5`). This result says nothing about whether it is anomalous.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

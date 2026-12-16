@@ -1,0 +1,19 @@
+I found 19 suspicious rows that form one group sharing a pattern. They are candidates to inspect, not proven anomalies.
+
+**Evidence** (1000 rows × 500 numeric columns; no rows or columns were dropped):
+- **Group detector:** quality is 0.117, against a best of 0.051 on shuffled data (about 2.3x), so the group is very unlikely to be chance.
+- **SVD detector:** one shared direction is just above the noise edge (ratio 1.08). Its top rows match the group list on 19 of 20.
+- **Row distance:** 12 of the 19 are also among the 20 rows farthest from the centre. Most are only moderately far out, so this is weaker support.
+
+| Flagged by | Rows |
+|---|---|
+| SVD, group and row distance | 126, 264, 294, 312, 337, 346, 347, 656, 760, 851, 881, 952 |
+| SVD and group | 36, 186, 234, 273, 628, 652, 903 |
+
+**Left out:**
+- **Rows 841 and 115:** each made only one of the two group-pattern lists (SVD and group respectively), so they are borderline.
+- **Row 989:** it is unusually far from the centre (robust z = 3.77) but isn't part of the group. It could be a separate, one-off anomaly and is worth a look.
+
+The count of 19 partly reflects my asking each detector for its top 20, based on your estimate. The data supports that a group exists more firmly than it fixes exactly where the group ends.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

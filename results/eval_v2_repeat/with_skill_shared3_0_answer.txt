@@ -1,0 +1,14 @@
+I found one likely anomaly, row 989, and it's only moderately convincing. I checked all 1000 rows and 500 features; no rows or columns were dropped.
+
+| Check | Result |
+|---|---|
+| **Shared pattern (SVD)** | Nothing cleared the noise threshold (`svd_k` = 0, top direction at 0.986 of the threshold). |
+| **Small similar group** | No group found. The best group scored 0.0497, no better than the 0.0508 from shuffled data. |
+| **Individual outliers (distance from centre)** | Row 989 has a robust z-score of 3.8. |
+
+- **Row 989:** flagged by the distance check only. Pure noise produces a score this high in about 1 row per 1000, and this table has 1000 rows, so it could be chance. Inspect it before treating it as a real anomaly.
+- **Weaker candidates, left off the list:** rows 272 (z = 3.41) and 741 (z = 3.15) are within the range that noise alone can produce.
+
+This doesn't prove there are no other anomalies. Subtle ones, or ones confined to a few features, could be missed by these checks.
+
+ROWS: 989

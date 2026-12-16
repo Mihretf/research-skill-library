@@ -1,0 +1,20 @@
+I found one group of suspicious rows: 19 that are fairly clear, plus row 115 as a borderline 20th. These are rows to inspect, not proven anomalies.
+
+**Evidence**
+- **Group detector:** its group scores 0.117, against at most 0.051 for shuffled data, so the rows really do point the same way.
+- **SVD:** it finds one shared pattern just above the noise threshold (ratio 1.08).
+- **Agreement:** 18 rows are in the top 20 of both detectors: 36, 126, 186, 234, 264, 273, 294, 312, 337, 346, 347, 628, 652, 656, 760, 851, 881 and 903, plus 952. That makes 19.
+- **Borderline:** row 115 appears only in the group list. Its score is below the other 19 but still above the background, so it is the one I'd trust least.
+- **Left out:** row 841 appears only in the SVD list, with a low score.
+
+**Other rows to check**
+These are unusually far from the average but aren't part of the group, so I left them out: row 989 (robust z-score 3.75, likely unusual on its own) and row 272 (3.35, only possibly).
+
+**Data changes before scoring**
+- The text column `name` was dropped.
+- The constant column `const` was dropped.
+- Row 3 was not scored by the detectors because column `5` is missing. A rough separate check, with the gap filled by the column average, shows its distance from the average is typical.
+
+The list size depends partly on the expected count of about 20 that you gave.
+
+ROWS: 36,115,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952
