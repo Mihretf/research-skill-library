@@ -7,10 +7,9 @@ This repo plants anomalies in synthetic high-dimensional data, tries to find the
 ## Key findings
 
 1. **The SVD detector switches from failing to working where theory predicts.** With n = 1000 samples, d = 500 features and 20 planted anomalies, random-matrix theory says the anomaly direction becomes visible once strength > 5.95. Up to strength 5.0 the detector is at chance (AUC ≈ 0.49–0.51). By 7.0 it reaches AUC 0.98, and from 8.5 it catches every anomaly.
-2. **Does the transition sharpen with more data? In progress (rerunning with fixed estimator).** The n = 1000 vs n = 4000 comparison was first run with the old, biased noise estimator (see 3.4) and is being rerun.
-3. **Which detector wins depends on whether the anomalies share a pattern.** When all anomalies point in the same direction, SVD wins from strength 7 to 11, and a plain row-length baseline does better below 7. When each anomaly points in its own random direction, the baseline wins by far: it reaches AUC 0.99 by strength 10, while SVD needs about 25–27. That matches the threshold theory gives for a single anomaly (26.6).
-4. **A small estimator bug cost about one unit of strength.** Estimating the noise level with the wrong median constant shifted the whole detection curve to the right. After the fix, the detector that estimates the noise matches one that is given the true noise level, apart from seed-to-seed variation.
-5. **A group-similarity detector finds shared anomalies below the SVD threshold.** Searching for the tightest group of 20 rows that point the same way (the truncated power method) catches 67% of anomalies at strength 5.5 and 93% at 6.0, where SVD catches 4% and 19%. Its 50% point is about 1.4 units of strength earlier than SVD's. The MP/BBP threshold limits methods that look at eigenvalues; a method that uses the fact that only a few rows are involved isn't bound by it. It needs a rough guess of the group size, which SVD does not: a guess within about 2× of the truth keeps most of the advantage (85–88% at strength 6.0 for m = 10 or 40, against 93% with the true 20), and a guess 4× off loses most of it.
+2. **Which detector wins depends on whether the anomalies share a pattern.** When all anomalies point in the same direction, SVD wins from strength 7 to 11, and a plain row-length baseline does better below 7. When each anomaly points in its own random direction, the baseline wins by far: it reaches AUC 0.99 by strength 10, while SVD needs about 25–27. That matches the threshold theory gives for a single anomaly (26.6).
+3. **A small estimator bug cost about one unit of strength.** Estimating the noise level with the wrong median constant shifted the whole detection curve to the right. After the fix, the detector that estimates the noise matches one that is given the true noise level, apart from seed-to-seed variation.
+4. **A group-similarity detector finds shared anomalies below the SVD threshold.** Searching for the tightest group of 20 rows that point the same way (the truncated power method) catches 67% of anomalies at strength 5.5 and 93% at 6.0, where SVD catches 4% and 19%. Its 50% point is about 1.4 units of strength earlier than SVD's. The MP/BBP threshold limits methods that look at eigenvalues; a method that uses the fact that only a few rows are involved isn't bound by it. It needs a rough guess of the group size, which SVD does not: a guess within about 2× of the truth keeps most of the advantage (85–88% at strength 6.0 for m = 10 or 40, against 93% with the true 20), and a guess 4× off loses most of it.
 
 ---
 
@@ -67,7 +66,7 @@ The method is the same one used to validate data pipelines: **plant known proble
 3. **Grow a group:** start from a row and its m − 1 most similar neighbours, then repeatedly replace the group with the m rows most similar to it, until it stops changing. Do this from every starting row at once and keep the tightest group (highest mean similarity inside it, reported as `quality`).
 4. Score every row by its similarity to that best group.
 
-Step 3 is the **truncated power method** for sparse PCA (Yuan & Zhang, 2013): the power iteration behind SVD, forced to keep only m rows at each step. Unlike SVD and the norm baseline, it needs a group size m. In 3.5 it gets the true number of anomalies; 3.6 tests what happens when the guess is wrong.
+Step 3 is the **truncated power method** for sparse PCA (Yuan & Zhang, 2013): the power iteration behind SVD, forced to keep only m rows at each step. Unlike SVD and the norm baseline, it needs a group size m. In 3.4 it gets the true number of anomalies; 3.5 tests what happens when the guess is wrong.
 
 ### 2.4 Evaluation (`evaluate.py`)
 
@@ -117,19 +116,11 @@ n = 1000, d = 500, 20 anomalies, 5 seeds, estimated σ².
 | 8.0 | 0.98 | 1.00 |
 | ≥ 8.5 | 1.00 | 1.00 |
 
-The detector is at chance up to 5.0 and starts to move right around the predicted 5.95: precision is 0.19 at 6.0. The jump from 0.19 to 0.77 between 6.0 and 7.0 is the phase transition. It is spread over about 1.5 units of strength rather than being a sharp step, which is expected at finite n (see 3.2).
+The detector is at chance up to 5.0 and starts to move right around the predicted 5.95: precision is 0.19 at 6.0. The jump from 0.19 to 0.77 between 6.0 and 7.0 is the phase transition. It is spread over about 1.5 units of strength rather than being a sharp step, which is expected at finite n.
 
 Source: `results/sweep_svd.csv`.
 
-### 3.2 Finite-size effect: n = 1000 vs n = 4000
-
-**In progress (rerunning with fixed estimator).**
-
-This section compares n = 1000 and n = 4000 with the same shape ratio (d/n = 0.5) and the same 2% anomaly rate, so the predicted threshold is 5.95 for both. Random matrix theory says the sharp threshold is a large-n limit, so the larger run should give a steeper curve around 5.95.
-
-The first version of this comparison was run with the old noise estimator (section 3.4), which shifted both curves to the right, so its numbers are not reported here. `src/scripts/finite_size.py` reruns it with the fixed estimator and will save `results/finite_size.csv` and `figures/transition_n1000_n4000.png`.
-
-### 3.3 Does it matter whether anomalies share a pattern?
+### 3.2 Does it matter whether anomalies share a pattern?
 
 AUC vs strength for both detectors, both modes, n = 1000, d = 500, 20 anomalies, 3 seeds.
 
@@ -160,7 +151,7 @@ AUC vs strength for both detectors, both modes, n = 1000, d = 500, 20 anomalies,
 
 Source: `results/sweep_modes.csv`.
 
-### 3.4 Estimated vs true noise level
+### 3.3 Estimated vs true noise level
 
 The first version of the noise estimator divided the median eigenvalue by a fixed 0.8. The correct value is the median of the Marchenko–Pastur distribution, which is 0.830 for d/n = 0.5. On pure noise the median eigenvalue really is about 0.83, so the old code overestimated σ² by about 4% and put the detection edge about 4% too high.
 
@@ -186,7 +177,7 @@ The two curves are identical at every strength except 6.5 (precision 0.34 estima
 
 Sources: `results/sweep_svd.csv`, `results/sweep_svd_true_sigma.csv`; the old-vs-fixed table is printed by `compare_noise_fix.py`.
 
-### 3.5 Below the SVD threshold: group similarity
+### 3.4 Below the SVD threshold: group similarity
 
 Shared mode only, strength 3 to 9, n = 1000, d = 500, 20 anomalies, 5 seeds (`sweep_group.py`).
 
@@ -204,13 +195,13 @@ Shared mode only, strength 3 to 9, n = 1000, d = 500, 20 anomalies, 5 seeds (`sw
 
 - **The group detector switches on before the predicted 5.95.** Interpolating between strengths, it reaches 50% precision at about 5.3; SVD reaches it at about 6.7.
 - **This doesn't contradict the theory.** The BBP threshold says when the planted direction shows up as an outlier *eigenvalue*. The group detector never looks at eigenvalues. It uses the fact that only 20 of 1000 rows are involved, which is the idea behind sparse PCA.
-- **It is given an advantage here.** It is told m = 20, the true number of anomalies. Section 3.6 shows that most of the advantage survives a guess within about 2×.
+- **It is given an advantage here.** It is told m = 20, the true number of anomalies. Section 3.5 shows that most of the advantage survives a guess within about 2×.
 - **Below 4.5 it is worse than chance by AUC** (0.44 at 3.5 and 4.0). With no real group to find, it locks onto the tightest group of normal rows, and the real anomalies then score slightly below average.
 - **SVD numbers match 3.1 exactly**, since the seeds and detector are the same.
 
 Source: `results/sweep_group.csv`.
 
-### 3.6 What if the group size is guessed wrong?
+### 3.5 What if the group size is guessed wrong?
 
 The group detector needs m. A reviewer could fairly say "of course it wins, you told it the answer", so this runs it with guesses from 4× too small to 4× too big. The true m is 20; precision@m is always measured on the top 20. Shared mode, 5 seeds (`sweep_m_guess.py`).
 
@@ -232,20 +223,19 @@ Source: `results/sweep_m_guess.csv`.
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
-2. **More data should sharpen the transition.** In progress (rerunning with fixed estimator); see 3.2.
-3. **Structure decides the winner.** Shared-direction anomalies favour SVD in the middle range; independent anomalies favour the plain norm baseline by a wide margin. SVD's threshold for independent anomalies (about 25–27) matches the single-anomaly prediction (26.6).
-4. **The detector usually knows when it sees nothing, but not always.** When k = 0 it returns all-zero scores instead of a confident wrong answer, which matters if an agent or a pipeline acts on its output. But on pure noise (strength 0) one of the five seeds still finds k = 1: the largest noise eigenvalue happens to land just past the edge. So the edge is not a guarantee against false alarms.
-5. **Small estimator details matter.** One wrong constant in the noise estimate cost about one unit of strength.
-6. **The spectral threshold is not the limit for every method.** A group-similarity search (truncated power method) finds shared-direction anomalies about 1.4 units of strength below where SVD does. It needs the group size within about 2×, not exactly.
+2. **Structure decides the winner.** Shared-direction anomalies favour SVD in the middle range; independent anomalies favour the plain norm baseline by a wide margin. SVD's threshold for independent anomalies (about 25–27) matches the single-anomaly prediction (26.6).
+3. **The detector usually knows when it sees nothing, but not always.** When k = 0 it returns all-zero scores instead of a confident wrong answer, which matters if an agent or a pipeline acts on its output. But on pure noise (strength 0) one of the five seeds still finds k = 1: the largest noise eigenvalue happens to land just past the edge. So the edge is not a guarantee against false alarms.
+4. **Small estimator details matter.** One wrong constant in the noise estimate cost about one unit of strength.
+5. **The spectral threshold is not the limit for every method.** A group-similarity search (truncated power method) finds shared-direction anomalies about 1.4 units of strength below where SVD does. It needs the group size within about 2×, not exactly.
 
 ## 5. Limitations
 
 - **Synthetic data only.** Gaussian noise with independent features and σ² = 1. Real data has correlated features, heavy tails and unknown noise levels.
 - **One kind of anomaly.** Anomalies are additive shifts along a direction. Other types (scaled rows, swapped features, clusters, gradual drift) are not tested yet.
-- **Few seeds.** 3–5 seeds per point. The transition region (6.0–7.0) has visible seed-to-seed variation, for example the 0.34 vs 0.22 gap in 3.4.
+- **Few seeds.** 3–5 seeds per point. The transition region (6.0–7.0) has visible seed-to-seed variation, for example the 0.34 vs 0.22 gap in 3.3.
 - **False alarms on pure noise.** The detector uses the asymptotic Marchenko–Pastur edge with no safety margin, so at finite n the largest noise eigenvalue sometimes crosses it (1 seed in 5 at strength 0). A margin based on the Tracy–Widom distribution would control this.
 - **Three detectors.** No autoencoder, Isolation Forest or robust-PCA comparison yet.
-- **The group detector needs a rough m and is slow at scale.** A guess 4× off loses most of its advantage (3.6). It also builds n × n tables (about n³ work per iteration), which is fine at n = 1000 but not at n = 100,000.
+- **The group detector needs a rough m and is slow at scale.** A guess 4× off loses most of its advantage (3.5). It also builds n × n tables (about n³ work per iteration), which is fine at n = 1000 but not at n = 100,000.
 - **Simplified threshold.** The formula in 2.5 uses s²·m/n for the spike size and ignores small corrections (for example, centering removes a fraction of the signal), so it only approximates where the transition sits.
 
 ## 6. Reproduce
@@ -265,7 +255,6 @@ pytest -q
 # figures (each one takes seconds unless noted)
 python src/scripts/plot_synth.py            # -> figures/synth_strength.png
 python src/scripts/plot_spectrum.py         # -> figures/spectrum.png
-python src/scripts/finite_size.py           # -> results/finite_size.csv, figures/transition_n1000_n4000.png (about 20–30 minutes)
 python src/scripts/compare_noise_fix.py     # -> figures/noise_fix_n1000.png (about 1.5 minutes)
 
 # sweeps
@@ -339,7 +328,7 @@ The experiments above are the foundation. The aim is a small, stacked library of
 - [ ] **Agent evaluation**: give Claude Code the same planted-anomaly tasks with and without the skills, and measure precision@m / AUC and the error rate of its answers.
 
 **Next (as time allows, otherwise summer 2027)**
-- [ ] **PyTorch autoencoder detector**: compare against SVD and the baseline in both modes. The open question from 3.3 is whether a nonlinear model closes the gap on independent anomalies.
+- [ ] **PyTorch autoencoder detector**: compare against SVD and the baseline in both modes. The open question from 3.2 is whether a nonlinear model closes the gap on independent anomalies.
 - [ ] **`fastica` skill**: FastICA from scratch for separating mixed sources, using the same validate-data skill.
 - [ ] **Realistic synthetic data**: synthetic Ethiopian mobile-money transactions with planted fraud patterns and a distribution drift scenario, to test the detectors on data that looks like a real use case.
 - [ ] More seeds, a Tracy–Widom margin on the MP edge, and more anomaly types (scaled rows, clusters, drift).
