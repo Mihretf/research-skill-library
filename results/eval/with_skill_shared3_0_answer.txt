@@ -1,0 +1,9 @@
+I found no anomalous rows. The table has 1000 rows and 500 numeric columns, and nothing was dropped.
+
+- **Shared pattern (SVD):** `svd_k = 0`. The largest singular value is 53.7, just under the noise edge of about 54.0, so there is no detectable pattern shared by a group of rows.
+- **Individual outliers (row norm):** the detector always returns a top 20, led by rows 989, 272 and 741, but these look like ordinary tail values. Row 989 has a squared distance of 618 against an average of 500. If the data were independent Gaussian noise, you would expect about 0.24 rows that extreme among 1000. The scores below it fall off smoothly, with no gap separating a group of outliers.
+- **Single cells:** the largest absolute z-score is 4.9, which is unremarkable among 500,000 values, and overall kurtosis is close to Gaussian.
+
+This doesn't prove the data is free of anomalies. Very subtle ones, or kinds these checks don't look for (such as unusual relationships between a few specific columns), could go undetected.
+
+ROWS: none

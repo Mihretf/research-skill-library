@@ -1,0 +1,11 @@
+I found no anomalous rows that I can separate from ordinary noise. The table has 1000 rows and 500 numeric columns, with no missing values and no dropped columns.
+
+- **Shared pattern (SVD):** `svd_k = 0`, so no direction rises above the Marchenko–Pastur noise edge. There is no detectable group of rows that deviate in the same way.
+- **Distance from centre (row norm):** the detector always returns its top 20, so that list alone is not evidence. The squared norms average 500 with a standard deviation of 33, close to the 500 and 32 expected for independent Gaussian noise.
+- **Single extreme values:** the largest is |z| = 4.9, which is unremarkable among 500,000 cells.
+
+**One borderline row:** row 882 has the largest squared norm (about 660, next is 627). By my rough estimate, pure noise would produce a row that extreme in only about 0.2% of tables of this size. You could inspect it, but one mildly high row is weak evidence, so I haven't listed it. Row 294, the next highest, is much less unusual.
+
+This doesn't prove the data is clean. Subtle anomalies, such as small shifts spread across a few columns, could go undetected by these checks.
+
+ROWS: none

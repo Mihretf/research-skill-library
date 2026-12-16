@@ -1,0 +1,12 @@
+I flagged 19 rows. They all follow one shared pattern, so they are suspicious rows worth inspecting, not proven anomalies.
+
+- **SVD detector:** it found one shared direction (`svd_k = 1`), and these 19 rows load on it with the same sign. The top singular value (56.2) is only modestly above the noise edge (about 54.0), though the rows that stand out on it are clear.
+- **Where I cut the list:** SVD scores run from 108 down to 63 for the first 17 rows, then 186 scores 48 and 652 scores 28. The median row scores 0.8.
+    - Row 652 is the weakest inclusion.
+    - I left out row 841 (score 19). It sits close to the rest of the background (15 and below) and points the opposite way from the group.
+- **Row-distance check:** 12 of the 19 rows are also in its top 20: 126, 264, 294, 312, 337, 346, 347, 656, 760, 851, 881 and 952. These are the most confident.
+- **Distance-only rows:** rows such as 989 and 272 rank high on distance but not on the shared pattern. Their distances look about what you'd expect at the extreme of 1,000 ordinary rows, so I excluded them.
+
+The data has 1,000 rows and 500 numeric columns, and no columns were dropped.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

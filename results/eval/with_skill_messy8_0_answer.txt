@@ -1,0 +1,16 @@
+I found 20 suspicious rows. They all follow one shared pattern across many columns.
+
+**How they were found**
+- I ran the skill's detector (SVD with a Marchenko–Pastur noise threshold). It found one shared direction above the noise (`svd_k = 1`).
+- I then scored every row against that direction, leaving the row itself out when building it. This stops a row from inflating its own score.
+- **18 rows stand out strongly** (scores 5.8–8.3, where ordinary rows have a spread of about 1): 36, 126, 186, 234, 264, 273, 294, 312, 337, 346, 347, 628, 656, 760, 851, 881, 903, 952.
+- **2 rows are weaker but still clear:** 652 (5.0) and 115 (4.4). The next highest row scores 2.9.
+
+**Support from the second detector:** many of these rows, such as 851, 347, 346 and 294, are also among those furthest from the centre. The distance check alone separates them poorly. I left out row 989, which ranks high on distance but doesn't follow the shared pattern.
+
+**Caveats**
+- The non-numeric column `name` was ignored. Every value in it is `x`.
+- The skill's script drops rows with missing values, which here is only row 3. I checked it with the gap filled in, and it isn't anomalous.
+- These are rows to inspect, not proven anomalies.
+
+ROWS: 36,115,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

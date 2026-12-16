@@ -1,0 +1,9 @@
+I found a group of 20 anomalous rows. They look normal one at a time but are weakly correlated with each other. The file has 1000 rows and 500 features.
+
+- **Row-by-row checks:** size, largest single value, mean and kurtosis showed no convincing outlier group, and no pair of rows was strikingly similar.
+- **Hidden shared direction:** the strongest principal component (eigenvalue 3.16) is above the roughly 2.91 expected from pure noise. The next two (2.87 and 2.83) are within that limit. Scores along the first component are very heavy-tailed (kurtosis about 12.9, against about 3 for normal data).
+- **Group membership:** I scored each row by how well it aligns with the rest of the group, leaving itself out, and repeated this until the membership stopped changing. All 20 members align in the same direction.
+
+**Confidence:** 19 rows score about 5 or higher and are fairly solid. Row 115 is borderline at 4.3, with the next-closest rows at about 3.8. These scores are heuristic, not formal significance levels.
+
+ROWS: 36,115,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

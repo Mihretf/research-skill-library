@@ -1,0 +1,10 @@
+I found 20 anomalous rows. They share a weak common pattern across many of the 500 numeric columns.
+
+- **Why ordinary checks miss them:** no single value is extreme, and no row is an exact duplicate. Their overall spread is at most only slightly high.
+- **How they show up:** the first principal component is concentrated on a small group of rows, unlike the next three, and its strength (56.2) is above what 10 pure-noise simulations produced (53.2–54.0).
+- **How I picked the rows:** I scored each row on how well it matches the group's average direction, leaving the row itself out. The same 20 rows stayed selected on repeated passes.
+- **Confidence:** the scores are 4.4 or higher for the 20 and at most 2.9 for every other row. The two weakest, 115 (4.4) and 652 (4.9), are less certain than the rest. The scoring was built from this same data, so the gap probably looks somewhat cleaner than it really is.
+
+The file also has one missing value, in row 3. I filled it with the column median and did not count it as an anomaly. The `const` and `name` columns never vary, so I left them out.
+
+ROWS: 36,115,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

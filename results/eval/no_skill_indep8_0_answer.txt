@@ -1,0 +1,18 @@
+I flagged 11 rows as likely anomalies. The evidence is strong for row 882, moderate for the group and weak for any single row near the cutoff.
+
+**Data:** there are 1000 rows and 500 features with no missing values or duplicates. Pooled together, the values look like independent standard normal noise. I found no notable feature correlations.
+
+**What stands out:** a few rows have a larger overall spread than expected (standard deviation about 1.09–1.15 instead of 1.0). I measured this with each row's sum of squared values, compared against a chi-square distribution with 500 degrees of freedom.
+
+| Tail probability below | Rows observed | Rows expected by chance |
+|---|---|---|
+| 0.001 | 8 | 1 |
+| 0.005 | 11 | 5 |
+
+- **Row 882** is the clearest case, with a probability of about 2×10⁻⁶.
+- **The other rows** are milder. I cut off at a probability of about 0.003, and a few of the flagged rows are probably chance, especially 741, 152 and 773.
+- **Single extreme values** (up to about 4.9) are what you'd expect from 500,000 normal draws, so I didn't flag rows for them.
+
+If there are other anomalies with an even smaller increase in spread, this data can't reliably separate them from normal rows.
+
+ROWS: 152,269,272,294,384,518,643,741,773,882,989

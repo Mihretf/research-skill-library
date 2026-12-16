@@ -1,0 +1,9 @@
+I found a group of 18 rows that stand out together. This is a moderately confident result, and no single row is clearly anomalous on its own.
+
+- **Individually:** the data looks like independent Gaussian noise (1000 rows × 500 columns). There are no duplicates or missing values, and no extreme values or row sizes that clearly separate any rows.
+- **As a group:** these rows are unusually similar to each other. The 20 most mutually similar rows I found have an average cosine similarity of about 0.091, against 0.040–0.049 on three random datasets of the same size.
+- **Cut-off:** 18 rows stay together as I vary the group size, with scores of about 0.07 or higher. The next candidates (652, 115) drop to about 0.05, so I left them out.
+
+The rows at the lower edge, such as 186, are the least certain. I compared against only three random datasets, so this isn't a formal significance test.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,628,656,760,851,881,903,952

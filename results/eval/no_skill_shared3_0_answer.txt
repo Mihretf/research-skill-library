@@ -1,0 +1,11 @@
+I found no anomalous rows. `data/shared3.csv` has 1000 rows and 500 numeric columns, and it looks like independent standard normal noise.
+
+- **Data quality:** there are no missing values and no duplicate rows.
+- **Row size:** row 989 has the largest mean square (1.24, where typical is about 1.0). That is a little high, but the rows below it follow closely (1.21, 1.20, 1.18), so there is no separate group.
+- **Extreme values:** the largest absolute value is 4.95. That is about what you would expect from 500,000 normal draws.
+- **Structure:** the column correlation eigenvalues stay within the range expected for pure noise, roughly 0.09 to 2.9. This gives no sign of a hidden low-dimensional pattern that some rows could be breaking.
+- **Other checks:** row means, tail heaviness, counts of large values, similarity between rows and reconstruction error showed no cluster of about 20 rows standing apart.
+
+These tests can't rule out a very subtle or unusual kind of anomaly, especially one I didn't test for.
+
+ROWS: none

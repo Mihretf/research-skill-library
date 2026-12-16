@@ -1,0 +1,9 @@
+I found no rows that stand out as anomalous.
+
+- **Shared-pattern check (SVD):** `svd_k = 0`. No direction rises above the noise threshold (largest singular value 53.87, edge about 53.98), so this check flags no rows.
+- **Distance from the centre (row norm):** the detector always returns a top 20, so its list (851, 989, 347, …) isn't evidence by itself. Pure noise with 500 columns would give norms of about 22.4 with a spread of about 0.71. Your data has a median of 22.3 and a spread of 0.72.
+- **The largest norms:** the maximum is 25.27 (row 851), followed by 24.84 and 24.64. That is about what you'd expect at the far end of 1,000 random rows, with no clear gap separating a group from the rest.
+
+The table has 1,000 rows and 500 numeric columns, and no columns were dropped. This doesn't prove there are no anomalies: subtle ones, such as changes in only a few columns or a very weak shared pattern, could go undetected by these two checks. If you know something about what the anomalies should look like, I can test for that specifically.
+
+ROWS: none
