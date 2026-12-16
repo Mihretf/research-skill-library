@@ -25,6 +25,8 @@ for s in strengths:
         hits.append(labels[scores.argsort()[-m:]].sum() / m if k > 0 else 0)
         # now a FRACTION caught (0 to 1), so 20 and 80 anomalies compare fairly
     caught.append(np.mean(hits))
+    print(f"strength {s:4.1f} done ({len(caught)}/{len(strengths)}): caught {caught[-1]:.2f}", flush=True)
+    # flush=True = show the line right away instead of waiting until the script ends
 
 pred = np.sqrt(np.sqrt(d / n) * n / m)
 plt.plot(strengths, caught, "o-", label=f"measured (n={n})")

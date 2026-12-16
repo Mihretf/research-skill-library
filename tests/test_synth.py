@@ -2,9 +2,9 @@ import numpy as np
 import pytest 
 from research_skills.synth import make_data
 
-def make_test():
+def test_shapes():
     X, labels = make_data(n=100, d=50, n_anomalies=5)
-    assert X.shape(100, 50) # check if the shape is 100 rows the 50 columns
+    assert X.shape == (100, 50) # check if the shape is 100 rows the 50 columns
     assert labels.shape == (100, )
 
 def test_anomaly_count():
