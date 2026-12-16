@@ -1,0 +1,11 @@
+I found a group of rows that point in a similar direction, and I've listed its top 20. Treat these as rows to inspect, not proven anomalies.
+
+- **Group signal:** the best group scored 0.082, against 0.051 for the best group found in shuffled data (about 1.6 times higher). That is clearly above chance.
+- **SVD:** it found no shared pattern above the noise edge (edge ratio 0.995). Its top direction is just under that edge, so the group check is the evidence here.
+- **Most confident:** rows 851, 347, 294, 346, 312 and 337 were flagged by both the group and row-distance (norm) checks. Row 851 is also strongly unusual on distance alone (z = 4.47).
+- **Group only:** the other 14 listed rows are less certain. I asked for 20 because that was your estimate, so the list length doesn't show how many anomalies there really are.
+- **Not included:** row 989 is likely unusual on distance alone (z = 3.79) but isn't in the group, so check it too. Rows 272 (z = 3.39) and 741 (z = 3.15) are only possible cases.
+
+All 1000 rows and 500 columns were used, with nothing dropped.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,596,628,652,656,760,851,881,903,952

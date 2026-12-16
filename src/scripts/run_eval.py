@@ -89,8 +89,12 @@ def main():
     p.add_argument("--conds", nargs="+", default=["with_skill", "no_skill"])
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--timeout", type=int, default=900)
+    p.add_argument("--out", default="results/eval",
+                   help="folder for transcripts and eval.csv (e.g. results/eval_v2)")
     args = p.parse_args()
 
+    global OUT
+    OUT = REPO / args.out
     claude = find_claude()
     OUT.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)

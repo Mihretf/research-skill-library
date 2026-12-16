@@ -1,0 +1,21 @@
+I found a group of about 20 suspicious rows that share one pattern. These are rows to inspect, not proven anomalies.
+
+**Evidence**
+- The group detector scored 0.117, against at most 0.051 on shuffled data (about 2.3x chance).
+- The SVD check also found one shared direction above the noise threshold, though only just (edge ratio 1.08).
+
+**Confidence by row**
+- **Flagged by both the group and SVD checks (19 rows):** 36, 126, 186, 234, 264, 273, 294, 312, 337, 346, 347, 628, 652, 760, 851, 881, 903, 952 and 656. Rows 186 and especially 652 score lower than the rest.
+- **Weakest (row 115):** only the group check put it in its top 20. It scores above the background but below the others, so treat it as borderline.
+
+**Left out**
+- **Row 989:** it is unusually far from the centre (robust z = 3.75) but doesn't fit the group. It may be a separate, one-off oddity worth a look.
+- **Row 841:** it was in the SVD top 20 only, with a much weaker score than the group rows.
+
+**Data changes before scoring**
+- I dropped the non-numeric column `name` and the constant column `const`.
+- Row 3 was skipped because it has one missing value, so the detectors did not score it. None of its present values is extreme (largest is about 3 standard deviations).
+
+The count of 20 was my default, since you said "about 20", so the cutoff at the bottom of the list is the least certain part.
+
+ROWS: 36,115,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

@@ -1,0 +1,16 @@
+I found no convincing anomalies in `data/shared3.csv`. Only row 989 passes the reporting threshold, and it may well be chance.
+
+I checked all 1000 rows and 500 numeric columns. No columns or rows were dropped.
+
+| Check | Result |
+|---|---|
+| **Shared pattern (SVD)** | No pattern rose above the noise level. The strongest came close (ratio 0.986), so I also relied on the group check. |
+| **Small group pointing the same way** | No group found. The best one scored 0.0497, no higher than the 0.0508 from shuffled data. |
+| **Unusually extreme rows (distance from centre)** | **Row 989** (z = 3.8) is the only one at 3.5 or above. |
+
+- **Row 989:** it was flagged only by the distance check. Pure noise gives about one row this extreme per 1000, so treat it as worth a look, not as a proven anomaly.
+- **Weaker candidates:** rows 272 (z = 3.41) and 741 (z = 3.15) are within the range noise produces, so I left them out.
+
+These checks can miss subtle anomalies, such as odd values in only a few columns or a very weak shared pattern.
+
+ROWS: 989

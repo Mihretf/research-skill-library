@@ -1,0 +1,13 @@
+I found 19 suspicious rows that appear to form one group. They are candidates to inspect, not proven anomalies.
+
+- **Shared pattern:** the SVD detector found one direction just above the noise edge (ratio 1.08).
+- **Group check:** this is the stronger evidence. The best group scored 0.117, against at most 0.051 for shuffled data, about 2.3 times higher.
+- **Rows listed:** all 19 were flagged by both SVD and the group check. Twelve of them are also in the top 20 for distance from the centre: 126, 264, 294, 312, 337, 346, 347, 656, 760, 851, 881 and 952.
+
+**Borderline rows, left off the list:**
+- **841 and 115:** each was flagged by only one of the two group-finding detectors (SVD and group respectively).
+- **989 (z = 3.77):** it is unusually far from the centre but not part of the group, so it could be a separate one-off. Rows 294 and 346 score similarly but are already listed.
+
+The count of about 20 came from your estimate, so the edge of the group is less certain than its existence. The run used all 1000 rows and 500 columns, with nothing dropped.
+
+ROWS: 36,126,186,234,264,273,294,312,337,346,347,628,652,656,760,851,881,903,952

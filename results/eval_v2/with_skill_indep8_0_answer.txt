@@ -1,0 +1,17 @@
+I flagged 5 suspicious rows. All of them come from one detector (row distance from the centre), so treat them as rows to inspect, not proven anomalies.
+
+The data has 1000 rows and 500 numeric columns. No rows or columns were dropped.
+
+| Row | Robust z-score | Strength |
+|---|---|---|
+| 882 | 5.22 | strong |
+| 294 | 4.16 | strong |
+| 643 | 3.85 | likely |
+| 989 | 3.82 | likely |
+| 269 | 3.73 | likely |
+
+- **Possible, not included:** rows 272, 518, 384, 741 and 152 score between 3.0 and 3.5. Pure noise can produce several rows in that range.
+- **No shared pattern found:** the SVD check found nothing above the noise level (top-pattern ratio 0.986). The group check's best group (0.05) was no better than the one found in shuffled data (0.05).
+- **Limits:** you mentioned about 20 anomalies may exist, but the evidence supports only these 5. Anomalies too subtle to stand out in these three checks could still be present.
+
+ROWS: 269,294,643,882,989
