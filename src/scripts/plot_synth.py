@@ -18,4 +18,4 @@ for ax, s in zip(axes, strengths):
     ax.set_title(f"strength = {s}")
 ax.legend()
 plt.tight_layout()
-plt.savefig("synth_strength.png", dpi=150)
+plt.savefig("figures/synth_strength.png", dpi=150)

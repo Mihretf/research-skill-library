@@ -13,3 +13,9 @@ dist/
 
 # Secrets
 .env
+
+# Generated demo data (regenerate with src/scripts/make_csv.py)
+data/*.csv
+
+# Claude Code local settings (.claude/skills/ stays tracked)
+.claude/settings.local.json
