@@ -10,6 +10,7 @@ This repo plants anomalies in synthetic high-dimensional data, tries to find the
 2. **Does the transition sharpen with more data? In progress (rerunning with fixed estimator).** The n = 1000 vs n = 4000 comparison was first run with the old, biased noise estimator (see 3.4) and is being rerun.
 3. **Which detector wins depends on whether the anomalies share a pattern.** When all anomalies point in the same direction, SVD wins from strength 7 to 11, and a plain row-length baseline does better below 7. When each anomaly points in its own random direction, the baseline wins by far: it reaches AUC 0.99 by strength 10, while SVD needs about 25–27. That matches the threshold theory gives for a single anomaly (26.6).
 4. **A small estimator bug cost about one unit of strength.** Estimating the noise level with the wrong median constant shifted the whole detection curve to the right. After the fix, the detector that estimates the noise matches one that is given the true noise level, apart from seed-to-seed variation.
+5. **A group-similarity detector finds shared anomalies below the SVD threshold.** Searching for the tightest group of 20 rows that point the same way (the truncated power method) catches 67% of anomalies at strength 5.5 and 93% at 6.0, where SVD catches 4% and 19%. Its 50% point is about 1.4 units of strength earlier than SVD's. The MP/BBP threshold limits methods that look at eigenvalues; a method that uses the fact that only a few rows are involved isn't bound by it. It is told the group size, though, which SVD is not.
 
 ---
 
@@ -56,6 +57,17 @@ The method is the same one used to validate data pipelines: **plant known proble
 ### 2.3 Baseline (`norm_detect.py`)
 
 `norm_scores(X)` gives the squared length of each row after centering. It has no notion of a shared direction. It flags rows that are simply far from the center. Normal rows score about d = 500, and an anomaly adds strength² on top.
+
+### 2.3b Group-similarity detector (`group_detect.py`)
+
+`group_scores(X, m=20)` returns `(scores, quality)`. It looks for a small group of rows that point in similar directions:
+
+1. Scale every row to length 1, so it compares *directions*, not sizes.
+2. Build the n × n table of cosine similarities between rows.
+3. **Grow a group:** start from a row and its m − 1 most similar neighbours, then repeatedly replace the group with the m rows most similar to it, until it stops changing. Do this from every starting row at once and keep the tightest group (highest mean similarity inside it, reported as `quality`).
+4. Score every row by its similarity to that best group.
+
+Step 3 is the **truncated power method** for sparse PCA (Yuan & Zhang, 2013): the power iteration behind SVD, forced to keep only m rows at each step. Unlike SVD and the norm baseline, it has to be told the group size m. In the experiments below it gets the true number of anomalies, which is an advantage.
 
 ### 2.4 Evaluation (`evaluate.py`)
 
@@ -174,6 +186,30 @@ The two curves are identical at every strength except 6.5 (precision 0.34 estima
 
 Sources: `results/sweep_svd.csv`, `results/sweep_svd_true_sigma.csv`; the old-vs-fixed table is printed by `compare_noise_fix.py`.
 
+### 3.5 Below the SVD threshold: group similarity
+
+Shared mode only, strength 3 to 9, n = 1000, d = 500, 20 anomalies, 5 seeds (`sweep_group.py`).
+
+![SVD vs row norm vs group similarity, precision@m and AUC vs strength](figures/sweep_group.png)
+
+| Strength | group precision@m | SVD precision@m | norm precision@m | group AUC | SVD AUC |
+|---|---|---|---|---|---|
+| 4.0 | 0.00 | 0.02 | 0.05 | 0.44 | 0.50 |
+| 4.5 | 0.11 | 0.02 | 0.05 | 0.61 | 0.50 |
+| 5.0 | 0.19 | 0.02 | 0.08 | 0.64 | 0.51 |
+| 5.5 | **0.67** | 0.04 | 0.11 | 0.88 | 0.52 |
+| 6.0 | **0.93** | 0.19 | 0.15 | 1.00 | 0.63 |
+| 6.5 | 0.97 | 0.34 | 0.19 | 1.00 | 0.75 |
+| 7.0 | 1.00 | 0.77 | 0.22 | 1.00 | 0.98 |
+
+- **The group detector switches on before the predicted 5.95.** Interpolating between strengths, it reaches 50% precision at about 5.3; SVD reaches it at about 6.7.
+- **This doesn't contradict the theory.** The BBP threshold says when the planted direction shows up as an outlier *eigenvalue*. The group detector never looks at eigenvalues. It uses the fact that only 20 of 1000 rows are involved, which is the idea behind sparse PCA.
+- **It is given an advantage.** It is told m = 20, the true number of anomalies. How much it loses when m is guessed wrong is not tested yet.
+- **Below 4.5 it is worse than chance by AUC** (0.44 at 3.5 and 4.0). With no real group to find, it locks onto the tightest group of normal rows, and the real anomalies then score slightly below average.
+- **SVD numbers match 3.1 exactly**, since the seeds and detector are the same.
+
+Source: `results/sweep_group.csv`.
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
@@ -181,6 +217,7 @@ Sources: `results/sweep_svd.csv`, `results/sweep_svd_true_sigma.csv`; the old-vs
 3. **Structure decides the winner.** Shared-direction anomalies favour SVD in the middle range; independent anomalies favour the plain norm baseline by a wide margin. SVD's threshold for independent anomalies (about 25–27) matches the single-anomaly prediction (26.6).
 4. **The detector usually knows when it sees nothing, but not always.** When k = 0 it returns all-zero scores instead of a confident wrong answer, which matters if an agent or a pipeline acts on its output. But on pure noise (strength 0) one of the five seeds still finds k = 1: the largest noise eigenvalue happens to land just past the edge. So the edge is not a guarantee against false alarms.
 5. **Small estimator details matter.** One wrong constant in the noise estimate cost about one unit of strength.
+6. **The spectral threshold is not the limit for every method.** A group-similarity search (truncated power method) finds shared-direction anomalies about 1.4 units of strength below where SVD does, when told the group size.
 
 ## 5. Limitations
 
@@ -188,7 +225,8 @@ Sources: `results/sweep_svd.csv`, `results/sweep_svd_true_sigma.csv`; the old-vs
 - **One kind of anomaly.** Anomalies are additive shifts along a direction. Other types (scaled rows, swapped features, clusters, gradual drift) are not tested yet.
 - **Few seeds.** 3–5 seeds per point. The transition region (6.0–7.0) has visible seed-to-seed variation, for example the 0.34 vs 0.22 gap in 3.4.
 - **False alarms on pure noise.** The detector uses the asymptotic Marchenko–Pastur edge with no safety margin, so at finite n the largest noise eigenvalue sometimes crosses it (1 seed in 5 at strength 0). A margin based on the Tracy–Widom distribution would control this.
-- **Only two detectors.** No autoencoder, Isolation Forest or robust-PCA comparison yet.
+- **Three detectors.** No autoencoder, Isolation Forest or robust-PCA comparison yet.
+- **The group detector is told m and is slow at scale.** It gets the true number of anomalies, and it builds n × n tables (about n³ work per iteration), which is fine at n = 1000 but not at n = 100,000.
 - **Simplified threshold.** The formula in 2.5 uses s²·m/n for the spike size and ignores small corrections (for example, centering removes a fraction of the signal), so it only approximates where the transition sits.
 
 ## 6. Reproduce
@@ -216,6 +254,7 @@ python src/scripts/sweep.py                 # -> results/sweep_svd.csv, figures/
 python src/scripts/sweep.py --true-sigma    # -> results/sweep_svd_true_sigma.csv, figures/sweep_svd_true_sigma.png
 python src/scripts/plot_true_vs_est.py      # -> figures/sweep_true_vs_est.png (reads the two CSVs above)
 python src/scripts/sweep_modes.py           # -> results/sweep_modes.csv, figures/sweep_modes.png (about 1.5 minutes)
+python src/scripts/sweep_group.py           # -> results/sweep_group.csv, figures/sweep_group.png (about 1 minute)
 ```
 
 `pyproject.toml` has no dependency list, so `pip install -e .` on its own won't install numpy and the rest: run `requirements.txt` first. `torch` is only there for the planned autoencoder detector, which isn't written yet. If you want to skip the large download for now, install the other packages by hand.
@@ -237,10 +276,11 @@ print(k, evaluate(scores, labels))   # k = number of directions above the MP edg
 
 ## 7. Tests
 
-17 tests, all passing (`pytest -q`). They cover:
+19 tests, all passing (`pytest -q`). They cover:
 
 - **Data generator (9):** output shapes; the number of anomalies; the same seed gives the same data and different seeds give different data; only anomaly rows move as strength changes; in independent mode every anomaly moves exactly `strength` and normal rows don't move; too many anomalies, a negative strength and an unknown mode raise errors.
 - **SVD detector (3):** on pure noise it finds k = 0; at strength 10 it finds exactly one direction and at least 18 of its top 20 rows are real anomalies; scores have one entry per row and are never negative.
+- **Group detector (2):** one score per row and a quality between −1 and 1; at strength 6.0 (where SVD catches about 19%) at least 18 of its top 20 rows are real anomalies.
 - **Evaluation (5):** a perfect ranking gives precision 1 and AUC 1; a reversed ranking gives precision 0 and AUC 0; a small hand-worked example matches; labels with no anomalies raise an error; and a strength-0 sanity check. With strength 0 the labels still mark 20 "anomalies", but the data is pure noise, so the detector must score at chance (AUC 0.5). If it scored higher, the experiment would be leaking the answer key.
 
 ## 8. Repository layout
@@ -252,13 +292,15 @@ research-skills/
 │   │   ├── synth.py            # make_data: Gaussian noise + planted anomalies (shared / independent)
 │   │   ├── svd_detect.py       # svd_scores, mp_median: SVD + Marchenko–Pastur edge detector
 │   │   ├── norm_detect.py      # norm_scores: row-length baseline
+│   │   ├── group_detect.py     # group_scores: group similarity (truncated power method)
 │   │   ├── evaluate.py         # precision@m and ROC AUC
 │   │   └── ae_detect.py, ica.py, metrics.py, validate.py   # empty placeholders (roadmap)
 │   └── scripts/
 │       ├── plot_synth.py, plot_spectrum.py, plot_transition.py
 │       ├── finite_size.py, compare_noise_fix.py, plot_true_vs_est.py
-│       └── sweep.py, sweep_modes.py
-├── tests/                      # test_synth, test_svd_detect, test_evaluate (+ empty test_ae_detect, test_validate)
+│       ├── sweep.py, sweep_modes.py, sweep_group.py
+│       └── make_csv.py, run_eval.py   # agent eval: with vs without the skill
+├── tests/                      # test_synth, test_svd_detect, test_group_detect, test_evaluate (+ empty test_ae_detect, test_validate)
 ├── .claude/skills/anomaly-detection/   # first Claude Code skill: SKILL.md + detect.py (SVD + norm on any CSV)
 ├── skills/                     # anomaly-detect, validate-data, fastica: SKILL.md placeholders (roadmap)
 ├── results/                    # CSV outputs of the sweeps
@@ -288,3 +330,4 @@ The experiments above are the foundation. The aim is a small, stacked library of
 - V. A. Marchenko and L. A. Pastur, "Distribution of eigenvalues for some sets of random matrices," *Mathematics of the USSR-Sbornik*, 1967.
 - J. Baik, G. Ben Arous and S. Péché, "Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices," *Annals of Probability*, 2005.
 - F. Benaych-Georges and R. R. Nadakuditi, "The singular values and vectors of low rank perturbations of large rectangular random matrices," *Journal of Multivariate Analysis*, 2012.
+- X.-T. Yuan and T. Zhang, "Truncated power method for sparse eigenvalue problems," *Journal of Machine Learning Research*, 14:899–925, 2013.
