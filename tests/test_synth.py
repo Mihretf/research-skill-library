@@ -43,3 +43,17 @@ def test_negative_strength_raises():
 
 
     
+
+def test_bad_mode_raises():
+    with pytest.raises(ValueError):
+        make_data(mode="banana")
+
+def test_independent_rows_moved_by_strength():
+    X0, l = make_data(strength=0.0, mode="independent", seed=1)
+    X5, _ = make_data(strength=5.0, mode="independent", seed=1)
+    moved = np.linalg.norm(X5 - X0, axis=1)
+    # how far each row moved
+    assert np.allclose(moved[l == 1], 5.0)
+    # every anomaly moved exactly 5 (unit tilt x strength 5)
+    assert np.allclose(moved[l == 0], 0.0)
+    # normal rows didn't move at all
