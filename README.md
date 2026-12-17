@@ -345,6 +345,27 @@ group_isolated works on all three datasets when it knows m, and the max-isolatio
 
 All three came from looking at these three datasets, so testing them here would be circular. They are future work, to be tested on fresh datasets with predictions written down first.
 
+### 3.7 GPU check (Colab Tesla T4)
+
+The autoencoder (`ae_detect.py`) takes `device="cuda"`. [`notebooks/colab_ae_gpu.ipynb`](notebooks/colab_ae_gpu.ipynb) was run once on Google Colab (torch 2.14.1+cu130, Tesla T4) to check that the GPU gives the same answers and to time it.
+
+| run | CPU | GPU | speed-up | AUC (CPU / GPU) |
+|---|---|---|---|---|
+| n = 1000, d = 500, independent, strength 10 (50 epochs, batch 64) | 4.6 s | 3.0 s | 1.53× | 0.869 / 0.875 |
+| n = 20,000, d = 500 (10 epochs, batch 512) | 2.2 s | 1.0 s | 2.26× | 0.973 / 0.973 |
+| optdigits, GPU only | | | | – / 0.398 (p@m 0.007) |
+
+- **Same answers, up to rounding.** CPU and GPU scores correlate at 0.9987 on the n = 1000 run. The small differences come from floating-point arithmetic on the GPU, which uses different kernels and summation orders, some of them non-deterministic, so the results are not bit-for-bit identical.
+- **The speed-up grows with the size of the job,** from 1.53× to 2.26×. The larger run also uses bigger batches (512 vs 64), and these two runs can't separate data size from batch size.
+- **Optdigits matches the CPU run** (AUC 0.397, p@m 0.007 in 3.6): the autoencoder inverts there on either device.
+
+![Colab: torch version and GPU name](figures/colab/01_gpu_name.png)
+![Colab: CPU vs GPU on n = 1000](figures/colab/02_cpu_vs_gpu_small.png)
+![Colab: CPU vs GPU on n = 20,000](figures/colab/03_cpu_vs_gpu_20k.png)
+![Colab: autoencoder on optdigits on the GPU](figures/colab/04_optdigits_gpu.png)
+
+Source: [`results/colab_gpu.md`](results/colab_gpu.md) (numbers copied from the notebook output; one run each, so timings are rough).
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
