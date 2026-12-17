@@ -48,3 +48,34 @@ group <= 0.2, group_residual >= 0.8 at strength 5.5 with 2 strong normal
 directions), but only while the anomaly group stays below the MP edge. In a
 trial at strength 6.0 the group crossed the edge on one seed (k = 3), got
 projected out, and group_residual fell to 0.25.
+
+---
+
+# Predictions for group_isolated (Fix 2), written before running
+
+Written 2026-12-17, before `group_isolated_scores` existed or was run.
+Baseline: `results/real_data_v2.csv` (6 detectors, including group_residual).
+
+**Idea.** Use the same truncated power search, but score each candidate group as
+mean similarity inside the group minus mean similarity to its m nearest rows
+outside it. A normal cluster is tight but sits inside a crowd of similar rows; a
+real anomaly group should be tight and far from everyone else. Diagnosis
+(`results/group_real_diagnosis.csv`): the true anomalies are a tight group in
+optdigits (0.647) and musk (0.742) but lose to a slightly tighter normal cluster
+(0.760, 0.784). Fraud anomalies are looser (0.360 vs 0.431).
+
+## Prediction (from the tutor)
+- optdigits: helps. Its tight normal clusters sit inside crowds of similar digits.
+- musk: may tie with plain group.
+- fraud: still fails. Frauds are too loose (0.36) to form a group at all.
+
+## Extra prediction (Claude, added before the run)
+- fraud: agree it fails on p@m, but its AUC should rise from plain group's 0.11
+  toward 0.5. Plain group's AUC is far below chance because it locks onto a
+  normal cluster and scores those rows highest; if the new score stops choosing
+  that cluster, the AUC loses its systematic inversion.
+- musk: the isolation score itself is not the problem there, so if the search
+  ever reaches the anomaly group it should win clearly (p@m well above 0.5).
+  The risk is that the power iterations never converge onto the anomaly group
+  from any starting row, in which case no selection rule can pick it: then all
+  three datasets stay near p@m 0.
