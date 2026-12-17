@@ -28,3 +28,17 @@ def group_scores(X, m=20, iters=10):
     best = int(np.argmax(quality))
     scores = G @ V[best]                                   # similarity of every row to best group
     return scores, float(quality[best])
+
+
+def group_residual_scores(X, m=20, iters=10):
+    # Group search after removing the normal structure. On real data the
+    # tightest group of m rows is usually a cluster of normal rows, and those
+    # clusters live in the strong directions above the Marchenko-Pastur edge.
+    # Project those top-k directions out (svd_residual_matrix), then run
+    # group_scores on what is left. Limit: an anomaly group strong enough to
+    # cross the edge itself is projected out too, so this only helps for groups
+    # below the edge (plain svd already finds the ones above it).
+    from research_skills.svd_detect import svd_residual_matrix
+    R, k = svd_residual_matrix(X)
+    scores, quality = group_scores(R, m=m, iters=iters)
+    return scores, quality, k

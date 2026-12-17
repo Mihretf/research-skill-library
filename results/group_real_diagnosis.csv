@@ -1,0 +1,4 @@
+dataset,m,svd_k,anomaly_tightness_X,best_group_quality_X,anomaly_tightness_resid,best_group_quality_resid,anomaly_energy_in_topk
+optdigits,150,26,0.647,0.76,0.245,0.381,0.833
+musk,97,74,0.742,0.784,-0.007,0.371,0.993
+fraud,492,13,0.36,0.431,0.023,0.541,0.924

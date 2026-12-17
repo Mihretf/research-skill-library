@@ -20,3 +20,31 @@ that normal structure. Project them out, then run group on what is left.
   removes the anomaly signal along with the normal structure. The same risk
   applies wherever the anomalies are strong enough to sit above the MP edge:
   group_residual can only help for groups below the edge.
+
+## Outcome (added after the run)
+
+Source: `results/real_data.csv` and `results/group_real_diagnosis.csv`.
+
+| dataset | group p@m / AUC | group_residual p@m / AUC | prediction held? |
+|---|---|---|---|
+| optdigits | 0.00 / 0.79 | 0.013 (2 of 150) / 0.35 | technically (p@m > 0), but AUC fell from 0.79 to 0.35, so in practice no |
+| musk | 0.00 / 0.50 | 0.00 / 0.49 | tutor's no; Claude's extra prediction yes |
+| fraud | 0.002 / 0.11 | 0.020 / 0.50 | yes, stays bad |
+
+**Why Fix 1 failed.** The top-k directions are not only normal structure: 83%
+(optdigits), 99% (musk) and 92% (fraud) of the anomalies' own energy lies in
+them, so projecting them out removes the anomalies too. After the projection
+the true anomalies are no longer a group: tightness 0.245, -0.007 and 0.023,
+against 0.381, 0.371 and 0.541 for the best group the search finds.
+
+**What does point to Fix 2.** Before any projection, the anomalies in
+optdigits and musk ARE a tight group (mean cosine 0.647 and 0.742). The search
+misses them only because a cluster of normal rows is slightly tighter (0.760 and
+0.784). A score that also rewards being far from the other rows (Fix 2) attacks
+exactly that gap. In fraud the anomalies are looser (0.360 vs 0.431).
+
+**On synthetic data Fix 1 does work** (tests/test_group_detect.py: plain
+group <= 0.2, group_residual >= 0.8 at strength 5.5 with 2 strong normal
+directions), but only while the anomaly group stays below the MP edge. In a
+trial at strength 6.0 the group crossed the edge on one seed (k = 3), got
+projected out, and group_residual fell to 0.25.

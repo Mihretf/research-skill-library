@@ -31,7 +31,7 @@ def _spectrum(X, noise_median=None, sigma2=None):
         sigma2 = np.median(eig) / noise_median
     edge = sigma2 * (1 + np.sqrt(d / n))**2
     k = int(np.sum(eig > edge))
-    return Xc, U, S, k
+    return Xc, U, S, Vt, k
 
 
 def svd_scores(X, noise_median=None, sigma2=None):
@@ -40,12 +40,21 @@ def svd_scores(X, noise_median=None, sigma2=None):
     # sigma2: the noise variance, if you already know it. Real data never
     # tells you this; it's only for measuring what estimating it costs.
     n = X.shape[0]
-    _, U, S, k = _spectrum(X, noise_median, sigma2)
+    _, U, S, _, k = _spectrum(X, noise_median, sigma2)
     if k == 0:
         return np.zeros(n), 0
     proj = U[:, :k] * S[:k]
     scores = np.sum(proj**2, axis=1)
     return scores, k
+
+
+def svd_residual_matrix(X, noise_median=None, sigma2=None):
+    # The centred data with its top-k directions (those above the MP edge)
+    # removed: what is left once the "normal structure" is projected out.
+    # Returns (R, k); R has the same shape as X. With k = 0, R is just X centred.
+    Xc, U, S, Vt, k = _spectrum(X, noise_median, sigma2)
+    R = Xc - (U[:, :k] * S[:k]) @ Vt[:k]
+    return R, k
 
 
 def svd_residual_scores(X, noise_median=None, sigma2=None):
@@ -54,7 +63,5 @@ def svd_residual_scores(X, noise_median=None, sigma2=None):
     # bulk of normal rows, not the anomalies) and score each row by its squared
     # distance from that k-dimensional subspace. When k = 0 nothing is removed,
     # so this equals the squared row norm after centring (the norm baseline).
-    Xc, U, S, k = _spectrum(X, noise_median, sigma2)
-    proj = U[:, :k] * S[:k]                      # each row's part inside the top-k subspace
-    scores = np.sum(Xc**2, axis=1) - np.sum(proj**2, axis=1)
-    return np.clip(scores, 0, None), k           # clip tiny negative rounding errors
+    R, k = svd_residual_matrix(X, noise_median, sigma2)
+    return np.sum(R**2, axis=1), k

@@ -16,7 +16,7 @@
 #
 # Detectors: svd (top-k projection), svd_residual (distance from the top-k
 # subspace), norm, group (m = true anomaly count, the same advantage it gets in
-# README 3.4), ae (autoencoder reconstruction error, default settings).
+# README 3.4), group_residual (group after projecting out the top-k directions), ae (autoencoder reconstruction error, default settings).
 # Metrics: evaluate() -> precision@m with m = true anomaly count, and ROC AUC.
 #
 # Output: results/real_data.csv, figures/real_data.png
@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 from research_skills.real_data import load_adbench
 from research_skills.svd_detect import svd_scores, svd_residual_scores
 from research_skills.norm_detect import norm_scores
-from research_skills.group_detect import group_scores
+from research_skills.group_detect import group_scores, group_residual_scores
 from research_skills.ae_detect import ae_scores
 from research_skills.evaluate import evaluate
 
@@ -67,6 +67,7 @@ def main():
             "svd_residual": lambda X: svd_residual_scores(X)[0],
             "norm": norm_scores,
             "group": lambda X: group_scores(X, m=m)[0],
+            "group_residual": lambda X: group_residual_scores(X, m=m)[0],
             "ae": ae_scores,
         }
         for det, fn in detectors.items():
@@ -91,20 +92,20 @@ def plot(df, out):
     # Grouped bars: AUC per detector, grouped by dataset. Colours are the first
     # five validated categorical slots (dataviz default palette, light mode) in a
     # fixed order; values are printed above each bar in text colour.
-    dets = ["svd", "svd_residual", "norm", "group", "ae"]
-    colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+    dets = ["svd", "svd_residual", "norm", "group", "group_residual", "ae"]
+    colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
     datasets = list(dict.fromkeys(df["dataset"]))
-    width = 0.16
+    width = 0.13
     x = np.arange(len(datasets))
-    fig, ax = plt.subplots(figsize=(9, 4.5))
+    fig, ax = plt.subplots(figsize=(11, 4.8))
     for i, (det, c) in enumerate(zip(dets, colors)):
         vals = [df.query("dataset == @d and detector == @det")["auc"].iloc[0] for d in datasets]
-        pos = x + (i - 2) * width
+        pos = x + (i - (len(dets) - 1) / 2) * width
         ax.bar(pos, vals, width, color=c, label=det, edgecolor="white", linewidth=2)
         for p, v in zip(pos, vals):
             ax.text(p, v + 0.01, f"{v:.2f}", ha="center", va="bottom", fontsize=7, color="#333333")
     ax.axhline(0.5, color="#9c9c9c", linewidth=1, linestyle="--")
-    ax.text(x[-1] + 0.45, 0.51, "chance", fontsize=8, color="#666666", ha="right")
+    ax.text(x[0] - 0.48, 0.51, "chance", fontsize=8, color="#666666", ha="left")
     ax.set_xticks(x, [f"{d}\n(n={df.query('dataset == @d')['n'].iloc[0]})" for d in datasets])
     ax.set_ylim(0, 1.08)
     ax.set_ylabel("ROC AUC")
@@ -112,7 +113,7 @@ def plot(df, out):
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#e5e5e5", linewidth=0.8)
     ax.set_axisbelow(True)
-    ax.legend(ncol=5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.15))
+    ax.legend(ncol=len(dets), frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.15))
     fig.tight_layout()
     out.parent.mkdir(exist_ok=True)
     fig.savefig(out, dpi=150)
