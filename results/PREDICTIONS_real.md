@@ -103,3 +103,29 @@ normal rows is enough for the isolation score.
   the advantage (README 3.5); on real data it does not. So the honest claim is:
   "with the right group size, choosing groups by isolation instead of tightness
   finds the anomalies in all three datasets". Without a good m it is not usable yet.
+
+---
+
+# Predictions for pick_m (choosing m without labels), written before running
+
+Written 2026-12-17, before `pick_m` existed or was run.
+
+**Method.** Run group_isolated for each m in the grid
+10, 15, 20, 30, 50, 75, 100, 150, 200 and keep the m with the highest isolation
+score. Labels are never used to choose. Report the chosen m and p@(true m) / AUC.
+
+**Why it could work.** Too small an m: the nearest rows outside the group are the
+rest of the anomalies, so isolation drops. Too large: normal rows get pulled into
+the group, so the within-group similarity drops. Isolation should peak near the true m.
+
+**Prediction (Claude).**
+- musk (true m 97): works. Any m from about 48 to 97 already gave p@m 1.00, so
+  even a wrong pick inside that range is fine. Expect p@97 >= 0.9.
+- optdigits (true m 150): the risky one. A 2x wrong m gave p@m 0.00 in both
+  directions, and the isolation at m = 300 (0.242) was higher than at m = 75
+  (0.189) even though m = 300 found nothing, so isolation does not obviously
+  peak at the truth here. Expect a coin flip: either about 150 is chosen and
+  p@150 is near 0.99, or a wrong m is chosen and p@150 is near 0.
+- fraud (true m 492): the true m is OUTSIDE the grid (largest is 200), so the
+  best possible pick is 200 (0.4x). At 0.5x (m = 246), p@492 was 0.835, so expect
+  200 to be chosen and p@492 to be somewhat lower, roughly 0.6-0.8.
