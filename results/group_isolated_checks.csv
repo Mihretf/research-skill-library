@@ -1,0 +1,9 @@
+check,dataset,fraud_seed,m_true,m_used,precision_at_m,auc,isolation,within
+m_guess,optdigits,,150,75,0.0,0.436,0.189,0.738
+m_guess,optdigits,,150,300,0.0,0.119,0.242,0.575
+m_guess,musk,,97,48,1.0,1.0,0.153,0.863
+m_guess,musk,,97,194,0.0,0.499,0.16,0.695
+m_guess,fraud,0.0,492,246,0.835,0.958,0.444,0.756
+m_guess,fraud,0.0,492,984,0.002,0.09,0.158,0.3
+fraud_subsample,fraud,1.0,492,492,0.866,0.976,0.42,0.395
+fraud_subsample,fraud,2.0,492,492,0.864,0.974,0.426,0.399

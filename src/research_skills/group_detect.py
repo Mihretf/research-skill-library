@@ -1,9 +1,11 @@
 import numpy as np
 
 
-def group_scores(X, m=20, iters=10):
-    # Find the tightest group of m rows that point in similar directions, then
-    # score every row by how similar it is to that group.
+def _candidate_groups(X, m, iters):
+    # The search shared by group_scores and group_isolated_scores. Returns the
+    # cosine matrix G (diagonal zeroed), the n candidate groups V (one 0/1 row
+    # per starting row) and S = V @ G (S[c, j] = summed similarity of row j to
+    # the members of group c).
     # Step 3 below is the truncated power method (Yuan & Zhang, 2013): SVD's
     # power iteration, forced to stay inside a group of m rows.
     Xc = X - X.mean(axis=0)
@@ -24,10 +26,36 @@ def group_scores(X, m=20, iters=10):
         V = np.zeros((n, n))
         V[rows, top] = 1.0
 
-    quality = ((V @ G) * V).sum(axis=1) / (m * (m - 1))    # mean similarity inside each group
+    return G, V, V @ G
+
+
+def group_scores(X, m=20, iters=10):
+    # Find the tightest group of m rows that point in similar directions, then
+    # score every row by how similar it is to that group.
+    G, V, S = _candidate_groups(X, m, iters)
+    quality = (S * V).sum(axis=1) / (m * (m - 1))          # mean similarity inside each group
     best = int(np.argmax(quality))
     scores = G @ V[best]                                   # similarity of every row to best group
     return scores, float(quality[best])
+
+
+def group_isolated_scores(X, m=20, iters=10):
+    # Same search, different winner. On real data the tightest group is often a
+    # cluster of normal rows, but such a cluster sits inside a crowd of similar
+    # rows; a real anomaly group should be tight AND far from everyone else. So
+    # each candidate group is scored as
+    #     isolation = mean similarity inside the group
+    #               - mean similarity of its m nearest rows outside the group to it
+    # and the group with the highest isolation wins.
+    # Returns (scores, isolation, within) for the winning group.
+    G, V, S = _candidate_groups(X, m, iters)
+    within = (S * V).sum(axis=1) / (m * (m - 1))
+    outside = np.where(V > 0, -np.inf, S / m)              # each outside row's mean similarity to the group
+    nearest = np.partition(outside, -m, axis=1)[:, -m:]    # the m closest outside rows
+    isolation = within - nearest.mean(axis=1)
+    best = int(np.argmax(isolation))
+    scores = G @ V[best]
+    return scores, float(isolation[best]), float(within[best])
 
 
 def group_residual_scores(X, m=20, iters=10):

@@ -38,3 +38,29 @@ def test_group_residual_beats_group_with_normal_structure():
     assert k == 2                      # only the normal structure is above the edge
     assert plain <= 0.2
     assert resid >= 0.8
+
+
+def test_group_isolated_beats_group_when_normal_clusters_are_tighter():
+    # Mirrors the real-data diagnosis (results/group_real_diagnosis.csv): the
+    # anomalies are a tight group, but big clusters of normal rows are a little
+    # tighter. Plain group picks a normal cluster; the isolation score should
+    # pick the anomalies, because a normal cluster sits in a crowd of similar rows.
+    from research_skills.group_detect import group_isolated_scores
+    from research_skills.evaluate import evaluate
+    rng = np.random.default_rng(1)
+    n, d, m = 1000, 100, 20
+    C = rng.standard_normal((4, d))
+    C /= np.linalg.norm(C, axis=1, keepdims=True)              # 3 normal centres + 1 anomaly centre
+    X = rng.standard_normal((n, d))
+    labels = np.zeros(n, dtype=int)
+    idx = rng.choice(n, m, replace=False)
+    labels[idx] = 1
+    normal = np.flatnonzero(labels == 0)
+    X[normal] += 1.5 * np.sqrt(d) * C[rng.integers(0, 3, len(normal))]
+    X[idx] += 1.2 * np.sqrt(d) * C[3]
+
+    plain, plain_q = group_scores(X, m=m)
+    iso, _, within = group_isolated_scores(X, m=m)
+    assert evaluate(plain, labels)["precision_at_m"] <= 0.1
+    assert evaluate(iso, labels)["precision_at_m"] >= 0.9
+    assert within < plain_q            # the anomalies really are the looser group

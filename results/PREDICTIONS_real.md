@@ -79,3 +79,27 @@ optdigits (0.647) and musk (0.742) but lose to a slightly tighter normal cluster
   The risk is that the power iterations never converge onto the anomaly group
   from any starting row, in which case no selection rule can pick it: then all
   three datasets stay near p@m 0.
+
+## Outcome for group_isolated (added after the run)
+
+Sources: `results/real_data.csv` (7 detectors) and `results/group_isolated_checks.csv`.
+
+| dataset | group p@m / AUC | group_isolated p@m / AUC | best other detector p@m | prediction held? |
+|---|---|---|---|---|
+| optdigits | 0.00 / 0.79 | **0.99 / 1.00** | 0.01 (ae, group_residual) | tutor: yes, helps |
+| musk | 0.00 / 0.50 | **1.00 / 1.00** | 0.99 (norm) | tutor "may tie": it beat plain group outright and ties norm/svd; Claude's "well above 0.5": yes |
+| fraud | 0.002 / 0.11 | **0.87 / 0.97** | 0.69 (svd) | **no, both predictions wrong**: it did not fail, and it beats every other detector |
+
+Fraud's anomalies are loose by mean cosine (0.36), but loose and far from the
+normal rows is enough for the isolation score.
+
+**Robustness checks (important for how this is reported):**
+- Fraud subsample: other draws of the 5,000 normal rows give p@m 0.866 (seed 1)
+  and 0.864 (seed 2), so the fraud result is not a lucky sample.
+- **It depends heavily on knowing m.** run_real.py gives it the true anomaly
+  count. Guessing 2x too high fails everywhere (p@m 0.00 optdigits, 0.00 musk,
+  0.002 fraud). Guessing 2x too low still works on musk (1.00) and fraud (0.835)
+  but fails on optdigits (0.00). On synthetic data a guess within 2x kept most of
+  the advantage (README 3.5); on real data it does not. So the honest claim is:
+  "with the right group size, choosing groups by isolation instead of tightness
+  finds the anomalies in all three datasets". Without a good m it is not usable yet.

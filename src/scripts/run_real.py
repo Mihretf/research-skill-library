@@ -16,7 +16,8 @@
 #
 # Detectors: svd (top-k projection), svd_residual (distance from the top-k
 # subspace), norm, group (m = true anomaly count, the same advantage it gets in
-# README 3.4), group_residual (group after projecting out the top-k directions), ae (autoencoder reconstruction error, default settings).
+# README 3.4), group_residual (group after projecting out the top-k directions),
+# group_isolated (group chosen by tightness minus closeness to outside rows), ae (autoencoder reconstruction error, default settings).
 # Metrics: evaluate() -> precision@m with m = true anomaly count, and ROC AUC.
 #
 # Output: results/real_data.csv, figures/real_data.png
@@ -30,7 +31,7 @@ import matplotlib.pyplot as plt
 from research_skills.real_data import load_adbench
 from research_skills.svd_detect import svd_scores, svd_residual_scores
 from research_skills.norm_detect import norm_scores
-from research_skills.group_detect import group_scores, group_residual_scores
+from research_skills.group_detect import group_scores, group_residual_scores, group_isolated_scores
 from research_skills.ae_detect import ae_scores
 from research_skills.evaluate import evaluate
 
@@ -68,6 +69,7 @@ def main():
             "norm": norm_scores,
             "group": lambda X: group_scores(X, m=m)[0],
             "group_residual": lambda X: group_residual_scores(X, m=m)[0],
+            "group_isolated": lambda X: group_isolated_scores(X, m=m)[0],
             "ae": ae_scores,
         }
         for det, fn in detectors.items():
@@ -92,12 +94,12 @@ def plot(df, out):
     # Grouped bars: AUC per detector, grouped by dataset. Colours are the first
     # five validated categorical slots (dataviz default palette, light mode) in a
     # fixed order; values are printed above each bar in text colour.
-    dets = ["svd", "svd_residual", "norm", "group", "group_residual", "ae"]
-    colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
+    dets = ["svd", "svd_residual", "norm", "group", "group_residual", "group_isolated", "ae"]
+    colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#6a4ce2", "#008a17"]  # ae keeps its v2 colour
     datasets = list(dict.fromkeys(df["dataset"]))
-    width = 0.13
+    width = 0.115
     x = np.arange(len(datasets))
-    fig, ax = plt.subplots(figsize=(11, 4.8))
+    fig, ax = plt.subplots(figsize=(12, 4.8))
     for i, (det, c) in enumerate(zip(dets, colors)):
         vals = [df.query("dataset == @d and detector == @det")["auc"].iloc[0] for d in datasets]
         pos = x + (i - (len(dets) - 1) / 2) * width
