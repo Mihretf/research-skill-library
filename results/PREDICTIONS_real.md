@@ -129,3 +129,35 @@ the group, so the within-group similarity drops. Isolation should peak near the 
 - fraud (true m 492): the true m is OUTSIDE the grid (largest is 200), so the
   best possible pick is 200 (0.4x). At 0.5x (m = 246), p@492 was 0.835, so expect
   200 to be chosen and p@492 to be somewhat lower, roughly 0.6-0.8.
+
+## Outcome for pick_m (added after the run)
+
+Source: `results/group_isolated_auto_m.csv` (isolation score for every m tried).
+
+| dataset | true m | chosen m | p@true m / AUC | prediction held? |
+|---|---|---|---|---|
+| musk | 97 | 100 | **1.00 / 1.00** | yes |
+| optdigits | 150 | 10 | 0.00 / 0.42 | the "wrong m" side of the coin flip |
+| fraud | 492 | 50 | 0.06 / 0.46 | **no**: expected 200 to be chosen and p@492 of 0.6-0.8 |
+
+Isolation by m:
+
+| m | 10 | 15 | 20 | 30 | 50 | 75 | 100 | 150 | 200 |
+|---|---|---|---|---|---|---|---|---|---|
+| optdigits | **0.578** | 0.310 | 0.264 | 0.196 | 0.193 | 0.189 | 0.243 | 0.307 | 0.229 |
+| musk | 0.150 | 0.217 | 0.174 | 0.136 | 0.184 | 0.503 | **0.557** | 0.201 | 0.159 |
+| fraud | 0.276 | 0.246 | 0.218 | 0.282 | **0.315** | 0.250 | 0.230 | 0.216 | 0.295 |
+
+**What it shows.**
+- Musk has one clear peak at the true size (0.50-0.56 at m = 75-100, against 0.14-0.22 elsewhere), and picking the maximum works.
+- Optdigits has a local peak at exactly the true m = 150 (0.307), but a group of
+  10 rows is far more isolated (0.578) and wins. Small groups can be very isolated
+  just by being small (for example a handful of near-identical rows), so the raw
+  score is biased toward small m.
+- Fraud has no clear peak (0.22-0.32 everywhere), and its true m is outside the grid.
+
+**So "pick the highest isolation" chooses m on 1 of 3 datasets.** The
+small-m bias suggests fixes (a minimum m, comparing each m's isolation with the
+same m on column-shuffled data, or taking the largest local peak), but these
+ideas come from seeing this result, so any of them must be tested on data not
+used to invent it, or with predictions written first, before it counts.
