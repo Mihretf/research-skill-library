@@ -19,3 +19,6 @@ data/*.csv
 
 # Claude Code local settings (.claude/skills/ stays tracked)
 .claude/settings.local.json
+
+# Downloaded ADBench benchmarks (re-download with research_skills.real_data.load_adbench)
+data/real/
