@@ -70,3 +70,20 @@ def group_residual_scores(X, m=20, iters=10):
     R, k = svd_residual_matrix(X)
     scores, quality = group_scores(R, m=m, iters=iters)
     return scores, quality, k
+
+
+M_GRID = (10, 15, 20, 30, 50, 75, 100, 150, 200)
+
+
+def pick_m(X, grid=M_GRID, iters=10):
+    # Choose the group size without labels: run group_isolated_scores for every
+    # m in the grid and keep the m whose winning group has the highest isolation.
+    # Idea: too small an m leaves the rest of the anomalies as the "nearest
+    # outside rows" (low isolation); too large pulls normal rows into the group
+    # (low within-group similarity). Sizes >= the number of rows are skipped.
+    # Returns (scores for the chosen m, chosen m, {m: isolation} for every m tried).
+    results = {m: group_isolated_scores(X, m=m, iters=iters)
+               for m in grid if m < X.shape[0]}
+    isolation = {m: r[1] for m, r in results.items()}
+    best = max(isolation, key=isolation.get)
+    return results[best][0], best, isolation
