@@ -10,6 +10,8 @@ This repo plants anomalies in synthetic high-dimensional data, tries to find the
 2. **Which detector wins depends on whether the anomalies share a pattern.** When all anomalies point in the same direction, SVD wins from strength 7 to 11, and a plain row-length baseline does better below 7. When each anomaly points in its own random direction, the baseline wins by far: it reaches AUC 0.99 by strength 10, while SVD needs about 25–27. That matches the threshold theory gives for a single anomaly (26.6).
 3. **A small estimator bug cost about one unit of strength.** Estimating the noise level with the wrong median constant shifted the whole detection curve to the right. After the fix, the detector that estimates the noise matches one that is given the true noise level, apart from seed-to-seed variation.
 4. **A group-similarity detector finds shared anomalies below the SVD threshold.** Searching for the tightest group of 20 rows that point the same way (the truncated power method) catches 67% of anomalies at strength 5.5 and 93% at 6.0, where SVD catches 4% and 19%. Its 50% point is about 1.4 units of strength earlier than SVD's. The MP/BBP threshold limits methods that look at eigenvalues; a method that uses the fact that only a few rows are involved isn't bound by it. It needs a rough guess of the group size, which SVD does not: a guess within about 2× of the truth keeps most of the advantage (85–88% at strength 6.0 for m = 10 or 40, against 93% with the true 20), and a guess 4× off loses most of it.
+5. **On real data, tightness alone picks the wrong group.** On three ADBench datasets plain group finds no anomalies (p@m ≤ 0.002), because clusters of normal rows are slightly tighter than the anomalies (0.760 vs 0.647 on optdigits, 0.784 vs 0.742 on musk). Choosing the group by *isolation* instead (tight and far from the other rows) gives p@m 0.99, 1.00 and 0.87 (optdigits, musk, fraud), against 0.01, 0.99 and 0.69 for the best other detector. Plain norm and SVD remain strong baselines on musk and fraud (section 3.6).
+6. **But it needs the group size, and choosing it without labels is unsolved.** Overestimating m by 2× drops the isolation detector to about 0 on all three datasets. Picking the m with the highest isolation chooses the right size only on musk, because small groups look isolated just by being small. Most of the predictions written before these real-data steps were wrong ([`results/PREDICTIONS_real.md`](results/PREDICTIONS_real.md)).
 
 ---
 
@@ -220,6 +222,129 @@ The group detector needs m. A reviewer could fairly say "of course it wins, you 
 
 Source: `results/sweep_m_guess.csv`.
 
+### 3.6 Real data (ADBench)
+
+Everything above uses synthetic data, where the anomalies are the only structure. This section runs the same detectors, unchanged, on three real anomaly-detection benchmarks from ADBench (Han et al., 2022). No new detector settings were tuned on this data. Code: `real_data.py` (download and cache), `run_real.py` (all detectors).
+
+#### Data
+
+| dataset | rows × features used | anomalies |
+|---|---|---|
+| optdigits | 5216 × 62 | 150 (2.9%) |
+| musk | 3062 × 166 | 97 (3.2%) |
+| fraud (subsample) | 5492 × 29 | 492 (9.0%) |
+
+- **Fraud is a subsample:** all 492 frauds plus 5,000 normal rows drawn at random (numpy `default_rng(0)`, without replacement) from the 284,807 rows. The group detectors build n × n tables, so the full set is too big for them. This raises the anomaly rate from 0.17% to 9.0%.
+- **Preprocessing, the same for every detector:** drop constant columns (optdigits goes from 64 to 62), then standardise each column to mean 0 and sd 1.
+- **Scoring:** precision@m at the true anomaly count, and AUC. The group detectors are given m = the true count, the same advantage they had in 3.4.
+
+#### Predictions vs outcomes
+
+Before each step after the first run, predictions were written down and committed. They are kept in [`results/PREDICTIONS_real.md`](results/PREDICTIONS_real.md), together with the outcomes. **Most were wrong:** only 3 of the 9 held cleanly, and the biggest surprise, group_isolated working on fraud, went against both predictions made for it.
+
+| step | dataset | prediction | outcome |
+|---|---|---|---|
+| group_residual | optdigits | helps (p@m above 0) | 0.013, with AUC falling from 0.79 to 0.35: held only on paper |
+| | musk | above 0.5 (a second prediction: it may not help) | 0.00: first wrong, second right |
+| | fraud | stays bad | 0.02: held |
+| group_isolated | optdigits | helps | 0.99: held |
+| | musk | may tie with plain group | 1.00 against plain group's 0.00: better than predicted |
+| | fraud | still fails | 0.87: **wrong** |
+| auto-m | musk | works | 1.00: held |
+| | optdigits | coin flip | wrong m chosen, 0.00 |
+| | fraud | picks m = 200, p@m 0.6–0.8 | picks m = 50, 0.06: **wrong** |
+
+#### Run v1: five detectors
+
+![First real-data run: AUC of five detectors on optdigits, musk and fraud](figures/real_data_v1.png)
+
+| dataset | svd | svd_residual | norm | group | ae |
+|---|---|---|---|---|---|
+| optdigits | 0.00 / 0.51 | 0.00 / 0.47 | 0.00 / 0.51 | 0.00 / 0.79 | 0.01 / **0.40** |
+| musk | 0.98 / 1.00 | 0.80 / 0.98 | **0.99 / 1.00** | 0.00 / 0.50 | 0.26 / 0.89 |
+| fraud | **0.69 / 0.93** | 0.38 / 0.75 | 0.67 / 0.92 | 0.00 / **0.11** | 0.31 / 0.78 |
+
+*precision@m / AUC.*
+
+- **Plain norm and SVD are strong baselines on musk and fraud** (p@m 0.98–0.99 and 0.67–0.69), but on optdigits both are at chance (AUC 0.51).
+- **Plain group finds nothing on any dataset** (p@m 0.00, 0.00, 0.002). On fraud its AUC of 0.11 is far below chance: it locks onto a tight cluster of normal rows and ranks those highest.
+- **The autoencoder inverts on optdigits** (AUC 0.40). On average it reconstructs the anomalies better than the normal rows.
+- **Real data is not "noise plus a few spikes".** Many directions sit above the MP edge: k = 26, 74 and 13. svd_residual, which treats them as normal structure, is weaker than plain svd on all three datasets.
+
+Source: `results/real_data_v1.csv`.
+
+#### Fix 1: remove the strong directions first (group_residual) — failed
+
+The idea: the normal clusters live in the top-k directions, so project those out (`svd_residual_matrix`) and run group on what is left. On synthetic data with 2 strong normal directions this works (test: plain group ≤ 0.2, group_residual ≥ 0.8). It fails on real data: p@m 0.013 on optdigits, with AUC falling from 0.79 to 0.35, and 0.00 on musk and 0.02 on fraud.
+
+**Why:** the top-k directions also hold **83% (optdigits), 99% (musk) and 92% (fraud) of the anomalies' own energy**, so removing them removes the anomalies too. After the projection the true anomalies are no longer a group: their mean cosine similarity is 0.245, −0.007 and 0.023, against 0.381, 0.371 and 0.541 for the best group the search finds.
+
+Source: `results/real_data.csv`, `results/group_real_diagnosis.csv`.
+
+#### Diagnosis: the right group exists but loses narrowly
+
+| dataset | true anomalies: mean cosine similarity | tightest group found (same size) |
+|---|---|---|
+| optdigits | 0.647 | 0.760 |
+| musk | 0.742 | 0.784 |
+| fraud | 0.360 | 0.431 |
+
+On optdigits and musk the anomalies **are** a tight group. The search is not blind; it picks the wrong winner, because a cluster of normal rows is slightly tighter. On synthetic data the anomalies were the only group. On real data normal rows form tighter groups, so tightness alone isn't enough.
+
+Source: `results/group_real_diagnosis.csv` (`diagnose_group_real.py`).
+
+#### Fix 2: choose the group by isolation (group_isolated)
+
+Same search, different winner. Each candidate group is scored as *mean similarity inside the group* minus *mean similarity of its m nearest outside rows to it*. A normal cluster is tight but sits inside a crowd of similar rows; the anomalies are tight and far from everyone else.
+
+![All seven detectors on real data, including group_residual and group_isolated](figures/real_data.png)
+
+| dataset | group_isolated p@m / AUC | plain group | best other detector (p@m) |
+|---|---|---|---|
+| optdigits | **0.99 / 1.00** (148 of 150) | 0.00 / 0.79 | 0.01 (ae, group_residual) |
+| musk | **1.00 / 1.00** | 0.00 / 0.50 | 0.99 (norm) |
+| fraud | **0.87 / 0.97** | 0.002 / 0.11 | 0.69 (svd) |
+
+**This is given the true m.** Guessing it wrong (precision still measured at the true count):
+
+| m used | optdigits | musk | fraud |
+|---|---|---|---|
+| ½ × true | 0.00 | 1.00 | 0.835 |
+| true | 0.99 | 1.00 | 0.87 |
+| 2 × true | 0.00 | 0.00 | 0.002 |
+
+- **Overestimating m by 2× drops it to about 0 on all three datasets**, and underestimating by 2× breaks optdigits. On synthetic data a guess within 2× kept most of the advantage (3.5). On real data it does not.
+- **The fraud result is not a lucky subsample.** Two other draws of the 5,000 normal rows give 0.866 and 0.864.
+- **Synthetic check:** a test with three big normal clusters, slightly tighter than the anomaly group, gives plain group ≤ 0.1 and group_isolated ≥ 0.9.
+
+Source: `results/real_data.csv`, `results/group_isolated_checks.csv` (`check_group_isolated.py`).
+
+#### Choosing m without labels (auto-m): right only on musk
+
+`pick_m` runs group_isolated for m = 10, 15, 20, 30, 50, 75, 100, 150, 200 and keeps the m with the highest isolation. Labels are never used to choose.
+
+| dataset | true m | chosen m | p@true m / AUC |
+|---|---|---|---|
+| musk | 97 | 100 | **1.00 / 1.00** |
+| optdigits | 150 | 10 | 0.00 / 0.42 |
+| fraud | 492 (outside the grid) | 50 | 0.06 / 0.46 |
+
+- **Musk has one clear peak** at the true size: isolation is 0.50–0.56 at m = 75–100 and 0.14–0.22 everywhere else.
+- **Optdigits has a local peak at exactly the true m = 150** (0.307), but a 10-row group is far more isolated (0.578) and wins. Small groups can look isolated just by being small, so the raw score favours small m.
+- **Fraud has no clear peak** (0.22–0.32 across the grid).
+
+Source: `results/group_isolated_auto_m.csv` (`run_auto_m.py`).
+
+#### Open question: choosing the group size without labels
+
+group_isolated works on all three datasets when it knows m, and the max-isolation rule chooses m on only one. Three untested ideas:
+
+- **Shuffled-null comparison:** compare each m's isolation with the isolation at the same m on column-shuffled data.
+- **A minimum m.**
+- **The largest local peak** instead of the overall maximum.
+
+All three came from looking at these three datasets, so testing them here would be circular. They are future work, to be tested on fresh datasets with predictions written down first.
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
@@ -227,15 +352,17 @@ Source: `results/sweep_m_guess.csv`.
 3. **The detector usually knows when it sees nothing, but not always.** When k = 0 it returns all-zero scores instead of a confident wrong answer, which matters if an agent or a pipeline acts on its output. But on pure noise (strength 0) one of the five seeds still finds k = 1: the largest noise eigenvalue happens to land just past the edge. So the edge is not a guarantee against false alarms.
 4. **Small estimator details matter.** One wrong constant in the noise estimate cost about one unit of strength.
 5. **The spectral threshold is not the limit for every method.** A group-similarity search (truncated power method) finds shared-direction anomalies about 1.4 units of strength below where SVD does. It needs the group size within about 2×, not exactly.
+6. **On real data the anomalies are not the only group.** Normal rows form tighter clusters, so the tightest group is the wrong one. Choosing the group by isolation fixes this on optdigits, musk and fraud, but only when the group size is known (3.6).
+7. **Removing structure can remove the signal.** Projecting out the strong directions before searching failed, because those directions hold 83–99% of the anomalies' own energy (3.6).
 
 ## 5. Limitations
 
-- **Synthetic data only.** Gaussian noise with independent features and σ² = 1. Real data has correlated features, heavy tails and unknown noise levels.
+- **Mostly synthetic data.** The synthetic experiments use Gaussian noise with independent features and σ² = 1. The real-data check (3.6) covers only three ADBench datasets, one run each, and fraud is a subsample with a 9% anomaly rate instead of 0.17%.
 - **One kind of anomaly.** Anomalies are additive shifts along a direction. Other types (scaled rows, swapped features, clusters, gradual drift) are not tested yet.
 - **Few seeds.** 3–5 seeds per point. The transition region (6.0–7.0) has visible seed-to-seed variation, for example the 0.34 vs 0.22 gap in 3.3.
 - **False alarms on pure noise.** The detector uses the asymptotic Marchenko–Pastur edge with no safety margin, so at finite n the largest noise eigenvalue sometimes crosses it (1 seed in 5 at strength 0). A margin based on the Tracy–Widom distribution would control this.
-- **Three detectors.** No autoencoder, Isolation Forest or robust-PCA comparison yet.
-- **The group detector needs a rough m and is slow at scale.** A guess 4× off loses most of its advantage (3.5). It also builds n × n tables (about n³ work per iteration), which is fine at n = 1000 but not at n = 100,000.
+- **No standard outlier methods yet.** No Isolation Forest or robust-PCA comparison.
+- **The group detectors need m and are slow at scale.** On synthetic data a guess 4× off loses most of the advantage (3.5). On real data group_isolated needs m much more precisely, and the label-free choice of m works on 1 of 3 datasets (3.6). It also builds n × n tables (about n³ work per iteration), which is fine at n = 1000 but not at n = 100,000.
 - **Simplified threshold.** The formula in 2.5 uses s²·m/n for the spike size and ignores small corrections (for example, centering removes a fraction of the signal), so it only approximates where the transition sits.
 
 ## 6. Reproduce
@@ -264,9 +391,15 @@ python src/scripts/plot_true_vs_est.py      # -> figures/sweep_true_vs_est.png (
 python src/scripts/sweep_modes.py           # -> results/sweep_modes.csv, figures/sweep_modes.png (about 1.5 minutes)
 python src/scripts/sweep_group.py           # -> results/sweep_group.csv, figures/sweep_group.png (about 1 minute)
 python src/scripts/sweep_m_guess.py         # -> results/sweep_m_guess.csv (about 1 minute)
+
+# real data (downloads ADBench files into data/real/ on first use)
+python src/scripts/run_real.py              # -> results/real_data.csv, figures/real_data.png (about 5 minutes)
+python src/scripts/diagnose_group_real.py   # -> results/group_real_diagnosis.csv (about 2 minutes)
+python src/scripts/check_group_isolated.py  # -> results/group_isolated_checks.csv (about 5 minutes)
+python src/scripts/run_auto_m.py            # -> results/group_isolated_auto_m.csv (about 15-20 minutes)
 ```
 
-`pyproject.toml` has no dependency list, so `pip install -e .` on its own won't install numpy and the rest: run `requirements.txt` first. `torch` is only there for the planned autoencoder detector, which isn't written yet. If you want to skip the large download for now, install the other packages by hand.
+`pyproject.toml` has no dependency list, so `pip install -e .` on its own won't install numpy and the rest: run `requirements.txt` first. `torch` is used only by the autoencoder detector (`ae_detect.py`). If you want to skip the large download, install the other packages by hand and leave out the autoencoder.
 
 All randomness goes through an explicit `seed`, so every number above can be regenerated exactly.
 
@@ -285,11 +418,14 @@ print(k, evaluate(scores, labels))   # k = number of directions above the MP edg
 
 ## 7. Tests
 
-19 tests, all passing (`pytest -q`). They cover:
+30 tests, all passing (`pytest -q`). They cover:
 
 - **Data generator (9):** output shapes; the number of anomalies; the same seed gives the same data and different seeds give different data; only anomaly rows move as strength changes; in independent mode every anomaly moves exactly `strength` and normal rows don't move; too many anomalies, a negative strength and an unknown mode raise errors.
 - **SVD detector (3):** on pure noise it finds k = 0; at strength 10 it finds exactly one direction and at least 18 of its top 20 rows are real anomalies; scores have one entry per row and are never negative.
-- **Group detector (2):** one score per row and a quality between −1 and 1; at strength 6.0 (where SVD catches about 19%) at least 18 of its top 20 rows are real anomalies.
+- **Group detectors (5):** one score per row and a quality between −1 and 1; at strength 6.0 (where SVD catches about 19%) at least 18 of its top 20 rows are real anomalies; group_residual beats plain group when 2 strong normal directions hide a group below the edge; group_isolated beats plain group when big normal clusters are slightly tighter than the anomaly group; pick_m finds the true group size (20) without labels.
+- **SVD residual (2):** it removes 2 strong normal directions and finds anomalies pushed off them; with k = 0 it equals the norm baseline.
+- **Autoencoder (4):** shape and non-negative scores; same seed, same result; `device="cpu"` matches the default; asking for CUDA without a GPU warns and falls back to the CPU.
+- **Real data (2):** Optdigits loads as 5216 × 64 with about 2.9% anomalies; an unknown dataset name raises an error.
 - **Evaluation (5):** a perfect ranking gives precision 1 and AUC 1; a reversed ranking gives precision 0 and AUC 0; a small hand-worked example matches; labels with no anomalies raise an error; and a strength-0 sanity check. With strength 0 the labels still mark 20 "anomalies", but the data is pure noise, so the detector must score at chance (AUC 0.5). If it scored higher, the experiment would be leaking the answer key.
 
 ## 8. Repository layout
@@ -299,17 +435,21 @@ research-skills/
 ├── src/
 │   ├── research_skills/
 │   │   ├── synth.py            # make_data: Gaussian noise + planted anomalies (shared / independent)
-│   │   ├── svd_detect.py       # svd_scores, mp_median: SVD + Marchenko–Pastur edge detector
+│   │   ├── svd_detect.py       # svd_scores, svd_residual_scores/_matrix, mp_median: SVD + Marchenko–Pastur edge
 │   │   ├── norm_detect.py      # norm_scores: row-length baseline
-│   │   ├── group_detect.py     # group_scores: group similarity (truncated power method)
+│   │   ├── group_detect.py     # group_scores, group_residual_scores, group_isolated_scores, pick_m
 │   │   ├── evaluate.py         # precision@m and ROC AUC
-│   │   └── ae_detect.py, ica.py, metrics.py, validate.py   # empty placeholders (roadmap)
+│   │   ├── ae_detect.py        # ae_scores: PyTorch autoencoder reconstruction error (cpu or cuda)
+│   │   ├── real_data.py        # load_adbench: optdigits, musk, fraud (cached in data/real/)
+│   │   └── ica.py, metrics.py, validate.py   # empty placeholders (roadmap)
 │   └── scripts/
 │       ├── plot_synth.py, plot_spectrum.py, plot_transition.py
 │       ├── finite_size.py, compare_noise_fix.py, plot_true_vs_est.py
-│       ├── sweep.py, sweep_modes.py, sweep_group.py, sweep_m_guess.py
+│       ├── sweep.py, sweep_modes.py, sweep_group.py, sweep_m_guess.py, sweep_ae.py
+│       ├── run_real.py, diagnose_group_real.py, check_group_isolated.py, run_auto_m.py   # real data
 │       └── make_csv.py, run_eval.py   # agent eval: with vs without the skill
-├── tests/                      # test_synth, test_svd_detect, test_group_detect, test_evaluate (+ empty test_ae_detect, test_validate)
+├── tests/                      # synth, svd_detect, svd_residual, group_detect, evaluate, ae_detect, real_data (+ empty test_validate)
+├── notebooks/                  # colab_ae_gpu.ipynb: autoencoder CPU vs GPU timing on Colab
 ├── .claude/skills/anomaly-detection/   # first Claude Code skill: SKILL.md + detect.py (SVD + norm on any CSV)
 ├── skills/                     # anomaly-detect, validate-data, fastica: SKILL.md placeholders (roadmap)
 ├── results/                    # CSV outputs of the sweeps
@@ -339,4 +479,5 @@ The experiments above are the foundation. The aim is a small, stacked library of
 - V. A. Marchenko and L. A. Pastur, "Distribution of eigenvalues for some sets of random matrices," *Mathematics of the USSR-Sbornik*, 1967.
 - J. Baik, G. Ben Arous and S. Péché, "Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices," *Annals of Probability*, 2005.
 - F. Benaych-Georges and R. R. Nadakuditi, "The singular values and vectors of low rank perturbations of large rectangular random matrices," *Journal of Multivariate Analysis*, 2012.
+- S. Han, X. Hu, H. Huang, M. Jiang and Y. Zhao, "ADBench: Anomaly detection benchmark," *NeurIPS Datasets and Benchmarks Track*, 2022.
 - X.-T. Yuan and T. Zhang, "Truncated power method for sparse eigenvalue problems," *Journal of Machine Learning Research*, 14:899–925, 2013.
