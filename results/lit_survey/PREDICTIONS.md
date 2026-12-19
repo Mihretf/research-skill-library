@@ -174,3 +174,41 @@ lists for the paper. On this benchmark a year that is off by one is therefore
 a perfect fake signal. Real citations often carry a ±1 year (preprint vs
 journal, online vs print); there, the "near" weight would cost real papers.
 The TEST score measures this benchmark, not real-world reference lists.
+
+## Phase 3: Method B, citation neighbours (2026-12-19, before running)
+
+Setup: for each reference, take its best Fellegi-Sunter candidate (supervised
+weights) and its OpenAlex record (via DOI if the candidate came from Crossref only).
+"The list" = the half being checked (138 build refs, or 137 test refs).
+Outgoing = its referenced_works that are best candidates of OTHER refs in the
+list; incoming = works in the list that cite it (`filter=cites:<id>,openalex:<ids
+of the others>`, cached). Total = outgoing + incoming. Also cited_by_count overall.
+A record published in the last 12 months (before 2026-12-19) counts as unknown, never flagged.
+Two versions:
+- raw: the best candidate as found (literal reading of the spec);
+- title-gated: the best candidate counts as the reference's record only if
+  its title similarity is >= 0.85; otherwise the reference has no record (0 links,
+  0 citations). The gate is part title check, and will be reported as such.
+Rule family chosen on BUILD: flag if total links <= L and cited_by_count <= C,
+choosing L and C for the most fakes caught with <= 5/100 real flagged.
+
+Predictions:
+1. Only 30-50% of real BUILD papers have >= 1 link inside the list. Many are
+   conference papers with few or no referenced_works in OpenAlex. "0 links" alone
+   would therefore flag half the real papers.
+2. Wrong-year and wrong-author fakes have the same link distribution as real
+   papers (their record is the real paper): ~0 caught beyond chance.
+3. Raw version, invented titles: their best candidate is a real, related paper,
+   so links are only somewhat lower than for real papers.
+   Under the <= 5% real-flagged limit, raw catches <= 4 of 38 build fakes.
+4. Title-gated version: all invented titles end up with no record (0 links),
+   so it catches ~all invented (>= 11/12 on TEST) and ~0 of the other types.
+   Real flagged stays within ~5% because real papers pass the title gate.
+5. cited_by_count barely helps: fake sources are real papers. It mainly stops
+   highly cited classics with few in-list links from being flagged.
+6. The 12-month "unknown" rule affects 0-2 references (the newest claimed
+   year is 2025, and the window starts 2025-12-19).
+
+What would prove me wrong:
+- Raw neighbours catching >= 10 of 38 build fakes at <= 5% real flagged would
+  mean invented titles' best candidates are much less connected than real papers.
