@@ -1,0 +1,22 @@
+[
+ {"title": "Deep learning with coherent nanophotonic circuits", "year": 2017, "first_author": "Shen"},
+ {"title": "All-optical machine learning using diffractive deep neural networks", "year": 2016, "first_author": "Lin"},
+ {"title": "All-optical spiking neurosynaptic networks with self-learning capabilities", "year": 2019, "first_author": "Feldmann"},
+ {"title": "Parallel convolutional processing using an integrated photonic tensor core", "year": 2021, "first_author": "Feldmann"},
+ {"title": "11 TOPS photonic convolutional accelerator for optical neural networks", "year": 2021, "first_author": "Chen"},
+ {"title": "Photonics for artificial intelligence and neuromorphic computing", "year": 2021, "first_author": "Shastri"},
+ {"title": "Inference in artificial intelligence with deep optics and photonics", "year": 2020, "first_author": "Wetzstein"},
+ {"title": "Neuromorphic photonic networks using silicon photonic weight banks", "year": 2017, "first_author": "Tait"},
+ {"title": "Training of photonic neural networks through in situ backpropagation and gradient measurement", "year": 2018, "first_author": "Hughes"},
+ {"title": "Experimental realization of any discrete unitary operator", "year": 1994, "first_author": "Reck"},
+ {"title": "Optimal design for universal multiport interferometers", "year": 2016, "first_author": "Clements"},
+ {"title": "Adaptive phase-gradient training of lithium niobate photonic transformers", "year": 2022, "first_author": "Okafor"},
+ {"title": "An on-chip photonic deep neural network for image classification", "year": 2022, "first_author": "Ashtiani"},
+ {"title": "Self-configuring universal linear optical component", "year": 2013, "first_author": "Miller"},
+ {"title": "Large-scale optical neural networks based on photoelectric multiplication", "year": 2019, "first_author": "Hamerly"},
+ {"title": "Reprogrammable electro-optic nonlinear activation functions for optical neural networks", "year": 2020, "first_author": "Williamson"},
+ {"title": "Thermal crosstalk compensation for wafer-scale Mach-Zehnder mesh inference engines", "year": 2023, "first_author": "Varga"},
+ {"title": "An optical neural chip for implementing complex-valued neural network", "year": 2021, "first_author": "Zhang"},
+ {"title": "Photonic matrix multiplication lights up photonic accelerator and beyond", "year": 2022, "first_author": "Zhou"},
+ {"title": "Deep physical neural networks trained with backpropagation", "year": 2022, "first_author": "Wright"}
+]
