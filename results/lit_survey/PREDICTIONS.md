@@ -86,3 +86,43 @@ Baselines rerun on the new BUILD half (`results/lit_survey/baselines_build.csv`,
 
 The verdicts on predictions 1-7 are unchanged. v3's remaining false alarms:
 8 of 14 are year-only (OpenAlex year differs from the Crossref record it found).
+
+## Phase 2: Method A, Fellegi-Sunter evidence scoring (2026-12-19, before running)
+
+Setup: candidates = Crossref (title + claimed author, top 5) and OpenAlex
+(title search, top 5), merged by DOI, best 5 by title similarity. Clues per
+candidate: title similarity (>=0.95 / 0.85-0.95 / <0.85), first author
+(exact / fuzzy / no), year (exact / +-1 / off, using every year the two
+sources give for that DOI), venue present (yes / no). Score = sum log(m/u).
+Supervised m from real claims vs their true-DOI candidate; u from all
+candidates with the wrong DOI. EM fits m, u without labels. Threshold for
+both: most fakes caught with <= 5/100 real flagged on BUILD.
+
+Known bias, stated now: real claims copy OpenAlex metadata (title, year), so
+an OpenAlex search finds real papers with exact agreement. That makes this
+easier than for v2/v3, which use only Crossref. Real-world citations
+come from many sources and would agree less neatly.
+
+Predictions:
+1. The true record is among the 5 candidates for >= 95/100 real BUILD papers.
+2. Supervised weights: title >= 0.95 is the strongest positive clue (log m/u
+   around +3 or more); author exact clearly positive; year off clearly
+   negative; venue present close to 0 (most candidates have one).
+3. FS supervised on BUILD at <= 5% real flagged: invented >= 12/13,
+   wrong-author >= 10/12, wrong-year >= 9/13. Overall >= 85% of fakes.
+   The weakest type is wrong-year: a ±1 year has only a mildly negative
+   weight, because real claims also sometimes differ by a year.
+4. FS EM: the same signs as supervised, but EM's "match" class is
+   "same paper or a version of it", so it weighs year mismatches less.
+   Predict EM catches fewer wrong-year fakes than supervised (by >= 2) at the
+   same <= 5% real-flagged limit.
+5. TEST (scored once): supervised real flagged rises above the build value
+   but stays <= 8%; catch rates within ~2 fakes per type of BUILD.
+6. FS supervised beats v3 on TEST real flagged (v3 was 14% on build) by at
+   least half.
+
+What would prove me wrong:
+- If FS cannot get to <= 5% real flagged on BUILD without dropping below
+  50% fakes caught, the clues are too coarse (likely year).
+- If EM's weights have the wrong sign on title or author, the EM "match"
+  class has latched onto something other than identity (for example, the venue).
