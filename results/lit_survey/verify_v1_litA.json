@@ -1,0 +1,262 @@
+[
+  {
+    "title": "Deep learning with coherent nanophotonic circuits",
+    "year": 2017,
+    "first_author": "Shen",
+    "found_title": "Deep learning with coherent nanophotonic circuits",
+    "found_year": 2017,
+    "found_first_author": "Shen",
+    "doi": "10.1109/phosst.2017.8012714",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "All-optical machine learning using diffractive deep neural networks",
+    "year": 2016,
+    "first_author": "Lin",
+    "found_title": "Diffractive deep neural networks for all-optical machine learning (Conference Presentation)",
+    "found_year": 2019,
+    "found_first_author": "Ozcan",
+    "doi": "10.1117/12.2511332",
+    "title_similarity": 0.41,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "All-optical spiking neurosynaptic networks with self-learning capabilities",
+    "year": 2019,
+    "first_author": "Feldmann",
+    "found_title": "All-optical spiking neurosynaptic networks with self-learning capabilities",
+    "found_year": 2019,
+    "found_first_author": "Feldmann",
+    "doi": "10.1038/s41586-019-1157-8",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Parallel convolutional processing using an integrated photonic tensor core",
+    "year": 2021,
+    "first_author": "Feldmann",
+    "found_title": "Parallel convolutional processing using an integrated photonic tensor core",
+    "found_year": 2021,
+    "found_first_author": "Feldmann",
+    "doi": "10.1038/s41586-020-03070-1",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "11 TOPS photonic convolutional accelerator for optical neural networks",
+    "year": 2021,
+    "first_author": "Chen",
+    "found_title": "11 Tera-FLOP/s photonic convolutional accelerator for optical neural networks",
+    "found_year": 2021,
+    "found_first_author": "Moss",
+    "doi": "10.31219/osf.io/vqt4s",
+    "title_similarity": 0.95,
+    "status": "suspect",
+    "problems": [
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "Photonics for artificial intelligence and neuromorphic computing",
+    "year": 2021,
+    "first_author": "Shastri",
+    "found_title": "Topological Photonics and Neuromorphic Computing for Ultrafast, Low-Power Artificial Intelligence",
+    "found_year": 2026,
+    "found_first_author": "Pasupuleti",
+    "doi": "10.62311/nesx/rb-76sep-978-81-68314-24-5",
+    "title_similarity": 0.45,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "Inference in artificial intelligence with deep optics and photonics",
+    "year": 2020,
+    "first_author": "Wetzstein",
+    "found_title": "Inference in artificial intelligence with deep optics and photonics",
+    "found_year": 2020,
+    "found_first_author": "Wetzstein",
+    "doi": "10.1038/s41586-020-2973-6",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Neuromorphic photonic networks using silicon photonic weight banks",
+    "year": 2017,
+    "first_author": "Tait",
+    "found_title": "Neuromorphic photonic networks using silicon photonic weight banks",
+    "found_year": 2017,
+    "found_first_author": "Tait",
+    "doi": "10.1038/s41598-017-07754-z",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Training of photonic neural networks through in situ backpropagation and gradient measurement",
+    "year": 2018,
+    "first_author": "Hughes",
+    "found_title": "Training of photonic neural networks through in situ backpropagation and gradient measurement",
+    "found_year": 2018,
+    "found_first_author": "Hughes",
+    "doi": "10.1364/optica.5.000864",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Experimental realization of any discrete unitary operator",
+    "year": 1994,
+    "first_author": "Reck",
+    "found_title": "Experimental realization of any discrete unitary operator",
+    "found_year": 1994,
+    "found_first_author": "Reck",
+    "doi": "10.1103/physrevlett.73.58",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Optimal design for universal multiport interferometers",
+    "year": 2016,
+    "first_author": "Clements",
+    "found_title": "Optimal design for universal multiport interferometers",
+    "found_year": 2016,
+    "found_first_author": "Clements",
+    "doi": "10.1364/optica.3.001460",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Adaptive phase-gradient training of lithium niobate photonic transformers",
+    "year": 2022,
+    "first_author": "Okafor",
+    "found_title": "Ultralow-Threshold Lithium Niobate Photonic Crystal Nanocavity Laser",
+    "found_year": null,
+    "found_first_author": null,
+    "doi": "10.1021/acs.nanolett.4c06696.s001",
+    "title_similarity": 0.51,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "An on-chip photonic deep neural network for image classification",
+    "year": 2022,
+    "first_author": "Ashtiani",
+    "found_title": "An on-chip photonic deep neural network for image classification",
+    "found_year": 2022,
+    "found_first_author": "Ashtiani",
+    "doi": "10.1038/s41586-022-04714-0",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Self-configuring universal linear optical component",
+    "year": 2013,
+    "first_author": "Miller",
+    "found_title": "Self-configuring universal linear optical component [Invited]",
+    "found_year": 2013,
+    "found_first_author": "Miller",
+    "doi": "10.1364/prj.1.000001",
+    "title_similarity": 0.91,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Large-scale optical neural networks based on photoelectric multiplication",
+    "year": 2019,
+    "first_author": "Hamerly",
+    "found_title": "Large-Scale Optical Neural Networks Based on Photoelectric Multiplication",
+    "found_year": 2019,
+    "found_first_author": "Hamerly",
+    "doi": "10.1103/physrevx.9.021032",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Reprogrammable electro-optic nonlinear activation functions for optical neural networks",
+    "year": 2020,
+    "first_author": "Williamson",
+    "found_title": "Reprogrammable Electro-Optic Nonlinear Activation Functions for Optical Neural Networks",
+    "found_year": 2020,
+    "found_first_author": "Williamson",
+    "doi": "10.1109/jstqe.2019.2930455",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Thermal crosstalk compensation for wafer-scale Mach-Zehnder mesh inference engines",
+    "year": 2023,
+    "first_author": "Varga",
+    "found_title": "Optimized Mach Zehnder Optical Switch Leveraging Thermal Crosstalk and Differential Control",
+    "found_year": 2024,
+    "found_first_author": "Islam",
+    "doi": "10.1109/pn62551.2024.10673433",
+    "title_similarity": 0.35,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "An optical neural chip for implementing complex-valued neural network",
+    "year": 2021,
+    "first_author": "Zhang",
+    "found_title": "An optical computing chip executing complex-valued neural network and its on-chip training",
+    "found_year": 2021,
+    "found_first_author": "Zhang",
+    "doi": "10.1117/12.2597553",
+    "title_similarity": 0.68,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch"
+    ]
+  },
+  {
+    "title": "Photonic matrix multiplication lights up photonic accelerator and beyond",
+    "year": 2022,
+    "first_author": "Zhou",
+    "found_title": "Photonic matrix multiplication lights up photonic accelerator and beyond",
+    "found_year": 2022,
+    "found_first_author": "Zhou",
+    "doi": "10.1038/s41377-022-00717-8",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Deep physical neural networks trained with backpropagation",
+    "year": 2022,
+    "first_author": "Wright",
+    "found_title": "Deep physical neural networks trained with backpropagation",
+    "found_year": 2022,
+    "found_first_author": "Wright",
+    "doi": "10.1038/s41586-021-04223-6",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  }
+]
