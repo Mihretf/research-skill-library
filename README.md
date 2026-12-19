@@ -2,7 +2,7 @@
 
 **When can you find a hidden anomaly in high-dimensional data, and when is it mathematically impossible?**
 
-This repo plants anomalies in synthetic high-dimensional data and tries to find them with four detectors: a random-matrix detector (SVD + Marchenko–Pastur), a row-length baseline, a group-similarity search (the truncated power method) and an autoencoder. It checks the results against the theoretical detection threshold, then runs the same detectors on three real ADBench datasets (optdigits, musk and credit-card fraud). The detectors are packaged as a Claude Code *skill*, and an agent eval measures whether Claude finds the anomalies better with the skill than without it. It is the first part of a planned library of Claude Code skills for research data work (anomaly detection, data validation, ICA).
+This repo plants anomalies in synthetic high-dimensional data and tries to find them with four detectors: a random-matrix detector (SVD + Marchenko–Pastur), a row-length baseline, a group-similarity search (the truncated power method) and an autoencoder. It checks the results against the theoretical detection threshold, then runs the same detectors on three real ADBench datasets (optdigits, musk and credit-card fraud). The work is packaged as three Claude Code *skills*: `anomaly-detection` (the detectors, on any CSV), `validate-data` (checks a table before any analysis) and `lit-survey` (checks that cited papers exist and match their title, year and first author). Agent evals measure whether Claude finds the anomalies better with the skills than without them, and a locked benchmark of real and fake citations measures which citation check catches fakes without flagging real papers. It is the first part of a planned library of Claude Code skills for research data work (anomaly detection, data validation, literature checks, ICA).
 
 ## Key findings
 
@@ -644,7 +644,7 @@ print(k, evaluate(scores, labels))   # k = number of directions above the MP edg
 
 ## 7. Tests
 
-30 tests, all passing (`pytest -q`). They cover:
+112 tests, all passing (`pytest -q`). None of them touch the network: the lit-survey tests use small saved API responses in `tests/data/lit/`. They cover:
 
 - **Data generator (9):** output shapes; the number of anomalies; the same seed gives the same data and different seeds give different data; only anomaly rows move as strength changes; in independent mode every anomaly moves exactly `strength` and normal rows don't move; too many anomalies, a negative strength and an unknown mode raise errors.
 - **SVD detector (3):** on pure noise it finds k = 0; at strength 10 it finds exactly one direction and at least 18 of its top 20 rows are real anomalies; scores have one entry per row and are never negative.
@@ -653,6 +653,13 @@ print(k, evaluate(scores, labels))   # k = number of directions above the MP edg
 - **Autoencoder (4):** shape and non-negative scores; same seed, same result; `device="cpu"` matches the default; asking for CUDA without a GPU warns and falls back to the CPU.
 - **Real data (2):** Optdigits loads as 5216 × 64 with about 2.9% anomalies; an unknown dataset name raises an error.
 - **Evaluation (5):** a perfect ranking gives precision 1 and AUC 1; a reversed ranking gives precision 0 and AUC 0; a small hand-worked example matches; labels with no anomalies raise an error; and a strength-0 sanity check. With strength 0 the labels still mark 20 "anomalies", but the data is pure noise, so the detector must score at chance (AUC 0.5). If it scored higher, the experiment would be leaking the answer key.
+- **validate-data (4):** a clean table passes; missing values, constant and duplicate columns, and columns on very different scales are reported.
+- **lit-survey (78):**
+  - *Fetching (11):* the same request in any parameter order hits the same cache entry; a second call is served from the cache; a timeout and a generic User-Agent are sent; a 404 is cached; retries back off and give up; a long Retry-After fails fast; the OpenAlex key is sent but never cached; requests are rate-limited.
+  - *Parsing (16):* OpenAlex abstracts, DOIs and works; Crossref first authors, all years and missing fields; title normalisation and similarity; picking a first-author family name, with conflicts returning none.
+  - *Benchmark and scoring (14):* fakes never reuse a true year or author; invented titles keep their donor's year and author; the split is deterministic and stratified by type; the public file holds only the claim; per-type scores, rejecting mismatched ids.
+  - *Methods (29):* the v2 / v3 baselines; candidate merging by DOI; FS comparison levels, supervised and EM fits, best candidate, the trade-off curve and threshold choice; citation-link counting and the neighbours rule; the combined model.
+  - *Skill (8):* `ok` for an exact match; `suspect` with the disagreeing fields named; `not_found` when there are no candidates; a missing year adds nothing; the model file loads and matches the BUILD fit.
 
 ## 8. Repository layout
 
@@ -666,20 +673,36 @@ research-skill-library/
 │   │   ├── group_detect.py     # group_scores, group_residual_scores, group_isolated_scores, pick_m
 │   │   ├── evaluate.py         # precision@m and ROC AUC
 │   │   ├── ae_detect.py        # ae_scores: PyTorch autoencoder reconstruction error (cpu or cuda)
-│   │   └── real_data.py        # load_adbench: optdigits, musk, fraud (cached in data/real/)
+│   │   ├── real_data.py        # load_adbench: optdigits, musk, fraud (cached in data/real/)
+│   │   └── lit/                # citation checking (lit-survey)
+│   │       ├── fetch.py        # CachedClient: cached, rate-limited GET with retries (Crossref, OpenAlex)
+│   │       ├── text.py, openalex.py, crossref.py   # normalising and parsing records
+│   │       ├── bench.py        # fake citations (wrong year / author, invented) and the stratified split
+│   │       ├── baselines.py    # v2 / v3: the old title-search rule
+│   │       ├── candidates.py   # Crossref + OpenAlex candidates merged by DOI
+│   │       ├── fs.py           # Fellegi-Sunter levels, supervised and EM fits, thresholds
+│   │       ├── neighbours.py   # citation links within a reference list
+│   │       ├── combine.py      # logistic regression on FS score + links
+│   │       ├── score.py        # per-type catch rates and real-flagged rate
+│   │       └── check.py        # check one reference with the saved FS model (used by the skill)
 │   └── scripts/
 │       ├── plot_synth.py, plot_spectrum.py, plot_transition.py
 │       ├── finite_size.py, compare_noise_fix.py, plot_true_vs_est.py
 │       ├── sweep.py, sweep_modes.py, sweep_group.py, sweep_m_guess.py, sweep_ae.py
 │       ├── run_real.py, diagnose_group_real.py, check_group_isolated.py, run_auto_m.py   # real data
-│       └── make_csv.py, run_eval.py, summarize_eval.py   # agent eval: with vs without the skill
-├── tests/                      # synth, svd_detect, svd_residual, group_detect, evaluate, ae_detect, real_data
+│       ├── make_csv.py, run_eval.py, summarize_eval.py   # agent eval: with vs without the skill
+│       ├── make_missing_task.py, make_scaled_task.py, make_musk_gaps_task.py, random_gaps.py   # validate-data tasks
+│       └── lit_build_bench.py, lit_baselines.py, lit_fs.py, lit_neighbours.py, lit_combined.py, lit_export_model.py   # lit-survey
+├── tests/                      # one test_*.py per module (test_lit_*.py for lit/); offline fixtures in tests/data/lit/
 ├── notebooks/                  # colab_ae_gpu.ipynb: autoencoder CPU vs GPU timing on Colab
 ├── .claude/skills/
 │   ├── anomaly-detection/      # the evaluated skill: SKILL.md + detect.py (SVD, norm, group on any CSV)
-│   └── validate-data/          # data checks before analysis (written, not yet evaluated)
-├── results/                    # CSV outputs of the sweeps, real-data runs and agent evals (eval_v1, eval_v2, eval_v2_repeat)
-├── figures/                    # PNGs used in this README
+│   ├── validate-data/          # data checks before analysis: SKILL.md + validate.py (evaluated in 3.9)
+│   └── lit-survey/             # citation check: SKILL.md + verify.py + fs_model.json (FS weights and threshold)
+├── data/lit_bench/             # citation benchmark claims (build.json, test.json); API cache git-ignored
+├── results/                    # CSV outputs of the sweeps, real-data runs and agent evals (eval_v1, eval_v2, eval_v2_repeat, eval_v3)
+│   └── lit_survey/             # PREDICTIONS.md and every lit-survey result (final_test.csv, ...)
+├── figures/                    # PNGs used in this README (figures/lit/ for lit-survey)
 ├── requirements.txt
 └── pyproject.toml
 ```
