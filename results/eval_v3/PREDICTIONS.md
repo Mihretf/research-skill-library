@@ -121,3 +121,37 @@ Predictions:
 4. Agent (musk with gaps, seed 0; anomaly-only vs anomaly + validate-data,
    Sonnet, 2 runs each): without validate-data the agent lets detect.py drop
    ~81% of rows; with it, the agent fills and keeps all rows.
+
+## Result: random gaps on real data (scripts only)
+Script: `src/scripts/random_gaps.py`. Output: `random_gaps/scripts.csv`.
+Caught = true anomalies in the top m scored rows, out of all m (a dropped
+anomaly counts as missed). auc_kept = AUC on the rows that were scored.
+
+**musk** (3062 rows, m = 97):
+
+| version | rows kept | anomalies kept | svd caught | norm caught | group caught | svd AUC (kept rows) |
+|---|---|---|---|---|---|---|
+| clean | 3062 | 97 | 95 | 96 | 0 | 1.000 |
+| alone, seed 0 / 1 / 2 | 597 / 576 / 591 | 20 / 18 / 18 | 20 / 18 / 18 | 20 / 18 / 18 | 0 | 1.000 |
+| filled, seed 0 / 1 / 2 | 3062 | 97 | 96 | 96 | 0 | 1.000 |
+
+**optdigits** (5216 rows, m = 150):
+
+| version | rows kept | anomalies kept | svd / norm / group caught | group AUC (all rows) |
+|---|---|---|---|---|
+| clean | 5216 | 150 | 0 / 0 / 0 | 0.794 |
+| alone, seed 0 / 1 / 2 | 2746 / 2763 / 2771 | 82 / 71 / 82 | 0 / 0 / 0 | 0.588 / 0.543 / 0.584 |
+| filled, seed 0 / 1 / 2 | 5216 | 150 | 0 / 0 / 0 | 0.795 / 0.797 / 0.803 |
+
+- **1 held.** Share of rows dropped: musk 80.5%, 81.2%, 80.7% (predicted 81.1%);
+  optdigits 47.4%, 47.0%, 46.9% (predicted 47.4%). Anomalies kept: musk 18-20 of 97
+  (predicted ~18); optdigits 71-82 of 150 (predicted ~79).
+- **2 held on musk, and not for the expected reason.** svd and norm still rank
+  every surviving anomaly on top (AUC 1.000 on the kept rows); they catch 18-20 of
+  97 only because the other ~78 were dropped before scoring. The detector is not
+  confused; it never sees them.
+- **2 can't be tested on optdigits by caught-of-m**: svd, norm and group catch 0/150
+  even on clean data (as in `results/real_data.csv`). Dropping rows still lowers
+  group's all-row AUC from 0.794 to 0.54-0.59.
+- **3 held.** Filled matches clean: musk svd 96 vs 95, norm 96 vs 96, group 0 vs 0;
+  optdigits AUCs within 0.01. The clean rows match `results/real_data.csv`.
