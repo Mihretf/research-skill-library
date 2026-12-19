@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Broadcast and Weight: An Integrated Network For Scalable Photonic Spike Processing",
+  "year": 2014,
+  "first_author": "Tait"
+ },
+ {
+  "title": "In-memory computing on a photonic platform",
+  "year": 2019,
+  "first_author": "Ríos"
+ },
+ {
+  "title": "Large-scale neuromorphic optoelectronic computing with a reconfigurable diffractive processing unit",
+  "year": 2021,
+  "first_author": "Zhou"
+ },
+ {
+  "title": "Cryogenic photonic reservoir computing with erbium-doped silicon nitride microrings",
+  "year": 2023,
+  "first_author": "Halvorsen"
+ },
+ {
+  "title": "Hybrid optical-electronic convolutional neural networks with optimized diffractive optics for image classification",
+  "year": 2018,
+  "first_author": "Chang"
+ },
+ {
+  "title": "Programmable photonic circuits",
+  "year": 2020,
+  "first_author": "Bogaerts"
+ },
+ {
+  "title": "Quantum transport simulations in a programmable nanophotonic processor",
+  "year": 2017,
+  "first_author": "Harris"
+ },
+ {
+  "title": "Universal linear optics",
+  "year": 2015,
+  "first_author": "Carolan"
+ },
+ {
+  "title": "Phase-noise-aware training of thin-film lithium niobate interferometric meshes",
+  "year": 2024,
+  "first_author": "Brandt"
+ },
+ {
+  "title": "An optical neural network using less than 1 photon per multiplication",
+  "year": 2022,
+  "first_author": "Wang"
+ },
+ {
+  "title": "Experimentally realized in situ backpropagation for deep learning in photonic neural networks",
+  "year": 2023,
+  "first_author": "Pai"
+ },
+ {
+  "title": "Superconducting Optoelectronic Circuits for Neuromorphic Computing",
+  "year": 2017,
+  "first_author": "Shainline"
+ }
+]

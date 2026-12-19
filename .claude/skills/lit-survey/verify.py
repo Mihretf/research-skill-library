@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 from difflib import SequenceMatcher
 
 import requests
@@ -47,6 +48,7 @@ def main():
     p.add_argument("refs_json")
     args = p.parse_args()
     refs = json.load(open(args.refs_json, encoding="utf-8"))
+    sys.stdout.reconfigure(encoding="utf-8")   # Windows would write cp1252 when redirected
     print(json.dumps([check(r) for r in refs], indent=2, ensure_ascii=False))
 
 
