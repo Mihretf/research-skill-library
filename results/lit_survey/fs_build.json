@@ -1,0 +1,4852 @@
+[
+  {
+    "id": "ref001",
+    "title": "A Review of Optical Neural Networks",
+    "year": 2020,
+    "first_author": "Sui",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/access.2020.2987333",
+      "title": "A Review of Optical Neural Networks",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Sui"
+      ],
+      "openalex_id": "W3016532901",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref002",
+    "title": "Experimental realization of arbitrary activation functions for optical neural networks",
+    "year": 2020,
+    "first_author": "Pour Fard",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/oe.391473",
+      "title": "Experimental realization of arbitrary activation functions for optical neural networks",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Pour Fard",
+        "Fard"
+      ],
+      "openalex_id": "W3014506381",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref003",
+    "title": "Programmable optical neural networks",
+    "year": 1992,
+    "first_author": "Owechko",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/oam.1992.md2",
+      "title": "Programmable optical neural networks",
+      "years": [
+        1992
+      ],
+      "first_authors": [
+        "Owechko"
+      ],
+      "openalex_id": "W4321262626",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref004",
+    "title": "Asymmetrical Training for Fully-Integrated Photonic Neural Network Processors",
+    "year": 2025,
+    "first_author": "Wang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.23919/oecc/psc62146.2025.11111165",
+      "title": "Asymmetrical Training for Fully-Integrated Photonic Neural Network Processors",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Wang"
+      ],
+      "openalex_id": "W4413321983",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref005",
+    "title": "Photonic Neural Networks Applications",
+    "year": 2021,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/pn52152.2021.9597894",
+      "title": "Photonic Neural Networks Applications",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Shastri"
+      ],
+      "openalex_id": "W3215185589",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref006",
+    "title": "A TeraMAC Neuromorphic Photonic Processor",
+    "year": 2018,
+    "first_author": "Nahmias",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/ipcon.2018.8527089",
+      "title": "A TeraMAC Neuromorphic Photonic Processor",
+      "years": [
+        2018
+      ],
+      "first_authors": [
+        "Nahmias"
+      ],
+      "openalex_id": "W2901735570",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref007",
+    "title": "Optical neural networks based on optical interconnection",
+    "year": 2002,
+    "first_author": "Fu Zhanping",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/icosp.2000.893507",
+      "title": "Optical neural networks based on optical interconnection",
+      "years": [
+        2002
+      ],
+      "first_authors": [
+        "Fu Zhanping",
+        "Zhanping"
+      ],
+      "openalex_id": "W1840894795",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref008",
+    "title": "Fabry–Pérot Resonant Memristor for Neuromorphic Photonic Computing",
+    "year": 2025,
+    "first_author": "Yao",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1002/adfm.202525651",
+      "title": "Fabry–Pérot Resonant Memristor for Neuromorphic Photonic Computing",
+      "years": [
+        2025,
+        2026
+      ],
+      "first_authors": [
+        "Yao"
+      ],
+      "openalex_id": "W4416779329",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref009",
+    "title": "Unfair Photonics? How Encoding May Lead to Bias in Photonic Neural Networks",
+    "year": 2025,
+    "first_author": "de Queiroz",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/cleo_at.2025.jps100_106",
+      "title": "Unfair Photonics? How Encoding May Lead to Bias in Photonic Neural Networks",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "de Queiroz",
+        "Queiroz"
+      ],
+      "openalex_id": "W4414324708",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref010",
+    "title": "Optoacoustic Building Blocks for Photonic Neural Networks",
+    "year": 2025,
+    "first_author": "Cabello",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/cleo/europe-eqec65582.2025.11111266",
+      "title": "Optoacoustic Building Blocks for Photonic Neural Networks",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Cabello"
+      ],
+      "openalex_id": "W4413460361",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref011",
+    "title": "Programmable photonic neural networks combining WDM with coherent linear optics",
+    "year": 2022,
+    "first_author": "Totovic",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/s41598-022-09370-y",
+      "title": "Programmable photonic neural networks combining WDM with coherent linear optics",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Totovic"
+      ],
+      "openalex_id": "W4226119313",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref012",
+    "title": "Neuromorphic Photonic Networks",
+    "year": 2021,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ofc.2021.th5a.2",
+      "title": "Neuromorphic Photonic Networks",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Shastri"
+      ],
+      "openalex_id": "W3189476543",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref013",
+    "title": "Neuromorphic Photonic Processor Applications",
+    "year": 2019,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/phosst.2019.8795013",
+      "title": "Neuromorphic Photonic Processor Applications",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Shastri"
+      ],
+      "openalex_id": "W2966902739",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref014",
+    "title": "Local learning algorithm for optical neural networks",
+    "year": 1992,
+    "first_author": "Qiao",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ao.31.003285",
+      "title": "Local learning algorithm for optical neural networks",
+      "years": [
+        1992
+      ],
+      "first_authors": [
+        "Qiao"
+      ],
+      "openalex_id": "W2110225178",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref015",
+    "title": "Study on silicon photonic devices for photonic neural network",
+    "year": 2020,
+    "first_author": "Li",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2573368",
+      "title": "Study on silicon photonic devices for photonic neural network",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Li"
+      ],
+      "openalex_id": "W3092516560",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref016",
+    "title": "Roadmap on Neuromorphic Photonics",
+    "year": 2025,
+    "first_author": "Brunner",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.48550/arxiv.2501.07917",
+      "title": "Roadmap on Neuromorphic Photonics",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Brunner"
+      ],
+      "openalex_id": "W4406449471",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref017",
+    "title": "Experimentally realized in situ backpropagation for deep learning in photonic neural networks",
+    "year": 2023,
+    "first_author": "Pai",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1126/science.ade8450",
+      "title": "Experimentally realized in situ backpropagation for deep learning in photonic neural networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Pai"
+      ],
+      "openalex_id": "W4367173722",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref018",
+    "title": "Neuromorphic Photonics Based on Phase Change Materials",
+    "year": 2023,
+    "first_author": "Li",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.3390/nano13111756",
+      "title": "Neuromorphic Photonics Based on Phase Change Materials",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Li"
+      ],
+      "openalex_id": "W4378715918",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref019",
+    "title": "Multimode fiber speckle as a random projection layer for optical extreme learning machines",
+    "year": 2021,
+    "first_author": "Stabile",
+    "fs_supervised": {
+      "score": -6.204499721380927,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -1.7827111126435606,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -1.7827111126435606,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1364/ofc.2020.th3b.1",
+      "title": "Large-Scale Photonic Integrated Cross-Connects for Optical Communication and Computation",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Stabile"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "exact",
+        "year": "near",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref020",
+    "title": "Neuromorphic Photonics",
+    "year": 2018,
+    "first_author": "Nahmias",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/opn.29.1.000034",
+      "title": "Neuromorphic Photonics",
+      "years": [
+        2018
+      ],
+      "first_authors": [
+        "Nahmias"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref021",
+    "title": "Thermally robust phase-change synapses for on-chip photonic inference",
+    "year": 2016,
+    "first_author": "de Lima",
+    "fs_supervised": {
+      "score": -9.336153114194449,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -3.8585466332467058,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -3.8585466332467058,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.70675/d737b6f8z3e32z4e55z8b7ez6b44e124ad86",
+      "title": "Design strategies for efficient and robust photonic neural networks",
+      "years": [],
+      "first_authors": [
+        "Gomes de Queiroz"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "missing",
+        "venue": "no"
+      }
+    }
+  },
+  {
+    "id": "ref022",
+    "title": "Chip-Based High-Dimensional Optical Neural Network",
+    "year": 2022,
+    "first_author": "Wang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1007/s40820-022-00957-8",
+      "title": "Chip-Based High-Dimensional Optical Neural Network",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Wang"
+      ],
+      "openalex_id": "W4308967792",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref023",
+    "title": "Fidelity-Restorable Universal Linear Optics and Neuromorphic Photonics",
+    "year": 2022,
+    "first_author": "Tsakyridis",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/cleo_si.2022.sth5g.3",
+      "title": "Fidelity-Restorable Universal Linear Optics and Neuromorphic Photonics",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Tsakyridis"
+      ],
+      "openalex_id": "W4290709831",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref024",
+    "title": "Event-driven adaptive optical neural network",
+    "year": 2023,
+    "first_author": "Brückerhoff-Plückelmann",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1126/sciadv.adi9127",
+      "title": "Event-driven adaptive optical neural network",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Brückerhoff-Plückelmann",
+        "Brückerhoff‐Plückelmann"
+      ],
+      "openalex_id": "W4387823486",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref025",
+    "title": "Training Photonic Neural Networks with Dual Backpropagation",
+    "year": 2024,
+    "first_author": "Zheng",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/cleo_si.2024.sm3m.4",
+      "title": "Training Photonic Neural Networks with Dual Backpropagation",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Zheng"
+      ],
+      "openalex_id": "W4402265234",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref026",
+    "title": "Training diffractive optical networks with stochastic phase noise for robust image classification",
+    "year": 2024,
+    "first_author": "Khonina",
+    "fs_supervised": {
+      "score": -7.202620471502714,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.5858226800080875,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.5858226800080875,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.262412",
+      "title": "&lt;title&gt;Phase diffractive optical elements for the Hadamard expansion&lt;/title&gt;",
+      "years": [
+        1996
+      ],
+      "first_authors": [
+        "Khonina"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref027",
+    "title": "Diffractive optical neural networks",
+    "year": 2021,
+    "first_author": "Ozcan",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2585708",
+      "title": "Diffractive optical neural networks",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Ozcan"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref028",
+    "title": "Silicon photonic neural network applications and prospects",
+    "year": 2022,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2614865",
+      "title": "Silicon photonic neural network applications and prospects",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Shastri"
+      ],
+      "openalex_id": "W4214867176",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref029",
+    "title": "Thermo-Optic Phase Shifter for Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Gebregiorgis",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/fio.2022.jw5a.99",
+      "title": "Thermo-Optic Phase Shifter for Photonic Neural Networks",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Gebregiorgis"
+      ],
+      "openalex_id": "W4320150320",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref030",
+    "title": "Ensemble Learning of Diffractive Optical Neural Networks",
+    "year": 2021,
+    "first_author": "Rahman",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/cosi.2021.cm6b.2",
+      "title": "Ensemble Learning of Diffractive Optical Neural Networks",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Rahman"
+      ],
+      "openalex_id": "W3210357527",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref031",
+    "title": "The utilization of photonic neural networks in the domain of quantum sensing",
+    "year": 2025,
+    "first_author": "Mengu",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.3067503",
+      "title": "The utilization of photonic neural networks in the domain of quantum sensing",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Grebeshkov"
+      ],
+      "openalex_id": "W4413383354",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref032",
+    "title": "A Reliability Concern on Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Liu",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.23919/date54114.2022.9774661",
+      "title": "A Reliability Concern on Photonic Neural Networks",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Liu"
+      ],
+      "openalex_id": "W4280513959",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref033",
+    "title": "A Comparative Study between Artificial Neural Networks and Optical Neural Networks",
+    "year": 2022,
+    "first_author": "Faris",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/iccresa57091.2022.10352460",
+      "title": "A Comparative Study between Artificial Neural Networks and Optical Neural Networks",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Faris"
+      ],
+      "openalex_id": "W4390190477",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref034",
+    "title": "Time-delay optical neural network",
+    "year": 1998,
+    "first_author": "Silveira",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.308939",
+      "title": "Time-delay optical neural network",
+      "years": [
+        1998
+      ],
+      "first_authors": [
+        "Silveira"
+      ],
+      "openalex_id": "W2081389177",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref035",
+    "title": "Holographic-disk-based optical neural network",
+    "year": 1992,
+    "first_author": "Kutanov",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ol.17.000952",
+      "title": "Holographic-disk-based optical neural network",
+      "years": [
+        1992
+      ],
+      "first_authors": [
+        "Kutanov"
+      ],
+      "openalex_id": "W2038239099",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref036",
+    "title": "Emergence of Neuromorphic Photonics",
+    "year": 2017,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ps.2017.ptu3c.4",
+      "title": "Emergence of Neuromorphic Photonics",
+      "years": [
+        2017
+      ],
+      "first_authors": [
+        "Shastri"
+      ],
+      "openalex_id": "W2797591777",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref037",
+    "title": "Real-time control with photonic neural networks",
+    "year": 2024,
+    "first_author": "Ferreira de Lima",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.3020684",
+      "title": "Real-time control with photonic neural networks",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Ferreira de Lima",
+        "Lima"
+      ],
+      "openalex_id": "W4399762037",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref038",
+    "title": "Design for Robust and Efficient Neuromorphic Photonic Accelerator",
+    "year": 2022,
+    "first_author": "Aggarwal",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/icee56203.2022.10117902",
+      "title": "Design for Robust and Efficient Neuromorphic Photonic Accelerator",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Aggarwal"
+      ],
+      "openalex_id": "W4376624296",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref039",
+    "title": "Optical tensor cores based on time-wavelength interleaving in dispersive fiber links",
+    "year": 2023,
+    "first_author": "Wang",
+    "fs_supervised": {
+      "score": -7.202620471502714,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.5858226800080875,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.5858226800080875,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.802352",
+      "title": "Chirped microwave pulse generation based on optical spectral shaping using a Sagnac-loop mirror incorporating a chirped fiber Bragg grating and wavelength-to-time mapping in a dispersive element",
+      "years": [
+        2008
+      ],
+      "first_authors": [
+        "Wang"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref040",
+    "title": "High-performance optoelectronics for integrated photonic neural networks",
+    "year": 2023,
+    "first_author": "Thomaschewski",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2650319",
+      "title": "High-performance optoelectronics for integrated photonic neural networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Thomaschewski"
+      ],
+      "openalex_id": "W4324326967",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref041",
+    "title": "Efficient On-Chip Training of Optical Neural Networks Using Genetic Algorithm",
+    "year": 2021,
+    "first_author": "Dordoev",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1021/acsphotonics.1c00035",
+      "title": "Efficient On-Chip Training of Optical Neural Networks Using Genetic Algorithm",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Zhang"
+      ],
+      "openalex_id": "W3155628184",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref042",
+    "title": "Integrated platforms and techniques for photonic neural networks",
+    "year": 2025,
+    "first_author": "Zhang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/s44310-025-00088-z",
+      "title": "Integrated platforms and techniques for photonic neural networks",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Zhang"
+      ],
+      "openalex_id": "W4415423538",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref043",
+    "title": "Multimode diffractive optical neural network",
+    "year": 2024,
+    "first_author": "Zakoyan",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/1.apn.3.2.026007",
+      "title": "Multimode diffractive optical neural network",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Sun"
+      ],
+      "openalex_id": "W4392598189",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref044",
+    "title": "Low-depth optical neural networks",
+    "year": 2022,
+    "first_author": "Zhang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1016/j.chip.2021.100002",
+      "title": "Low-depth optical neural networks",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Zhang"
+      ],
+      "openalex_id": "W4210376374",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref045",
+    "title": "All-optical sigmoid nonlinearity from cascaded microring resonators with Kerr bistability",
+    "year": 2020,
+    "first_author": "Zhou",
+    "fs_supervised": {
+      "score": -7.040101542004939,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1109/jlt.2020.2986233",
+      "title": "All-Optical Spiking Neuron Based on Passive Microresonator",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Xiang"
+      ],
+      "openalex_id": "W3016200493",
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref046",
+    "title": "Trends in Neuromorphic Photonics Technology",
+    "year": 2020,
+    "first_author": "Yong-Hwan",
+    "fs_supervised": {
+      "score": 6.454195810094233,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.690287029958625,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.690287029958625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.22648/etri.2020.j.350404",
+      "title": "Trends in Neuromorphic Photonics Technology",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Yong-Hwan"
+      ],
+      "openalex_id": "W3047645604",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "no"
+      }
+    }
+  },
+  {
+    "id": "ref047",
+    "title": "Calibration of a Photonic Neural Network Considering Fabrication Tolerances",
+    "year": 2023,
+    "first_author": "Düzgöl",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/icton59386.2023.10207442",
+      "title": "Calibration of a Photonic Neural Network Considering Fabrication Tolerances",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Düzgöl"
+      ],
+      "openalex_id": "W4385655856",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref048",
+    "title": "Survey on Activation Functions for Optical Neural Networks",
+    "year": 2023,
+    "first_author": "Destras",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1145/3607533",
+      "title": "Survey on Activation Functions for Optical Neural Networks",
+      "years": [
+        2023,
+        2024
+      ],
+      "first_authors": [
+        "Destras"
+      ],
+      "openalex_id": "W4383956134",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref049",
+    "title": "Quantifying Power in Silicon Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Tait",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1103/physrevapplied.17.054029",
+      "title": "Quantifying Power in Silicon Photonic Neural Networks",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Tait"
+      ],
+      "openalex_id": "W4280550642",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref050",
+    "title": "Single-shot optical neural network",
+    "year": 2023,
+    "first_author": "Bernstein",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1126/sciadv.adg7904",
+      "title": "Single-shot optical neural network",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Bernstein"
+      ],
+      "openalex_id": "W4381547534",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref051",
+    "title": "Advances in neuromorphic photonics (Conference Presentation)",
+    "year": 2017,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2554476",
+      "title": "Advances in neuromorphic photonics (Conference Presentation)",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Shastri"
+      ],
+      "openalex_id": "W3012144007",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref052",
+    "title": "Forward–forward training of an optical neural network",
+    "year": 2023,
+    "first_author": "Oguz",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ol.496884",
+      "title": "Forward–forward training of an optical neural network",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Oguz",
+        "Oğuz"
+      ],
+      "openalex_id": "W4386590109",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref053",
+    "title": "Regenerative memory in time-delayed neuromorphic photonic resonators",
+    "year": 2016,
+    "first_author": "Romeira",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/srep19510",
+      "title": "Regenerative memory in time-delayed neuromorphic photonic resonators",
+      "years": [
+        2016
+      ],
+      "first_authors": [
+        "Romeira"
+      ],
+      "openalex_id": "W2414247527",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref054",
+    "title": "An optical neural network using less than 1 photon per multiplication",
+    "year": 2022,
+    "first_author": "Wang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/s41467-021-27774-8",
+      "title": "An optical neural network using less than 1 photon per multiplication",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Wang"
+      ],
+      "openalex_id": "W3159854664",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref055",
+    "title": "On the Impact of Uncertainties in Silicon-Photonic Neural Networks",
+    "year": 2020,
+    "first_author": "Banerjee",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/mdat.2022.3161599",
+      "title": "On the Impact of Uncertainties in Silicon-Photonic Neural Networks",
+      "years": [
+        2022,
+        2023
+      ],
+      "first_authors": [
+        "Banerjee"
+      ],
+      "openalex_id": "W4285258774",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref056",
+    "title": "Adversarial Attacks on an Optical Neural Network",
+    "year": 2022,
+    "first_author": "Jiao",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2022.3207056",
+      "title": "Adversarial Attacks on an Optical Neural Network",
+      "years": [
+        2022,
+        2023
+      ],
+      "first_authors": [
+        "Jiao"
+      ],
+      "openalex_id": "W4229021144",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref057",
+    "title": "Integrated Neuromorphic Photonics: Synapses, Neurons, and Neural Networks",
+    "year": 2021,
+    "first_author": "Guo",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1002/adpr.202170019",
+      "title": "Integrated Neuromorphic Photonics: Synapses, Neurons, and Neural Networks",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Guo"
+      ],
+      "openalex_id": "W4256285070",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref058",
+    "title": "Advances and marine applications of optical neural network",
+    "year": 2021,
+    "first_author": "Xiong",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2586296",
+      "title": "Advances and marine applications of optical neural network",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Xiong"
+      ],
+      "openalex_id": "W3138307974",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref059",
+    "title": "Efficient training and design of photonic neural network through neuroevolution",
+    "year": 2019,
+    "first_author": "Zhang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/oe.27.037150",
+      "title": "Efficient training and design of photonic neural network through neuroevolution",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Zhang"
+      ],
+      "openalex_id": "W2969323556",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref060",
+    "title": "Training of Photonic Neural Networks through In Situ Backpropagation",
+    "year": 2022,
+    "first_author": "Hughes",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/cleo_at.2019.jf3f.2",
+      "title": "Training of Photonic Neural Networks through In Situ Backpropagation",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Hughes"
+      ],
+      "openalex_id": "W4249519710",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref061",
+    "title": "Training Deep Neural Networks in Situ with Neuromorphic Photonics",
+    "year": 2020,
+    "first_author": "Filipovich",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/ipc47351.2020.9252268",
+      "title": "Training Deep Neural Networks in Situ with Neuromorphic Photonics",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Filipovich"
+      ],
+      "openalex_id": "W3099676720",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref062",
+    "title": "Programmable Optical Synaptic Linking of Neuromorphic Photonic-Electronic RTD Spiking Circuits",
+    "year": 2021,
+    "first_author": "Hejda",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1021/acsphotonics.4c01199",
+      "title": "Programmable Optical Synaptic Linking of Neuromorphic Photonic-Electronic RTD Spiking Circuits",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Hejda"
+      ],
+      "openalex_id": "W4403042828",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref063",
+    "title": "Free-space optical neural network with liquid crystal metasurface weights for real-time gesture recognition",
+    "year": 2018,
+    "first_author": "Brunner",
+    "fs_supervised": {
+      "score": -13.060553625986174,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -6.112866962610741,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -6.112866962610741,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1038/s42005-025-01972-y",
+      "title": "Annealing-inspired training of an optical neural network with ternary weights",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Skalli"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref064",
+    "title": "Scalable broadcast-and-weight architecture using cascaded add-drop filters with in situ calibration",
+    "year": 2025,
+    "first_author": "Ho",
+    "fs_supervised": {
+      "score": -7.040101542004939,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.48550/arxiv.2506.14272",
+      "title": "GHz spiking neuromorphic photonic chip with in-situ training",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Xiang"
+      ],
+      "openalex_id": "W4415311772",
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref065",
+    "title": "Neuromorphic Photonic On-Chip Computing",
+    "year": 2025,
+    "first_author": "Gupta",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.3390/chips4030034",
+      "title": "Neuromorphic Photonic On-Chip Computing",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Gupta"
+      ],
+      "openalex_id": "W4413252944",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref066",
+    "title": "On the implementation of nonlinearities in optical neural networks: opinion",
+    "year": 2024,
+    "first_author": "Dinc",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ome.536870",
+      "title": "On the implementation of nonlinearities in optical neural networks: opinion",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Dinc",
+        "Dinç"
+      ],
+      "openalex_id": "W4402726446",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref067",
+    "title": "Online training and pruning of photonic neural networks",
+    "year": 2023,
+    "first_author": "Zhang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/ipc57732.2023.10360757",
+      "title": "Online training and pruning of photonic neural networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Zhang"
+      ],
+      "openalex_id": "W4390189614",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref068",
+    "title": "Scalable and Compact 3D Tensorized Photonic Neural Networks",
+    "year": 2021,
+    "first_author": "Xiao",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ofc.2021.tu5h.6",
+      "title": "Scalable and Compact 3D Tensorized Photonic Neural Networks",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Xiao"
+      ],
+      "openalex_id": "W3188123839",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref069",
+    "title": "Femtojoule Technology Roadmap for TeraMAC Neuromorphic Photonic Accelerators",
+    "year": 2020,
+    "first_author": "Dabos",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/ipc47351.2020.9252535",
+      "title": "Femtojoule Technology Roadmap for TeraMAC Neuromorphic Photonic Accelerators",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Dabos"
+      ],
+      "openalex_id": "W3099880611",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref070",
+    "title": "Spike-timing-dependent plasticity in chalcogenide phase-change waveguides driven by picosecond pulses",
+    "year": 2022,
+    "first_author": "Faris",
+    "fs_supervised": {
+      "score": -7.040101542004939,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1002/pssr.202100487",
+      "title": "Artificial Biphasic Synapses Based on Nonvolatile Phase‐Change Photonic Memory Cells",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Zhou"
+      ],
+      "openalex_id": "W4220906633",
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref071",
+    "title": "3D neuromorphic photonics",
+    "year": 2024,
+    "first_author": "Chen",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/3.100022.ch7",
+      "title": "3D neuromorphic photonics",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Chen"
+      ],
+      "openalex_id": "W4390493059",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref072",
+    "title": "Learning in Optical Neural Networks",
+    "year": 1991,
+    "first_author": "Oguz",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/optcomp.1991.wa1",
+      "title": "Learning in Optical Neural Networks",
+      "years": [
+        1991
+      ],
+      "first_authors": [
+        "Psaltis"
+      ],
+      "openalex_id": "W614730580",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref073",
+    "title": "All-optical non-linear activation function for neuromorphic photonic computing using semiconductor Fano lasers",
+    "year": 2020,
+    "first_author": "Rasmussen",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ol.395235",
+      "title": "All-optical non-linear activation function for neuromorphic photonic computing using semiconductor Fano lasers",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Rasmussen"
+      ],
+      "openalex_id": "W3035213622",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref074",
+    "title": "Low-power optoelectronic activation functions based on germanium photodiodes and microring modulators",
+    "year": 2024,
+    "first_author": "Shastri",
+    "fs_supervised": {
+      "score": -7.040101542004939,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1109/sum60964.2024.10614537",
+      "title": "Subcarrier-Based Microring Resonator Weighting",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Jimoh"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref075",
+    "title": "Ultrafast optical integration and pattern classification for neuromorphic photonics based on spiking VCSEL neurons",
+    "year": 2020,
+    "first_author": "Robertson",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/s41598-020-62945-5",
+      "title": "Ultrafast optical integration and pattern classification for neuromorphic photonics based on spiking VCSEL neurons",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Robertson"
+      ],
+      "openalex_id": "W3015841640",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref076",
+    "title": "Machine Learning With Neuromorphic Photonics",
+    "year": 2019,
+    "first_author": "de Lima",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jlt.2019.2903474",
+      "title": "Machine Learning With Neuromorphic Photonics",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "de Lima",
+        "Lima"
+      ],
+      "openalex_id": "W2921972904",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref077",
+    "title": "Hybrid quantum-classical photonic neural networks",
+    "year": 2025,
+    "first_author": "Austin",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/s44335-025-00045-1",
+      "title": "Hybrid quantum-classical photonic neural networks",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Austin"
+      ],
+      "openalex_id": "W4416844263",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref078",
+    "title": "Parity–time symmetric optical neural networks",
+    "year": 2021,
+    "first_author": "Deng",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/optica.435525",
+      "title": "Parity–time symmetric optical neural networks",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Deng"
+      ],
+      "openalex_id": "W3201365098",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref079",
+    "title": "Grand challenges in neuromorphic photonics and photonic computing",
+    "year": 2024,
+    "first_author": "Morichetti",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.3389/fphot.2023.1336510",
+      "title": "Grand challenges in neuromorphic photonics and photonic computing",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Morichetti"
+      ],
+      "openalex_id": "W4391320726",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref080",
+    "title": "Photonic Neural Networks Leveraging Novel Computing Operators",
+    "year": 2025,
+    "first_author": "Cong",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.23919/oecc/psc62146.2025.11111226",
+      "title": "Photonic Neural Networks Leveraging Novel Computing Operators",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Cong"
+      ],
+      "openalex_id": "W4413321493",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref081",
+    "title": "Si Microring Resonator Crossbar Array for On-Chip Inference and Training of the Optical Neural Network",
+    "year": 2021,
+    "first_author": "Ohno",
+    "fs_supervised": {
+      "score": 1.8553156807127322,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 5.26554823307729,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 5.26554823307729,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1021/acsphotonics.1c01777",
+      "title": "Si Microring Resonator Crossbar Array for On-Chip Inference and Training of the Optical Neural Network",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Ohno"
+      ],
+      "openalex_id": "W3165995277",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "near",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref082",
+    "title": "Analysis of Diffractive Optical Neural Networks and Their Integration With Electronic Neural Networks",
+    "year": 2019,
+    "first_author": "Mengu",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2019.2921376",
+      "title": "Analysis of Diffractive Optical Neural Networks and Their Integration With Electronic Neural Networks",
+      "years": [
+        2019,
+        2020
+      ],
+      "first_authors": [
+        "Mengu",
+        "Mengü"
+      ],
+      "openalex_id": "W2895491352",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref083",
+    "title": "Pruning Coherent Integrated Photonic Neural Networks",
+    "year": 2023,
+    "first_author": "Xiang",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2023.3242992",
+      "title": "Pruning Coherent Integrated Photonic Neural Networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Banerjee"
+      ],
+      "openalex_id": "W4319338552",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref084",
+    "title": "Strategies for training optical neural networks",
+    "year": 2022,
+    "first_author": "Yang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1360/nso/20220041",
+      "title": "Strategies for training optical neural networks",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Yang"
+      ],
+      "openalex_id": "W4307748872",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref085",
+    "title": "Energy-Efficient Photonic Neural Networks With Waveguides",
+    "year": 2025,
+    "first_author": "Tegin",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/noma.2025.nom2d.3",
+      "title": "Energy-Efficient Photonic Neural Networks With Waveguides",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Tegin",
+        "Teğin"
+      ],
+      "openalex_id": "W7119150823",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref086",
+    "title": "Multiwavelength Neuromorphic Photonics",
+    "year": 2019,
+    "first_author": "Prucnal",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/cleo_at.2019.jm3m.3",
+      "title": "Multiwavelength Neuromorphic Photonics",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Prucnal"
+      ],
+      "openalex_id": "W4253326839",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref087",
+    "title": "AnalogVNN: A fully modular framework for modeling and optimizing photonic neural networks",
+    "year": 2023,
+    "first_author": "Ferreira de Lima",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1063/5.0134156",
+      "title": "AnalogVNN: A fully modular framework for modeling and optimizing photonic neural networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Shah"
+      ],
+      "openalex_id": "W4380627390",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref088",
+    "title": "Class-specific differential detection in diffractive optical neural networks improves inference accuracy",
+    "year": 2019,
+    "first_author": "Li",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/1.ap.1.4.046001",
+      "title": "Class-specific differential detection in diffractive optical neural networks improves inference accuracy",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Li"
+      ],
+      "openalex_id": "W2968293285",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref089",
+    "title": "All-optical neural network with nonlinear activation functions",
+    "year": 2019,
+    "first_author": "Zuo",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/optica.6.001132",
+      "title": "All-optical neural network with nonlinear activation functions",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Zuo"
+      ],
+      "openalex_id": "W2970080722",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref090",
+    "title": "Hardware-software co-design of slimmed optical neural networks",
+    "year": 2019,
+    "first_author": "Zhao",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1145/3287624.3287720",
+      "title": "Hardware-software co-design of slimmed optical neural networks",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Zhao"
+      ],
+      "openalex_id": "W2909619795",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref091",
+    "title": "Optical Neural Networks",
+    "year": 2018,
+    "first_author": "Fennessy",
+    "fs_supervised": {
+      "score": -5.0007382238925135,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 0.9353923831101094,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 0.9353923831101094,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1109/5.40669",
+      "title": "Optical neural networks",
+      "years": [
+        1989
+      ],
+      "first_authors": [
+        "Caulfield"
+      ],
+      "openalex_id": "W2004343110",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref092",
+    "title": "Benchmarking a Photonic Neural Network for Optical Signal Equalization",
+    "year": 2024,
+    "first_author": "v. Hünefeld",
+    "fs_supervised": {
+      "score": 1.8553156807127322,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 5.26554823307729,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 5.26554823307729,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/ipc65510.2025.11282205",
+      "title": "Benchmarking a Photonic Neural Network for Optical Signal Equalization",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "v. Hünefeld",
+        "Hünefeld"
+      ],
+      "openalex_id": "W7116680816",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "near",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref093",
+    "title": "Controlled inhibition of spiking dynamics in VCSELs for neuromorphic photonics: theory and experiments",
+    "year": 2017,
+    "first_author": "Shi",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ol.42.001560",
+      "title": "Controlled inhibition of spiking dynamics in VCSELs for neuromorphic photonics: theory and experiments",
+      "years": [
+        2017
+      ],
+      "first_authors": [
+        "Robertson"
+      ],
+      "openalex_id": "W2604521331",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref094",
+    "title": "Reservoir computing: a photonic neural network for information processing",
+    "year": 2010,
+    "first_author": "Paquot",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.854050",
+      "title": "Reservoir computing: a photonic neural network for information processing",
+      "years": [
+        2010
+      ],
+      "first_authors": [
+        "Paquot"
+      ],
+      "openalex_id": "W2052664753",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref095",
+    "title": "Quantum optical neural networks",
+    "year": 2019,
+    "first_author": "Steinbrecher",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1038/s41534-019-0174-7",
+      "title": "Quantum optical neural networks",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "Steinbrecher"
+      ],
+      "openalex_id": "W2889149492",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref096",
+    "title": "Optical neural network for engineering design",
+    "year": 2003,
+    "first_author": "McAulay",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/naecon.1988.195173",
+      "title": "Optical neural network for engineering design",
+      "years": [
+        2003
+      ],
+      "first_authors": [
+        "McAulay"
+      ],
+      "openalex_id": "W2113235949",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref097",
+    "title": "All-optical nonlinear activation function for photonic neural networks [Invited]",
+    "year": 2018,
+    "first_author": "Miscuglio",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ome.8.003851",
+      "title": "All-optical nonlinear activation function for photonic neural networks [Invited]",
+      "years": [
+        2018
+      ],
+      "first_authors": [
+        "Miscuglio"
+      ],
+      "openalex_id": "W2900709571",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref098",
+    "title": "Optical neural network with bipolar neural states",
+    "year": 1992,
+    "first_author": "Wang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ao.31.004712",
+      "title": "Optical neural network with bipolar neural states",
+      "years": [
+        1992
+      ],
+      "first_authors": [
+        "Wang"
+      ],
+      "openalex_id": "W2120855321",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref099",
+    "title": "Applications of digital micromirror devices in photonic neural networks",
+    "year": 2023,
+    "first_author": "Wang",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2649385",
+      "title": "Applications of digital micromirror devices in photonic neural networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Wang"
+      ],
+      "openalex_id": "W4360823131",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref100",
+    "title": "Circuit modeling for neuromorphic photonics in Verilog-A as a scalable simulation platform",
+    "year": 2021,
+    "first_author": "Singh",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/gfp51802.2021.9673888",
+      "title": "Circuit modeling for neuromorphic photonics in Verilog-A as a scalable simulation platform",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Singh"
+      ],
+      "openalex_id": "W4206948312",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref101",
+    "title": "Optimizing Coherent Integrated Photonic Neural Networks under Random Uncertainties",
+    "year": 2023,
+    "first_author": "Banerjee",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ofc.2021.th1a.22",
+      "title": "Optimizing Coherent Integrated Photonic Neural Networks under Random Uncertainties",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Banerjee"
+      ],
+      "openalex_id": "W3138768059",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref102",
+    "title": "Optically Readable Organic Electrochemical Synaptic Transistors for Neuromorphic Photonic Image Processing",
+    "year": 2025,
+    "first_author": "Xu",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1021/acs.nanolett.3c01291",
+      "title": "Optically Readable Organic Electrochemical Synaptic Transistors for Neuromorphic Photonic Image Processing",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Xu"
+      ],
+      "openalex_id": "W4378193431",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref103",
+    "title": "Progress in neuromorphic photonics",
+    "year": 2017,
+    "first_author": "Ferreira de Lima",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1515/nanoph-2016-0139",
+      "title": "Progress in neuromorphic photonics",
+      "years": [
+        2017
+      ],
+      "first_authors": [
+        "Ferreira de Lima",
+        "Lima"
+      ],
+      "openalex_id": "W2593589516",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref104",
+    "title": "Optical neural network with reconfigurable holographic interconnection",
+    "year": 1991,
+    "first_author": "Kirk",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.50439",
+      "title": "&lt;title&gt;Optical neural network with reconfigurable holographic interconnection&lt;/title&gt;",
+      "years": [
+        1991
+      ],
+      "first_authors": [
+        "Kirk"
+      ],
+      "openalex_id": "W2013955505",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref105",
+    "title": "Neuromorphic photonics circuit for efficient multichannel signal coding",
+    "year": 2021,
+    "first_author": "Zakoyan",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.3026590",
+      "title": "Neuromorphic photonics circuit for efficient multichannel signal coding",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Zakoyan"
+      ],
+      "openalex_id": "W4402301238",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref106",
+    "title": "Photonic neural networks and learning machines",
+    "year": 1992,
+    "first_author": "Farhat",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/64.163674",
+      "title": "Photonic neural networks and learning machines",
+      "years": [
+        1992
+      ],
+      "first_authors": [
+        "Farhat"
+      ],
+      "openalex_id": "W1980089755",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref107",
+    "title": "Photonic Neural Networks with Kramers–Kronig Activation",
+    "year": 2023,
+    "first_author": "Tian",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1002/adpr.202300062",
+      "title": "Photonic Neural Networks with Kramers–Kronig Activation",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Tian"
+      ],
+      "openalex_id": "W4382358491",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref108",
+    "title": "Empowering Image Sensors with Integrated Photonic Neural Networks",
+    "year": 2024,
+    "first_author": "Nikdast",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/sum60964.2024.10614556",
+      "title": "Empowering Image Sensors with Integrated Photonic Neural Networks",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Nikdast"
+      ],
+      "openalex_id": "W4401361576",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref109",
+    "title": "Neuromorphic photonics for real-time applications",
+    "year": 2020,
+    "first_author": "Prucnal",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.2571477",
+      "title": "Neuromorphic photonics for real-time applications",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Prucnal"
+      ],
+      "openalex_id": "W3080968429",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref110",
+    "title": "Hybrid electro-optic backpropagation in a programmable lithium niobate photonic processor",
+    "year": 2018,
+    "first_author": "Peng",
+    "fs_supervised": {
+      "score": -7.040101542004939,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -2.1422696360731837,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1109/acp.2018.8595814",
+      "title": "Compact and electro-optic tunable interleaver in lithium niobate thin film",
+      "years": [
+        2018
+      ],
+      "first_authors": [
+        "Li"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref111",
+    "title": "Design and Simulation of Optical Neural Network",
+    "year": 2022,
+    "first_author": "Al-Hasnawi",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/aest55805.2022.10413081",
+      "title": "Design and Simulation of Optical Neural Network",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Al-Hasnawi"
+      ],
+      "openalex_id": "W4391558011",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref112",
+    "title": "Photonic reservoir computing with a single nonlinear node and polarization-encoded virtual neurons",
+    "year": 2024,
+    "first_author": "Guo",
+    "fs_supervised": {
+      "score": -6.204499721380927,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -1.7827111126435606,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -1.7827111126435606,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1364/oe.551214",
+      "title": "Photonic implementation of the input and reservoir layers for a reservoir computing system based on a single VCSEL with two Mach-Zehnder modulators: erratum",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Guo"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "exact",
+        "year": "near",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref113",
+    "title": "Analysis of Integration Technologies for High-Speed Analog Neuromorphic Photonics",
+    "year": 2023,
+    "first_author": "Marinis",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2023.3273784",
+      "title": "Analysis of Integration Technologies for High-Speed Analog Neuromorphic Photonics",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Marinis"
+      ],
+      "openalex_id": "W4381832160",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref114",
+    "title": "Quantized weight encoding in microring weight banks for 8-bit photonic inference",
+    "year": 1993,
+    "first_author": "Kuratomi",
+    "fs_supervised": {
+      "score": -13.060553625986174,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -6.112866962610741,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -6.112866962610741,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1515/nanoph-2022-0049",
+      "title": "Design automation of photonic resonator weights",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Lima"
+      ],
+      "openalex_id": "W4223580640",
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref115",
+    "title": "Integrated photonic neural network based on silicon metalines",
+    "year": 2020,
+    "first_author": "Zarei",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/oe.404386",
+      "title": "Integrated photonic neural network based on silicon metalines",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Zarei"
+      ],
+      "openalex_id": "W3098457739",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref116",
+    "title": "Nonlinear dynamics in neuromorphic photonic networks: Physical simulation in Verilog-A",
+    "year": 2024,
+    "first_author": "Pour Fard",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1103/physrevapplied.21.034013",
+      "title": "Nonlinear dynamics in neuromorphic photonic networks: Physical simulation in Verilog-A",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Morison"
+      ],
+      "openalex_id": "W4392600149",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref117",
+    "title": "3D Polymer Interconnects for Neuromorphic Photonics Technologies",
+    "year": 2023,
+    "first_author": "Andrishak",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/cleo/europe-eqec57999.2023.10232683",
+      "title": "3D Polymer Interconnects for Neuromorphic Photonics Technologies",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Andrishak"
+      ],
+      "openalex_id": "W4386411410",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref118",
+    "title": "Holographic disk-based photonic neural network",
+    "year": 1993,
+    "first_author": "Tait",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.983203",
+      "title": "Holographic disk-based photonic neural network",
+      "years": [
+        1993
+      ],
+      "first_authors": [
+        "Dordoev"
+      ],
+      "openalex_id": "W4252023265",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref119",
+    "title": "Programmable tanh- and ReLU-like Optoelectronic Activation Functions for Neuromorphic Photonic Circuits",
+    "year": 2023,
+    "first_author": "Pappas",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ofc.2023.m2j.3",
+      "title": "Programmable tanh- and ReLU-like Optoelectronic Activation Functions for Neuromorphic Photonic Circuits",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Pappas"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref120",
+    "title": "Optical neural network and education",
+    "year": 2002,
+    "first_author": "Yu",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.468704",
+      "title": "Optical neural network and education",
+      "years": [
+        2002
+      ],
+      "first_authors": [
+        "Yu"
+      ],
+      "openalex_id": "W1998398193",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref121",
+    "title": "VCSELs for fast neuromorphic photonic systems operating at GHz rates",
+    "year": 2020,
+    "first_author": "Hejda",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/ofc.2020.t4c.1",
+      "title": "VCSELs for fast neuromorphic photonic systems operating at GHz rates",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Hejda"
+      ],
+      "openalex_id": "W3010164880",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref122",
+    "title": "Photonic Neural Networks: A Compact Review",
+    "year": 2023,
+    "first_author": "Ahmadi",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.48550/arxiv.2302.08390",
+      "title": "Photonic Neural Networks: A Compact Review",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Ahmadi"
+      ],
+      "openalex_id": "W4321277152",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref123",
+    "title": "Scalable Networks of Neuromorphic Photonic Integrated Circuits",
+    "year": 2022,
+    "first_author": "Xu",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2022.3211453",
+      "title": "Scalable Networks of Neuromorphic Photonic Integrated Circuits",
+      "years": [
+        2022
+      ],
+      "first_authors": [
+        "Xu"
+      ],
+      "openalex_id": "W4308480940",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref124",
+    "title": "Controllable spiking patterns in long-wavelength vertical cavity surface emitting lasers for neuromorphic photonics systems",
+    "year": 2015,
+    "first_author": "Hurtado",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1063/1.4937730",
+      "title": "Controllable spiking patterns in long-wavelength vertical cavity surface emitting lasers for neuromorphic photonics systems",
+      "years": [
+        2015
+      ],
+      "first_authors": [
+        "Hurtado"
+      ],
+      "openalex_id": "W2242041549",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref125",
+    "title": "Universal photonic neural networks with quantum-free data reuploading",
+    "year": 2024,
+    "first_author": "Kojima",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.3023231",
+      "title": "Universal photonic neural networks with quantum-free data reuploading",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Kojima"
+      ],
+      "openalex_id": "W4399658086",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref126",
+    "title": "Neuromorphic photonic accelerator for radio-frequency fingerprinting using delay-line reservoirs",
+    "year": 2023,
+    "first_author": "Liao",
+    "fs_supervised": {
+      "score": -13.060553625986174,
+      "flag": true
+    },
+    "fs_em": {
+      "score": -6.112866962610741,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": -6.112866962610741,
+      "flag": true
+    },
+    "best_candidate": {
+      "doi": "10.1109/emc-b.2017.8260397",
+      "title": "Algorithm and implementation of radio frequency fingerprinting based on multi-resolution analysis",
+      "years": [
+        2017
+      ],
+      "first_authors": [
+        "Xie"
+      ],
+      "openalex_id": null,
+      "levels": {
+        "title": "low",
+        "author": "no",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref127",
+    "title": "Neuromorphic Photonics With Coherent Linear Neurons Using Dual-IQ Modulation Cells",
+    "year": 2019,
+    "first_author": "Mourgias-Alexandris",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jlt.2019.2949133",
+      "title": "Neuromorphic Photonics With Coherent Linear Neurons Using Dual-IQ Modulation Cells",
+      "years": [
+        2019,
+        2020
+      ],
+      "first_authors": [
+        "Mourgias-Alexandris"
+      ],
+      "openalex_id": "W2982130857",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref128",
+    "title": "Training of photonic neural networks through in situ backpropagation and gradient measurement",
+    "year": 2018,
+    "first_author": "Hughes",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/optica.5.000864",
+      "title": "Training of photonic neural networks through in situ backpropagation and gradient measurement",
+      "years": [
+        2018
+      ],
+      "first_authors": [
+        "Hughes"
+      ],
+      "openalex_id": "W2944578243",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref129",
+    "title": "Resolution Limits in Optical Microring Modulators for Applications in Neuromorphic Photonics",
+    "year": 2024,
+    "first_author": "Kincaid",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/ipc60965.2024.10799676",
+      "title": "Resolution Limits in Optical Microring Modulators for Applications in Neuromorphic Photonics",
+      "years": [
+        2024
+      ],
+      "first_authors": [
+        "Kincaid"
+      ],
+      "openalex_id": "W4405634107",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref130",
+    "title": "Primer on silicon neuromorphic photonic processors: architecture and compiler",
+    "year": 2018,
+    "first_author": "Ferreira de Lima",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1515/nanoph-2020-0172",
+      "title": "Primer on silicon neuromorphic photonic processors: architecture and compiler",
+      "years": [
+        2018,
+        2020
+      ],
+      "first_authors": [
+        "Ferreira de Lima",
+        "Lima"
+      ],
+      "openalex_id": "W3048657665",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref131",
+    "title": "CrossLight: A Cross-Layer Optimized Silicon Photonic Neural Network Accelerator",
+    "year": 2021,
+    "first_author": "Zhan",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/dac18074.2021.9586161",
+      "title": "CrossLight: A Cross-Layer Optimized Silicon Photonic Neural Network Accelerator",
+      "years": [
+        2021
+      ],
+      "first_authors": [
+        "Sunny"
+      ],
+      "openalex_id": "W3132468818",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref132",
+    "title": "PIXEL: Photonic Neural Network Accelerator",
+    "year": 2020,
+    "first_author": "Montes McNeil",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/hpca47549.2020.00046",
+      "title": "PIXEL: Photonic Neural Network Accelerator",
+      "years": [
+        2020
+      ],
+      "first_authors": [
+        "Shiflett"
+      ],
+      "openalex_id": "W3016633211",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref133",
+    "title": "Investigation of vertical cavity surface emitting laser dynamics for neuromorphic photonic systems",
+    "year": 2012,
+    "first_author": "Hurtado",
+    "fs_supervised": {
+      "score": 6.8776470145721795,
+      "flag": false
+    },
+    "fs_em": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "fs_em_labelfree": {
+      "score": 8.43303399225032,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1063/1.3692726",
+      "title": "Investigation of vertical cavity surface emitting laser dynamics for neuromorphic photonic systems",
+      "years": [
+        2012
+      ],
+      "first_authors": [
+        "Hurtado"
+      ],
+      "openalex_id": "W2027844840",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref141",
+    "title": "Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators",
+    "year": 2020,
+    "first_author": "Nezami",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2022.3200604",
+      "title": "Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators",
+      "years": [
+        2022,
+        2023
+      ],
+      "first_authors": [
+        "Nezami"
+      ],
+      "openalex_id": "W4292973045",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref146",
+    "title": "Toward Neuromorphic Photonic Networks of Ultrafast Spiking Laser Neurons",
+    "year": 2021,
+    "first_author": "Robertson",
+    "fs_supervised": {
+      "score": 1.8553156807127322,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 5.26554823307729,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 5.26554823307729,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1109/jstqe.2019.2931215",
+      "title": "Toward Neuromorphic Photonic Networks of Ultrafast Spiking Laser Neurons",
+      "years": [
+        2019,
+        2020
+      ],
+      "first_authors": [
+        "Robertson"
+      ],
+      "openalex_id": "W2963454494",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "near",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref154",
+    "title": "Digital twins for neuromorphic photonic edge devices",
+    "year": 2025,
+    "first_author": "Deng",
+    "fs_supervised": {
+      "score": 1.0197138600887201,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.905989709647667,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.905989709647667,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1117/12.3041645",
+      "title": "Digital twins for neuromorphic photonic edge devices",
+      "years": [
+        2025
+      ],
+      "first_authors": [
+        "Röhm"
+      ],
+      "openalex_id": "W4408721861",
+      "levels": {
+        "title": "high",
+        "author": "no",
+        "year": "exact",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref162",
+    "title": "Neuromorphic photonics with electro-absorption modulators",
+    "year": 2017,
+    "first_author": "George",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1364/oe.27.005181",
+      "title": "Neuromorphic photonics with electro-absorption modulators",
+      "years": [
+        2019
+      ],
+      "first_authors": [
+        "George"
+      ],
+      "openalex_id": "W2890412128",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  },
+  {
+    "id": "ref171",
+    "title": "Imperfect Quantum Photonic Neural Networks",
+    "year": 2020,
+    "first_author": "Ewaniuk",
+    "fs_supervised": {
+      "score": 0.8571949305909453,
+      "flag": true
+    },
+    "fs_em": {
+      "score": 4.4624366657127625,
+      "flag": true
+    },
+    "fs_em_labelfree": {
+      "score": 4.4624366657127625,
+      "flag": false
+    },
+    "best_candidate": {
+      "doi": "10.1002/qute.202200125",
+      "title": "Imperfect Quantum Photonic Neural Networks",
+      "years": [
+        2023
+      ],
+      "first_authors": [
+        "Ewaniuk"
+      ],
+      "openalex_id": "W4318426183",
+      "levels": {
+        "title": "high",
+        "author": "exact",
+        "year": "off",
+        "venue": "yes"
+      }
+    }
+  }
+]

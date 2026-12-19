@@ -117,13 +117,24 @@ def plot_tradeoff(curves, chosen, baselines, path):
     ax.axvline(100 * MAX_REAL_RATE, color=INK2, lw=1, ls=(0, (4, 3)), zorder=1)
     ax.text(100 * MAX_REAL_RATE + 0.6, 3, "5% limit", color=INK2, fontsize=9)
     names = {"fs_supervised": "FS supervised", "fs_em": "FS EM"}
+    style = {"fs_supervised": {"lw": 5, "alpha": 0.45, "zorder": 2},   # wide band underneath
+             "fs_em": {"lw": 2, "ls": (0, (5, 3)), "zorder": 3}}       # dashed on top
+    xy = {}
     for m, pts in curves.items():
         xs = [100 * p["real_flagged"] / p["real_total"] for p in pts]
         ys = [100 * p["fakes_caught"] / p["fakes_total"] for p in pts]
-        ax.step(xs, ys, where="post", color=COLORS[m], lw=2, label=names[m], zorder=3)
+        xy[m] = (xs, ys)
+        ax.step(xs, ys, where="post", color=COLORS[m], label=names[m], **style[m])
+    picks = {m: (100 * c["real_flagged"] / c["real_total"], 100 * c["fakes_caught"] / c["fakes_total"])
+             for m, c in chosen.items()}
+    for j, (m, (cx, cy)) in enumerate(picks.items()):
+        ax.annotate(f"{names[m]} threshold: {cx:.0f}% real flagged, {cy:.0f}% fakes caught",
+                    (cx, cy), xytext=(14, -30 - 16 * j), textcoords="offset points",
+                    color=INK, fontsize=9,
+                    arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.8} if j == 0 else None)
         c = chosen[m]
         cx, cy = 100 * c["real_flagged"] / c["real_total"], 100 * c["fakes_caught"] / c["fakes_total"]
-        ax.plot(cx, cy, "o", ms=8, color=COLORS[m], mec="white", mew=2, zorder=4)
+        ax.plot(cx, cy, "o", ms=9, color=COLORS[m], mec="white", mew=2, zorder=5)
     for m, b in baselines.items():
         ax.plot(100 * b["real_flag_rate"], 100 * b["all_fakes_rate"], "s", ms=8, color=COLORS[m],
                 mec="white", mew=2, zorder=4, label=f"{m} (fixed rule)")
@@ -133,7 +144,7 @@ def plot_tradeoff(curves, chosen, baselines, path):
     ax.set_ylim(0, 104)
     ax.set_xlabel("real papers wrongly flagged (%)", color=INK2)
     ax.set_ylabel("fakes caught (%)", color=INK2)
-    ax.set_title("Fellegi-Sunter trade-off on BUILD (dots: chosen thresholds)", color=INK,
+    ax.set_title("Fellegi-Sunter trade-off on BUILD", color=INK,
                  fontsize=11, loc="left")
     ax.grid(color=GRID, lw=0.8)
     for s in ("top", "right"):

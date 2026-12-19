@@ -1,0 +1,174 @@
+{
+  "fs_supervised": [
+    {
+      "threshold": -14.060553625986174,
+      "fakes_caught": 0,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -11.198353370090311,
+      "fakes_caught": 3,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -8.269386792848582,
+      "fakes_caught": 4,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -7.121361006753826,
+      "fakes_caught": 6,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -6.622300631692933,
+      "fakes_caught": 11,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -5.60261897263672,
+      "fakes_caught": 13,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -2.071771646650784,
+      "fakes_caught": 13,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 0.9384543953398328,
+      "fakes_caught": 23,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 1.437514770400726,
+      "fakes_caught": 35,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 4.154755745403483,
+      "fakes_caught": 38,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 6.665921412333207,
+      "fakes_caught": 38,
+      "fakes_total": 38,
+      "real_flagged": 2,
+      "real_total": 100
+    },
+    {
+      "threshold": 7.8776470145721795,
+      "fakes_caught": 38,
+      "fakes_total": 38,
+      "real_flagged": 100,
+      "real_total": 100
+    }
+  ],
+  "fs_em": [
+    {
+      "threshold": -7.112866962610741,
+      "fakes_caught": 0,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -4.9857067979287235,
+      "fakes_caught": 3,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -3.2221846566273964,
+      "fakes_caught": 4,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -2.364046158040636,
+      "fakes_caught": 6,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -1.9624903743583721,
+      "fakes_caught": 11,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": -0.4236593647667256,
+      "fakes_caught": 13,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    {
+      "threshold": 2.698914524411436,
+      "fakes_caught": 13,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 4.684213187680214,
+      "fakes_caught": 23,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 5.085768971362478,
+      "fakes_caught": 35,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 6.8492911126638045,
+      "fakes_caught": 38,
+      "fakes_total": 38,
+      "real_flagged": 1,
+      "real_total": 100
+    },
+    {
+      "threshold": 8.561660511104472,
+      "fakes_caught": 38,
+      "fakes_total": 38,
+      "real_flagged": 99,
+      "real_total": 100
+    },
+    {
+      "threshold": 9.690287029958625,
+      "fakes_caught": 38,
+      "fakes_total": 38,
+      "real_flagged": 100,
+      "real_total": 100
+    }
+  ]
+}

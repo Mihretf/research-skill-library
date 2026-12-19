@@ -126,3 +126,51 @@ What would prove me wrong:
   50% fakes caught, the clues are too coarse (likely year).
 - If EM's weights have the wrong sign on title or author, the EM "match"
   class has latched onto something other than identity (for example, the venue).
+
+## Result: Phase 2 (Fellegi-Sunter)
+Note (2026-12-19): OpenAlex's keyless quota (1000 credits/day; a search costs 10)
+ran out mid-build. Runs from here use a free OpenAlex API key (10,000 credits/day,
+from the response headers), sent only to OpenAlex and never cached. Method unchanged.
+
+Files: `results/lit_survey/fs_params.json` (weights, thresholds), `fs_build.csv`,
+`fs_build.json`, `fs_build_tradeoff.json`, `figures/lit/tradeoff_fs_build.png`;
+TEST (scored once): `method_fs.csv`, `fs_test.json`.
+
+Supervised weights log(m/u): title high +3.49 / mid -0.92 / low -4.57;
+author exact +1.50 / fuzzy -0.68 / no -4.35; year exact +1.87 / near -3.15 /
+off -4.15; venue yes +0.01 / no -0.41. EM: title +4.87 / +0.46 / -2.17;
+author +1.59 / -1.65 / -1.93; year +1.97 / -1.19 / -2.00; venue -0.01 / +0.25
+(p = 0.229, 70 iterations). Thresholds (flag if best score < t): supervised
+4.155, EM 6.849; label-free EM cut (posterior 0.5) 1.213.
+
+| method | split | wrong_year | wrong_author | invented | real wrongly flagged |
+|---|---|---|---|---|---|
+| FS supervised | build | 13/13 | 12/12 | 13/13 | 1/100 |
+| FS EM | build | 13/13 | 12/12 | 13/13 | 1/100 |
+| FS EM, label-free cut | build | 0/13 | 0/12 | 13/13 | 1/100 |
+| FS supervised | TEST | 12/12 | 13/13 | 12/12 | 0/100 |
+| FS EM | TEST | 12/12 | 13/13 | 12/12 | 0/100 |
+| FS EM, label-free cut | TEST | 0/12 | 0/13 | 9/12 | 0/100 |
+
+- Prediction 1 held: the true record is among the candidates for 99/100 real build
+  papers. The miss is ref091 "Optical Neural Networks" (Fennessy 2018, an
+  arXiv DOI not in Crossref); its best candidate is Caulfield 1989 with the
+  same title. That is also build's one false alarm.
+- Prediction 2 held: title high +3.49, author exact positive, year off
+  negative, venue ~0.
+- Prediction 3 held (exceeded): 38/38 fakes at 1/100 real. My reason for it was
+  wrong: a ±1 year is not mildly negative but -3.15, nearly as bad as "off".
+- Prediction 4 was wrong. EM does weigh year mismatches less (near -1.19 vs
+  -3.15), but with a threshold chosen on BUILD labels it catches the same 13/13.
+  Without labels (posterior-0.5 cut) EM catches invented titles only:
+  0 wrong-year, 0 wrong-author on both halves.
+- Prediction 5: half right. Catch rates are within 2 of BUILD, but real
+  flagged did not rise: it is 0/100 on TEST.
+- Prediction 6: pending (v2/v3 on TEST are scored in Phase 4).
+
+Why this looks too good, and what it does not show: real claims copy their
+OpenAlex record exactly, and wrong-year fakes avoid every year either source
+lists for the paper. On this benchmark a year that is off by one is therefore
+a perfect fake signal. Real citations often carry a ±1 year (preprint vs
+journal, online vs print); there, the "near" weight would cost real papers.
+The TEST score measures this benchmark, not real-world reference lists.
