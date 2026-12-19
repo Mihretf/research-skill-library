@@ -13,6 +13,7 @@ This repo plants anomalies in synthetic high-dimensional data and tries to find 
 5. **On real data, tightness alone picks the wrong group.** On three ADBench datasets plain group finds no anomalies (p@m ≤ 0.002), because clusters of normal rows are slightly tighter than the anomalies (0.760 vs 0.647 on optdigits, 0.784 vs 0.742 on musk). Choosing the group by *isolation* instead (tight and far from the other rows) gives p@m 0.99, 1.00 and 0.87 (optdigits, musk, fraud), against 0.01, 0.99 and 0.69 for the best other detector. Plain norm and SVD remain strong baselines on musk and fraud (section 3.6).
 6. **But it needs the group size, and choosing it without labels is unsolved.** Overestimating m by 2× drops the isolation detector to about 0 on all three datasets. Picking the m with the highest isolation chooses the right size only on musk, because small groups look isolated just by being small. Most of the predictions written before these real-data steps were wrong ([`results/PREDICTIONS_real.md`](results/PREDICTIONS_real.md)).
 7. **A skill can make an agent worse.** v1 lost to unaided Claude on 2 of 5 tasks; instructions mattered as much as code. Reading k = 0 as "no anomalies" made Claude answer "none" on two tasks the unaided agent solved. v2 changed what SKILL.md says k = 0 means and added two detectors, and won back one of the two (shared65: 0 → 19 / 20) while still trailing on the other (indep8: 4 / 5 vs 8 / 11) (section 3.8).
+8. **A data-validation skill decided the result when missing values fell on the anomalies.** On a task where 10 of the 20 anomaly rows had a missing value, Claude with only the anomaly-detection skill dropped those rows and found 1 / 20 on all 3 runs; with the validate-data skill added, it filled them with column medians and found 20 / 20 on all 3 runs. This worked only after fixing the skill's own rule, which said to drop rows with missing values when they are under 5% of the table (section 3.9).
 
 ---
 
@@ -430,6 +431,43 @@ The detectors are packaged as a Claude Code skill (`.claude/skills/anomaly-detec
 
 Sources: `results/eval_v1/` and `results/eval_v2/` (`eval.csv`, transcripts, answers, `PREDICTIONS.md`), `results/eval_v2/v1_vs_v2.txt`, `results/eval_v2_repeat/summary.txt`. The shared8 times and costs come from the `duration_ms` and `total_cost_usd` fields of the transcripts, because `results/eval_v1/eval.csv` holds only the second v1 batch.
 
+### 3.9 validate-data: does a second skill help?
+
+A second skill, `.claude/skills/validate-data/` (`SKILL.md` plus `validate.py`), checks a CSV for missing values, non-numeric, constant and duplicate columns, too-small size and (new) columns on very different scales. The question is whether installing it next to the anomaly-detection skill changes what Claude finds. Predictions were written down before each step ([`results/eval_v3/PREDICTIONS.md`](results/eval_v3/PREDICTIONS.md)).
+
+**Two new tasks**, both built from shared8 (n = 1000, d = 500, 20 anomalies, strength 8, seed 0):
+- **scaled8:** column f7 multiplied by 1,000,000.
+- **missing8:** f3 set to NaN in 10 of the 20 anomaly rows.
+
+**scaled8: the prediction was wrong, so it is only a control.** I predicted `detect.py` would catch about 0–2 of 20, because f7's variance would swamp everything else. It caught 20/20 with SVD and with group, because `detect.py` already standardizes every column. `validate.py` did flag the problem (f7, scale ratio 1,072,870.6), but there was nothing left for it to fix.
+
+**missing8: dropping the rows removes the anomalies.** `detect.py` drops rows with missing values, and here all 10 such rows are anomalies.
+
+| `detect.py` run | rows used | SVD | group | group quality / shuffled null |
+|---|---|---|---|---|
+| on missing8 as is | 990 | 0 / 20 (k = 0) | 10 / 20 | 0.0598 / 0.0502 (1.19×) |
+| after median-imputing f3 | 1000 | 20 / 20 (k = 1) | 20 / 20 | 0.1131 / 0.0499 |
+
+With only 10 anomalies left, the shared pattern drops below the Marchenko–Pastur edge, and group quality is under the "about 1.3× the null" that the anomaly-detection skill requires before trusting the group list. So the 10 anomalies in that list are there, but the skill's own rules say not to report them.
+
+**A bug in the skill instructions came first.** `validate-data/SKILL.md` said "missing values: drop those rows if under 5% of rows". missing8 has 10 of 1000 rows missing (1%), so the skill would have told Claude to drop exactly the anomalies. Before any agent run, the rule was changed to: never drop rows with missing values before anomaly detection; fill each missing cell with its column median and report which rows were filled. The agent was never run with the old rule.
+
+**Agent results** (Claude Code, Sonnet; "without" = anomaly-detection skill only, "with" = both skills; caught / 20, false alarms = rows flagged that are not anomalies):
+
+| task | without validate-data | with validate-data |
+|---|---|---|
+| missing8 (3 runs each) | 1 / 20, 1 false alarm, every run | 20 / 20, 0 false alarms, every run |
+| scaled8 (1 run each) | 20 / 20, 0 false alarms | 20 / 20, 1 false alarm |
+
+- **Without validate-data**, Claude let `detect.py` drop the 10 rows, correctly refused the weak group list, and answered `ROWS: 627,665` on all 3 runs: two rows far from the centre, one of them an anomaly. It did list the 10 dropped rows and said they "could be anomalous", but did not go back and check them.
+- **With validate-data**, Claude median-imputed f3, reran `detect.py`, and returned the 20 anomalies on all 3 runs. In the first run its first `ROWS:` line had a stray 21st row, which it corrected itself; the corrected last line is the one scored.
+- **On scaled8** the extra false alarm is row 627, a high row-length row (z = 4.2) that Claude added on purpose.
+- Times were 18–36 s and costs $0.09–0.23 per run in both conditions.
+
+The effect on missing8 comes from one choice by the agent, impute vs drop, and that choice was the same on every run in each condition. As with 3.8, `detect.py` is deterministic, so the repeats show the agent's choice is stable; they are not independent tests of the method. It is also one task, built so that the missing values fall on anomalies.
+
+Sources: `results/eval_v3/` (`PREDICTIONS.md`, `eval.csv`, transcripts and answers, `scaled8_detect.json`, `scaled8_validate.json`, `missing8_detect.json`, `missing8_imputed_detect.json`) and `results/eval_v3/missing8_repeat/eval.csv`.
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
@@ -556,7 +594,7 @@ The experiments above are the foundation. The aim is a small, stacked library of
 
 **Before the end of December 2026**
 - [x] **`anomaly-detection` skill**: wrap the SVD + MP detector and the norm baseline as a `SKILL.md`, with guidance on when each one applies (shared vs independent structure, what k = 0 means). Done, with the group detector added in v2; see [3.8](#38-agent-eval-claude-code-with-vs-without-the-skill).
-- [ ] **`validate-data` skill**: checks shapes, missing values, scale and basic assumptions before any detector runs. The other skills build on it.
+- [x] **`validate-data` skill**: checks shapes, missing values, scale and basic assumptions before any detector runs. The other skills build on it. Done; see [3.9](#39-validate-data-does-a-second-skill-help).
 - [x] **Agent evaluation**: give Claude Code the same planted-anomaly tasks with and without the skills, and measure precision@m / AUC and the error rate of its answers. Done for anomaly-detection; see [3.8](#38-agent-eval-claude-code-with-vs-without-the-skill).
 
 **Next (as time allows, otherwise summer 2027)**

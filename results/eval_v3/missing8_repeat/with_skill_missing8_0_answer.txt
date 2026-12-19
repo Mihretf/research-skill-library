@@ -1,0 +1,17 @@
+I found weak evidence at best: two rows look likely anomalous, and I'd treat everything else as noise.
+
+**Data changes**
+- I dropped 10 rows with missing values (22, 54, 60, 128, 241, 414, 424, 458, 501, 561). If any anomalies are in those rows, I couldn't check them.
+- No non-numeric or constant columns were dropped. That leaves 990 rows and 500 columns.
+
+**Detectors**
+- **SVD:** k=0 and the edge ratio is 0.98. No shared pattern clears the noise edge, so there is no strong group of anomalies. The weak SVD hints are not evidence on their own.
+- **Group:** quality is 0.0598 against a shuffled-data null of 0.0502, about 1.19x. That is below the roughly 1.3x I'd need to trust it, so I'm ignoring the group list.
+- **Norm:** two rows stand out by robust z-score.
+  - Row 627 has z=4.25 and row 665 has z=4.09. Both are strong, and pure noise rarely produces z≥4 in about 1000 rows.
+  - Row 425 has z=3.05, which is possible only. Pure noise gives 0 to 7 such rows per 1000, so I'm not including it.
+  - Every other row has z<3, which is not evidence.
+
+I didn't find the roughly 20 anomalies you mentioned. If they exist, they don't share a pattern and aren't far from the centre. These are suspicious rows to inspect, not proven anomalies.
+
+ROWS: 627,665

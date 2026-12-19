@@ -1,0 +1,11 @@
+Filling the missing cells with column medians changed the result. All 1,000 rows are now used, and the detector finds a real shared pattern:
+
+- **SVD:** `svd_k` is 1 and the edge ratio is 1.10, so a shared pattern clears the noise edge.
+- **Group:** quality is 0.113 against a shuffled-row null of 0.050, about 2.3 times higher, so the group is real.
+- **Missing values:** `f3` had 10 missing cells, in rows 22, 54, 60, 128, 241, 414, 424, 458, 501 and 561. I filled them with the `f3` median and left the original file unchanged. The default run dropped those rows, which hid half of the group. All 10 are in the group.
+- **Group rows:** the other 10 are 683, 843, 665, 994, 589, 862, 687, 655, 921 and 939. That makes 20 rows, matching the expected count.
+- **Norm detector:** it adds little. Only rows 627 (z 4.2) and 665 (z 4.0) clear z 4, and 60 is just below at 3.75. Row 627 is in neither the SVD nor the group list, so I left it out as a likely noise outlier.
+
+These are suspicious rows to inspect, not proven anomalies.
+
+ROWS: 22,54,60,128,241,414,424,458,501,561,683,843,665,994,589,862,687,655,921,939

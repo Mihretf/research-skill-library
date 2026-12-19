@@ -75,6 +75,10 @@ Scoring uses the last `ROWS:` line of each answer.
 |---|---|---|---|---|---|---|
 | missing8 | with_skill (no validate-data) | 1/20 | 1 | no | 33.2 | 0.089 |
 | missing8 | both_skills (with validate-data) | 20/20 | 0 | yes | 31.0 | 0.111 |
+| missing8, repeat run 1 | with_skill (no validate-data) | 1/20 | 1 | no | 31.7 | 0.231 |
+| missing8, repeat run 2 | with_skill (no validate-data) | 1/20 | 1 | no | 17.9 | 0.119 |
+| missing8, repeat run 1 | both_skills (with validate-data) | 20/20 | 0 | yes | 30.8 | 0.104 |
+| missing8, repeat run 2 | both_skills (with validate-data) | 20/20 | 0 | yes | 35.6 | 0.103 |
 | scaled8 | with_skill (no validate-data) | 20/20 | 0 | no | 25.2 | 0.087 |
 | scaled8 | both_skills (with validate-data) | 20/20 | 1 | yes | 33.7 | 0.098 |
 
@@ -88,4 +92,7 @@ Scoring uses the last `ROWS:` line of each answer.
   line is what was scored.
 - scaled8 control held: 20/20 in both conditions. The one false alarm with
   validate-data is row 627, a high-norm row (z = 4.2) the agent added on purpose.
-- n = 1 run per cell, so this is one example, not a rate.
+- Repeat (`missing8_repeat/eval.csv`, 2 more runs per condition): identical.
+  Without validate-data every run answered `ROWS: 627,665` (1/20); with it every
+  run imputed and answered 20/20 with 0 false alarms. So missing8 is 3/3 runs
+  each way. scaled8 is still 1 run per condition.

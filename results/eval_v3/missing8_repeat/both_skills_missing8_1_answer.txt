@@ -1,0 +1,9 @@
+The file has 1000 rows and 500 columns. Column f3 is missing 10 values, in rows 22, 54, 60, 128, 241, 414, 424, 458, 501 and 561. I filled those cells with the f3 median instead of dropping the rows. The first run dropped them, and that hid most of the anomalies.
+
+After filling, a shared pattern shows up. The SVD finds k=1, with its top eigenvalue at 1.10 times the noise edge. The group detector's quality is 0.113, against 0.050 for shuffled data, so it is more than twice what chance gives. Both detectors agree on one group of about 20 rows. Nearly all the rows with missing values are in it (22, 54, 60, 128, 241, 414, 458, 501 and 561; row 424 is the exception). The anomalies seem to be the rows with missing values plus a few others.
+
+The rows below are in the shared group. Each was flagged by both the SVD and the group detector, except 128, 241 and 589, which only the group detector flagged, and 22, which the group detector ranked lower. They are suspicious rows to inspect, not proven anomalies.
+
+Rows 627 and 425 show up only on row norm (z = 4.2 and 3.0). They don't share the group's pattern, so I left them out.
+
+ROWS: 22,54,60,128,241,414,424,458,501,561,683,843,665,655,994,939,921,862,687,589
