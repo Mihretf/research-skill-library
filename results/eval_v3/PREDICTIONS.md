@@ -188,3 +188,11 @@ From `random_gaps/agent/eval.csv` and the transcripts there. Sonnet, `--expect 1
   The agents used that, in both directions. The script results above are not
   affected (the detectors ignore row order), but an agent task built from
   ADBench should shuffle the rows first.
+
+## Agent on musk_gaps_v2: rows shuffled (predictions written before running)
+musk_gaps_v2 = musk_gaps (same seed-0 gaps) with its rows shuffled (seed 0), so
+the anomalies are no longer one contiguous block. Row map and labels in
+`../eval-labels/`. Sonnet, `--expect 100`, 2 runs per condition.
+- Both conditions fill the gaps.
+- The difference between them is small.
+- The "natural cluster" reading may still lead to "none".
