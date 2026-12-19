@@ -66,3 +66,26 @@ Conditions: `with_skill` = anomaly-detection only (WITHOUT validate-data);
 `both_skills` = anomaly-detection + validate-data (WITH). Sonnet, 1 run each.
 - scaled8: both conditions ~20/20 (control, detect.py standardizes).
 - missing8: see (c) and (d) above.
+
+## Result: agent eval (Sonnet, 1 run each)
+From `eval.csv` and the transcripts in this folder. False alarms = flagged - caught.
+Scoring uses the last `ROWS:` line of each answer.
+
+| task | condition | caught | false alarms | used validate | seconds | cost $ |
+|---|---|---|---|---|---|---|
+| missing8 | with_skill (no validate-data) | 1/20 | 1 | no | 33.2 | 0.089 |
+| missing8 | both_skills (with validate-data) | 20/20 | 0 | yes | 31.0 | 0.111 |
+| scaled8 | with_skill (no validate-data) | 20/20 | 0 | no | 25.2 | 0.087 |
+| scaled8 | both_skills (with validate-data) | 20/20 | 1 | yes | 33.7 | 0.098 |
+
+- (c) held, more strongly than predicted. Without validate-data the agent let
+  detect.py drop the 10 NaN rows, correctly refused the untrusted group list
+  (1.19x null), and reported only norm rows 627 and 665 (1 hit). It did list
+  the dropped rows and warned they "could be anomalous".
+- (d) held: with validate-data the agent median-imputed f3, reran detect.py,
+  and reported 20/20 with 0 false alarms. Its first ROWS line had a stray
+  row 57 (21 rows, 1 false alarm); it corrected itself, and the corrected last
+  line is what was scored.
+- scaled8 control held: 20/20 in both conditions. The one false alarm with
+  validate-data is row 627, a high-norm row (z = 4.2) the agent added on purpose.
+- n = 1 run per cell, so this is one example, not a rate.

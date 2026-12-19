@@ -1,0 +1,11 @@
+I found two likely anomalies, rows 627 and 665. The rest of the table looks like noise.
+
+- **Shared pattern (SVD):** none. `svd_k` is 0 and the edge ratio is 0.98, so no group of rows shares a strong pattern.
+- **Group detector:** not convincing. Its quality is 0.0598 against a shuffled-data null of 0.0502, a ratio of about 1.19. That is below the roughly 1.3x needed to trust it, so I ignored its list.
+- **Row distance from centre (norm):** rows 627 (robust z = 4.25) and 665 (z = 4.09) pass the z ≥ 4 bar, which pure noise almost never reaches. Row 425 (z = 3.05) is only a possible case, and I left it out. Every other row is below z = 3.
+- **Data changes:** 10 rows with missing values were dropped before analysis: 22, 54, 60, 128, 241, 414, 424, 458, 501 and 561. They were not checked, so any of them could be anomalous. No columns were dropped.
+- **Size:** the table has 990 rows and 500 columns, so the size warnings don't apply.
+
+These are suspicious rows to inspect, not proven anomalies. The data may well have no real anomalies, or only weak ones the detectors can't separate from noise.
+
+ROWS: 627,665

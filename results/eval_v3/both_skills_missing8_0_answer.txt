@@ -1,0 +1,13 @@
+I found 20 suspicious rows. These are rows to inspect, not proven anomalies.
+
+**Missing values.** Column `f3` has 10 missing cells, in rows 22, 54, 60, 128, 241, 414, 424, 458, 501 and 561. The detector's default is to drop those rows, so I filled them with the `f3` median and reran it. There were no other data problems: no duplicates, constant columns or non-numeric columns.
+
+**Why the fill mattered.** With the 10 rows dropped, the detector found no shared pattern (SVD k=0, group quality 0.060 against a null of 0.050). With them filled, a shared pattern appears. SVD gives k=1 with the top eigenvalue at 1.10 times the noise edge. Group quality is 0.113 against a null of 0.050, more than twice chance. Both detectors return the same 20 rows. All 10 rows with a missing `f3` are among them, so the missingness seems tied to the anomalies.
+
+**Norm check.** The row-norm detector flagged only rows 627 (z 4.2) and 665 (z 3.98). Row 60 was also elevated (z 3.75). Row 627 is not in the shared group, so I left it out. It is a lone possible outlier.
+
+ROWS: 22,54,57,60,128,241,414,424,458,501,561,589,655,665,683,687,843,862,921,939,994
+
+I listed 21 rows there by mistake. Row 57 is not in the detector's 20 rows. The correct line is:
+
+ROWS: 22,54,60,128,241,414,424,458,501,561,589,655,665,683,687,843,862,921,939,994

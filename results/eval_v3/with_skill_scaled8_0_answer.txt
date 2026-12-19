@@ -1,0 +1,15 @@
+I ran the skill's detector on `data/scaled8.csv`. The table has 1000 rows and 500 numeric columns. Nothing was dropped: no non-numeric columns, no rows with missing values and no constant columns.
+
+**Shared-pattern group (strong evidence).**
+- The SVD check found one shared direction (`svd_k` = 1). Its top eigenvalue is 1.109 times the noise edge.
+- The group check agrees. Its quality is 0.114, against 0.050 for the best group in shuffled data, which is about 2.3 times chance.
+- The SVD and group top-20 lists are nearly the same set, so I'm reporting that set of 20 rows.
+- Seven of them (22, 60, 655, 665, 683, 939, 994) were also flagged by the norm check. Those seven are the most confident.
+
+**Norm-only rows (not reported).**
+- Row 627 has a norm z-score of 4.2, but only the norm detector flagged it, and it isn't part of the shared group.
+- I left it out of the list. It could be a lone outlier worth a manual look.
+
+These are suspicious rows to inspect, not proven anomalies.
+
+ROWS: 22,54,60,128,241,414,424,458,501,561,589,655,665,683,687,843,862,921,939,994

@@ -1,0 +1,5 @@
+condition,task,run,answered,n_flagged,hits,precision,recall,used_skill,used_validate,n_tool_calls,tools,num_turns,seconds,cost_usd,error
+with_skill,missing8,0,True,2,1,0.5,0.05,True,False,2,"Skill,Bash",4,33.2,0.0894174,
+with_skill,scaled8,0,True,20,20,1.0,1.0,True,False,2,"Skill,Bash",4,25.2,0.0869045,
+both_skills,missing8,0,True,20,20,1.0,1.0,True,True,5,"Skill,Skill,Bash,Bash,Bash",8,31.0,0.11103180000000001,
+both_skills,scaled8,0,True,21,20,0.9523809523809523,1.0,True,True,4,"Skill,Skill,Bash,Bash",7,33.7,0.09815680000000002,

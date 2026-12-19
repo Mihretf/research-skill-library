@@ -1,0 +1,15 @@
+The detector standardizes each column, so the large scale differences that validation flagged don't distort the results.
+
+**Findings**
+- **Shared pattern (SVD):** one direction clears the Marchenko-Pastur noise edge (`svd_k=1`, edge ratio 1.11). The 20 rows along it are the likely anomalies.
+- **Group detector:** its quality is 0.114, against 0.050 for shuffled data, so about 2.3x the chance level. The group is real, and its 20 rows nearly match the SVD list.
+- **Norm detector:**
+  - Rows 627 (z=4.2), 665 (z=3.99) and 60 (z=3.9) are the only ones above 3.5.
+  - Rows 665 and 60 are already in the shared group.
+  - Row 627 shows up only on the norm detector. It is a plausible lone outlier, not part of the group.
+  - The other norm-only rows have z of 3.02 or lower, which isn't enough evidence.
+- **Data changes:** none. There were no missing values, duplicates, constant columns or non-numeric columns.
+
+These are suspicious rows to inspect, not proven anomalies. I included 627 because its z-score is strong.
+
+ROWS: 60,683,414,843,561,54,665,501,655,994,22,241,128,939,458,424,921,862,687,589,627
