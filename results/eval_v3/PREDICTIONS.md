@@ -31,3 +31,13 @@ Scored against `../eval-labels/scaled8_labels.npy`.
   verdict "columns on very different scales (standardize before SVD)".
 - Prediction 3 is moot (detect.py already does it).
 - Predictions 4 and 5 not run yet.
+
+## Task missing8 (predictions written before building it)
+missing8 = shared8 (n=1000, d=500, 20 anomalies, strength 8, seed 0) with NaN
+in column f3 for 10 of the 20 anomaly rows.
+
+Predictions:
+- (a) detect.py alone drops those rows, so it catches at most 10/20.
+- (b) Median-imputing first gets 19-20/20.
+- (c) An agent without validate-data may let detect.py drop the rows.
+- (d) An agent with validate-data imputes and finds ~19/20.
