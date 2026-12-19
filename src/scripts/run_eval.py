@@ -6,6 +6,8 @@
 # - Each run gets a brand-new, empty sandbox folder in the system temp dir,
 #   containing ONLY data/<task>.csv. The with_skill sandbox also gets
 #   .claude/skills/anomaly-detection. That is the ONLY difference between the two.
+#   both_skills gets anomaly-detection AND validate-data (eval v3: with vs
+#   without validate-data = both_skills vs with_skill).
 # - The answer keys live in ../eval-labels, outside the repo and outside every
 #   sandbox, so the agent can't read them.
 # - A fresh sandbox per run means nothing (files, memory) carries over between runs.
@@ -24,6 +26,7 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[2]          # research-skills/
 LABELS = REPO.parent / "eval-labels"
 SKILL = REPO / ".claude" / "skills" / "anomaly-detection"
+VALIDATE = REPO / ".claude" / "skills" / "validate-data"
 OUT = REPO / "results" / "eval"
 SANDBOX_ROOT = Path(tempfile.gettempdir()) / "anomaly-eval"
 
@@ -50,9 +53,20 @@ def make_sandbox(cond, task, run):
     box = SANDBOX_ROOT / f"{cond}_{task}_{run}_{int(time.time())}"
     (box / "data").mkdir(parents=True)
     shutil.copy(REPO / "data" / f"{task}.csv", box / "data" / f"{task}.csv")
-    if cond == "with_skill":
+    if cond in ("with_skill", "both_skills"):
         shutil.copytree(SKILL, box / ".claude" / "skills" / "anomaly-detection")
+    if cond == "both_skills":
+        shutil.copytree(VALIDATE, box / ".claude" / "skills" / "validate-data")
     return box
+
+
+def load_truth(task):
+    # labels are saved as <task>_labels.csv (older tasks) or <task>_labels.npy (eval v3)
+    npy = LABELS / f"{task}_labels.npy"
+    if npy.exists():
+        import numpy as np
+        return set(np.flatnonzero(np.load(npy)).tolist())
+    return set(pd.read_csv(LABELS / f"{task}_labels.csv").iloc[:, 0].to_numpy().nonzero()[0].tolist())
 
 
 def parse_transcript(lines):
@@ -106,7 +120,7 @@ def main():
     results = []
     for cond in args.conds:
         for t in args.tasks:
-            truth = set(pd.read_csv(LABELS / f"{t}_labels.csv").iloc[:, 0].to_numpy().nonzero()[0].tolist())
+            truth = load_truth(t)
             for run in range(args.runs):
                 box = make_sandbox(cond, t, run)
                 start = time.time()
@@ -132,7 +146,9 @@ def main():
 
                 used_skill = any(c["tool"] == "Skill" or "detect.py" in json.dumps(c["input"]) for c in calls)
                 row = {"condition": cond, "task": t, "run": run, **score(answer, truth),
-                       "used_skill": used_skill, "n_tool_calls": len(calls),
+                       "used_skill": used_skill,
+                       "used_validate": any("validate" in json.dumps(c["input"]) for c in calls),
+                       "n_tool_calls": len(calls),
                        "tools": ",".join(c["tool"] for c in calls),
                        "num_turns": final.get("num_turns"), "seconds": seconds,
                        "cost_usd": final.get("total_cost_usd"), "error": error}

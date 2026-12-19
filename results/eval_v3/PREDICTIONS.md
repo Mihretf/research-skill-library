@@ -60,3 +60,9 @@ Files: `missing8_detect.json` (detect.py on data/missing8.csv) and
   the skill's own rules an agent should not trust it.
 - (b) held: 20/20 for both SVD and group after median imputing.
 - (c), (d) not run yet.
+
+## Agent eval predictions (written before running)
+Conditions: `with_skill` = anomaly-detection only (WITHOUT validate-data);
+`both_skills` = anomaly-detection + validate-data (WITH). Sonnet, 1 run each.
+- scaled8: both conditions ~20/20 (control, detect.py standardizes).
+- missing8: see (c) and (d) above.
