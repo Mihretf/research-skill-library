@@ -1,9 +1,11 @@
 """Build the fake-citation benchmark (Phase 1, steps 1-3).
 
 Outputs
-  data/lit_bench/real.json   all pulled OpenAlex records (+ Crossref DOI info)
   data/lit_bench/build.json  half the references: id, title, year, first_author
   data/lit_bench/test.json   the other half (locked: score once per method)
+  ../eval-labels/lit_bench/real.json          all pulled OpenAlex records (+ Crossref DOI
+                                              info); outside the repo because comparing it
+                                              with build/test would reveal the fakes
   ../eval-labels/lit_bench_truth.json         id -> label + true record (outside the repo)
   ../eval-labels/lit_invented_check.json      title-similarity check of invented titles
 
@@ -100,7 +102,7 @@ def main():
     print(f"pool: {len(pool)} records; dropped for first-author conflict: {len(dropped)}")
     for r in dropped:
         print(f"   dropped {r['doi']}: OpenAlex {r['first_author']!r}")
-    dump(OUT / "real.json", pool)
+    dump(LABELS / "lit_bench" / "real.json", pool)
 
     rng = random.Random(SEED)
     confirmed = [r for r in pool if r["crossref"]]   # fake sources need a confirmed true record
@@ -129,8 +131,8 @@ def main():
         entries.append({"label": "invented", "claim": bench.make_invented(d, title),
                         "true": None, "year_author_from": d["openalex_id"]})
 
-    flat = [{**e["claim"], "_e": e} for e in entries]
-    build, test = bench.shuffle_split(flat, seed=SEED)
+    flat = [{**e["claim"], "label": e["label"], "_e": e} for e in entries]
+    build, test = bench.stratified_split(flat, seed=SEED)   # each fake type split evenly
     truth = {}
     for split, half in (("build", build), ("test", test)):
         for f in half:

@@ -798,33 +798,33 @@
     "first_author": "Hurtado"
   },
   {
-    "id": "ref134",
-    "title": "Early Detection of DDoS Attacks using Photonic Neural Networks",
-    "year": 2022,
-    "first_author": "Kirtas"
-  },
-  {
-    "id": "ref135",
-    "title": "Three-dimensional waveguide interconnects for scalable integration of photonic neural networks",
+    "id": "ref141",
+    "title": "Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators",
     "year": 2020,
-    "first_author": "Moughames"
+    "first_author": "Nezami"
   },
   {
-    "id": "ref136",
-    "title": "Photonic Perceptron Based on a Kerr Microcomb for High‐Speed, Scalable, Optical Neural Networks",
+    "id": "ref146",
+    "title": "Toward Neuromorphic Photonic Networks of Ultrafast Spiking Laser Neurons",
+    "year": 2021,
+    "first_author": "Robertson"
+  },
+  {
+    "id": "ref154",
+    "title": "Digital twins for neuromorphic photonic edge devices",
+    "year": 2025,
+    "first_author": "Deng"
+  },
+  {
+    "id": "ref162",
+    "title": "Neuromorphic photonics with electro-absorption modulators",
+    "year": 2017,
+    "first_author": "George"
+  },
+  {
+    "id": "ref171",
+    "title": "Imperfect Quantum Photonic Neural Networks",
     "year": 2020,
-    "first_author": "Xu"
-  },
-  {
-    "id": "ref137",
-    "title": "Monolithic indium phosphide neuron with integrated photodetector and laser for cascadable spiking",
-    "year": 1991,
-    "first_author": "Yu"
-  },
-  {
-    "id": "ref138",
-    "title": "Optical attention mechanism using interferometric dot products for transformer acceleration",
-    "year": 2022,
-    "first_author": "Zuo"
+    "first_author": "Ewaniuk"
   }
 ]

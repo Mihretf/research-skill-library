@@ -49,5 +49,29 @@ def shuffle_split(entries, seed=0):
     return items[:half], items[half:]
 
 
+def stratified_split(entries, label_key="label", seed=0):
+    """Shuffle with a fixed seed, assign ids in shuffled order, then split each
+    label 50/50. For odd-sized labels the extra item alternates between build
+    and test, so the halves stay as equal in size as possible.
+    Returns (build, test), each sorted by id."""
+    items = list(entries)
+    random.Random(seed).shuffle(items)
+    width = len(str(len(items)))
+    for i, e in enumerate(items, 1):
+        e["id"] = f"ref{i:0{width}d}"
+    build, test = [], []
+    extra_to_build = True
+    for lab in sorted({e[label_key] for e in items}):
+        group = [e for e in items if e[label_key] == lab]
+        n_build = len(group) // 2
+        if len(group) % 2:
+            n_build += extra_to_build
+            extra_to_build = not extra_to_build
+        build += group[:n_build]
+        test += group[n_build:]
+    key = lambda e: e["id"]
+    return sorted(build, key=key), sorted(test, key=key)
+
+
 def public(entry):
     return {k: entry[k] for k in PUBLIC_FIELDS}

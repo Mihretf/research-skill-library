@@ -65,3 +65,24 @@ Scores: `results/lit_survey/baselines_build.csv`; raw output
 - Prediction 7 held: neither is near 5% real flagged.
 - Caveat: with only 9-15 fakes per type on build, "100%" has wide error bars.
   The plain seed-0 split left wrong-year unbalanced (9 build vs 16 test).
+
+### Change before TEST was ever scored: stratified split (2026-12-19)
+The seed-0 plain shuffle left the fake types uneven (wrong-year 9 build vs 16 test).
+The split was redone stratified by type (`bench.stratified_split`, seed 0) BEFORE
+any method was scored on TEST. Same 275 entries, same ids and claims; 10 entries
+changed half. `real.json` moved out of the repo to `../eval-labels/lit_bench/real.json`
+(comparing it with build/test would reveal the fakes).
+
+New halves: build 138 (100 real, 13 wrong-year, 12 wrong-author, 13 invented),
+test 137 (100 / 12 / 13 / 12).
+
+Baselines rerun on the new BUILD half (`results/lit_survey/baselines_build.csv`,
+`baselines_build_false_alarms.json`; these replace the files above):
+
+| method | wrong_year | wrong_author | invented | real wrongly flagged |
+|---|---|---|---|---|
+| v2 | 13/13 | 12/12 | 13/13 | 24/100 (24%) |
+| v3 | 13/13 | 12/12 | 13/13 | 14/100 (14%) |
+
+The verdicts on predictions 1-7 are unchanged. v3's remaining false alarms:
+8 of 14 are year-only (OpenAlex year differs from the Crossref record it found).

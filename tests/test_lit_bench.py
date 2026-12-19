@@ -3,7 +3,8 @@ import random
 import pytest
 
 from research_skills.lit.bench import (PUBLIC_FIELDS, claim, make_invented, make_wrong_author,
-                                       make_wrong_year, public, shuffle_split)
+                                       make_wrong_year, public, shuffle_split,
+                                       stratified_split)
 
 REC = {"title": "Deep learning with coherent nanophotonic circuits", "year": 2017,
        "first_author": "Shen", "doi": "10.1038/nphoton.2017.93"}
@@ -60,6 +61,23 @@ def test_shuffle_split_is_deterministic_and_half_half():
     assert sorted(e["label"] for e in b1 + t1) == list(range(11))
     b3, _ = shuffle_split([dict(e) for e in entries], seed=1)
     assert [e["label"] for e in b3] != [e["label"] for e in b1]
+
+
+def test_stratified_split_halves_each_label():
+    entries = ([{"label": "real", "n": i} for i in range(10)]
+               + [{"label": "invented", "n": i} for i in range(5)]
+               + [{"label": "wrong_year", "n": i} for i in range(5)]
+               + [{"label": "wrong_author", "n": i} for i in range(5)])
+    b, t = stratified_split([dict(e) for e in entries], seed=0)
+    count = lambda half, lab: sum(e["label"] == lab for e in half)
+    assert count(b, "real") == 5 and count(t, "real") == 5
+    for lab in ("invented", "wrong_year", "wrong_author"):
+        assert {count(b, lab), count(t, lab)} == {2, 3}
+    assert abs(len(b) - len(t)) <= 1
+    assert [e["id"] for e in b] == sorted(e["id"] for e in b)
+    assert sorted(e["id"] for e in b + t) == [f"ref{i:02d}" for i in range(1, 26)]
+    b2, _ = stratified_split([dict(e) for e in entries], seed=0)
+    assert [e["id"] for e in b2] == [e["id"] for e in b]
 
 
 def test_public_hides_everything_but_the_claim():

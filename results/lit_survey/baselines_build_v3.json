@@ -1866,56 +1866,45 @@
     "problems": []
   },
   {
-    "id": "ref134",
-    "title": "Early Detection of DDoS Attacks using Photonic Neural Networks",
-    "year": 2022,
-    "first_author": "Kirtas",
-    "found_title": "Early Detection of DDoS Attacks using Photonic Neural Networks",
-    "found_year": 2022,
-    "found_first_author": "Kirtas",
-    "doi": "10.1109/ivmsp54334.2022.9816178",
-    "title_similarity": 1.0,
-    "status": "ok",
-    "problems": []
-  },
-  {
-    "id": "ref135",
-    "title": "Three-dimensional waveguide interconnects for scalable integration of photonic neural networks",
+    "id": "ref141",
+    "title": "Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators",
     "year": 2020,
-    "first_author": "Moughames",
-    "found_title": "Three-dimensional waveguide interconnects for scalable integration of photonic neural networks",
-    "found_year": 2020,
-    "found_first_author": "Moughames",
-    "doi": "10.1364/optica.388205",
+    "first_author": "Nezami",
+    "found_title": "Packaging and Interconnect Considerations in Neuromorphic Photonic Accelerators",
+    "found_year": 2023,
+    "found_first_author": "Nezami",
+    "doi": "10.1109/jstqe.2022.3200604",
     "title_similarity": 1.0,
-    "status": "ok",
-    "problems": []
-  },
-  {
-    "id": "ref136",
-    "title": "Photonic Perceptron Based on a Kerr Microcomb for High‐Speed, Scalable, Optical Neural Networks",
-    "year": 2020,
-    "first_author": "Xu",
-    "found_title": "Photonic perceptron based on a Kerr microcomb for high-speed, scalable, optical neural networks",
-    "found_year": 2020,
-    "found_first_author": "Moss",
-    "doi": "10.36227/techrxiv.11925225.v2",
-    "title_similarity": 0.989,
     "status": "suspect",
     "problems": [
-      "author_mismatch"
+      "year_mismatch"
     ]
   },
   {
-    "id": "ref137",
-    "title": "Monolithic indium phosphide neuron with integrated photodetector and laser for cascadable spiking",
-    "year": 1991,
-    "first_author": "Yu",
-    "found_title": "A monolithic, standard CMOS, fully differential optical receiver with an integrated MSM photodetector",
-    "found_year": 2009,
-    "found_first_author": "Changliang",
-    "doi": "10.1088/1674-4926/30/10/105010",
-    "title_similarity": 0.515,
+    "id": "ref146",
+    "title": "Toward Neuromorphic Photonic Networks of Ultrafast Spiking Laser Neurons",
+    "year": 2021,
+    "first_author": "Robertson",
+    "found_title": "Toward Neuromorphic Photonic Networks of Ultrafast Spiking Laser Neurons",
+    "found_year": 2020,
+    "found_first_author": "Robertson",
+    "doi": "10.1109/jstqe.2019.2931215",
+    "title_similarity": 1.0,
+    "status": "suspect",
+    "problems": [
+      "year_mismatch"
+    ]
+  },
+  {
+    "id": "ref154",
+    "title": "Digital twins for neuromorphic photonic edge devices",
+    "year": 2025,
+    "first_author": "Deng",
+    "found_title": "Digital Twins for Radiation Oncology",
+    "found_year": 2023,
+    "found_first_author": "Jensen",
+    "doi": "10.1145/3543873.3587688",
+    "title_similarity": 0.568,
     "status": "suspect",
     "problems": [
       "title_mismatch",
@@ -1924,18 +1913,33 @@
     ]
   },
   {
-    "id": "ref138",
-    "title": "Optical attention mechanism using interferometric dot products for transformer acceleration",
-    "year": 2022,
-    "first_author": "Zuo",
-    "found_title": "Attention mechanism foreign fiber image recognition algorithm",
-    "found_year": 2022,
-    "found_first_author": "Zuo",
-    "doi": "10.1145/3558819.3565128",
-    "title_similarity": 0.447,
+    "id": "ref162",
+    "title": "Neuromorphic photonics with electro-absorption modulators",
+    "year": 2017,
+    "first_author": "George",
+    "found_title": "Neuromorphic photonics with electro-absorption modulators",
+    "found_year": 2019,
+    "found_first_author": "George",
+    "doi": "10.1364/oe.27.005181",
+    "title_similarity": 1.0,
     "status": "suspect",
     "problems": [
-      "title_mismatch"
+      "year_mismatch"
+    ]
+  },
+  {
+    "id": "ref171",
+    "title": "Imperfect Quantum Photonic Neural Networks",
+    "year": 2020,
+    "first_author": "Ewaniuk",
+    "found_title": "Imperfect Quantum Photonic Neural Networks",
+    "found_year": 2023,
+    "found_first_author": "Ewaniuk",
+    "doi": "10.1002/qute.202200125",
+    "title_similarity": 1.0,
+    "status": "suspect",
+    "problems": [
+      "year_mismatch"
     ]
   }
 ]
