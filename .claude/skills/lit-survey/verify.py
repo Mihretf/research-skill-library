@@ -5,13 +5,21 @@ from difflib import SequenceMatcher
 import requests
 
 
+ROWS = 5   # v1 read only the first hit, which was often the wrong record
+
+
+def similarity(a, b):
+    return SequenceMatcher(None, a.lower(), b.lower()).ratio()
+
+
 def lookup(title):
+    # fetch the top ROWS Crossref hits and keep the one whose title matches best
     r = requests.get("https://api.crossref.org/works",
-                     params={"query.bibliographic": title, "rows": 1}, timeout=20)
+                     params={"query.bibliographic": title, "rows": ROWS}, timeout=20)
     items = r.json()["message"]["items"]
     if not items:
         return None
-    it = items[0]
+    it = max(items, key=lambda x: similarity(title, (x.get("title") or [""])[0]))
     return {
         "found_title": (it.get("title") or [""])[0],
         "found_year": (it.get("issued", {}).get("date-parts") or [[None]])[0][0],
@@ -24,7 +32,7 @@ def check(ref):
     hit = lookup(ref["title"])
     if hit is None:
         return {**ref, "status": "not_found"}
-    sim = SequenceMatcher(None, ref["title"].lower(), hit["found_title"].lower()).ratio()
+    sim = similarity(ref["title"], hit["found_title"])
     problems = []
     if sim < 0.85: problems.append("title_mismatch")
     if ref.get("year") and hit["found_year"] != ref["year"]: problems.append("year_mismatch")

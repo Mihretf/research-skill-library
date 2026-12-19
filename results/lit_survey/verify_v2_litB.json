@@ -1,0 +1,165 @@
+[
+  {
+    "title": "Broadcast and Weight: An Integrated Network For Scalable Photonic Spike Processing",
+    "year": 2014,
+    "first_author": "Tait",
+    "found_title": "Broadcast and Weight: An Integrated Network For Scalable Photonic Spike Processing",
+    "found_year": 2014,
+    "found_first_author": "Tait",
+    "doi": "10.1109/jlt.2014.2345652",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "In-memory computing on a photonic platform",
+    "year": 2019,
+    "first_author": "Ríos",
+    "found_title": "In-memory signal processing and computing based on the integrated phase-change photonic platform",
+    "found_year": 2020,
+    "found_first_author": "Bhaskaran",
+    "doi": "10.1117/12.2569851",
+    "title_similarity": 0.61,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "Large-scale neuromorphic optoelectronic computing with a reconfigurable diffractive processing unit",
+    "year": 2021,
+    "first_author": "Zhou",
+    "found_title": "Large-scale neuromorphic optoelectronic computing with a reconfigurable diffractive processing unit",
+    "found_year": 2021,
+    "found_first_author": "Zhou",
+    "doi": "10.1038/s41566-021-00796-w",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Cryogenic photonic reservoir computing with erbium-doped silicon nitride microrings",
+    "year": 2023,
+    "first_author": "Halvorsen",
+    "found_title": "Photonic integrated erbium-doped silicon nitride amplifiers with intense net gain",
+    "found_year": 2022,
+    "found_first_author": "Liu",
+    "doi": "10.1364/cleo_si.2022.sm4g.4",
+    "title_similarity": 0.6,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "Hybrid optical-electronic convolutional neural networks with optimized diffractive optics for image classification",
+    "year": 2018,
+    "first_author": "Chang",
+    "found_title": "Hybrid optical-electronic convolutional neural networks with optimized diffractive optics for image classification",
+    "found_year": 2018,
+    "found_first_author": "Chang",
+    "doi": "10.1038/s41598-018-30619-y",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Programmable photonic circuits",
+    "year": 2020,
+    "first_author": "Bogaerts",
+    "found_title": "Practical Implementation of Programmable Photonic Circuits",
+    "found_year": 2020,
+    "found_first_author": "Capmany",
+    "doi": "10.1093/oso/9780198844402.003.0006",
+    "title_similarity": 0.68,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "Quantum transport simulations in a programmable nanophotonic processor",
+    "year": 2017,
+    "first_author": "Harris",
+    "found_title": "Quantum transport simulations in a programmable nanophotonic processor",
+    "found_year": 2017,
+    "found_first_author": "Harris",
+    "doi": "10.1038/nphoton.2017.95",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Universal linear optics",
+    "year": 2015,
+    "first_author": "Carolan",
+    "found_title": "Simulating Universal Gaussian Circuits with Linear Optics",
+    "found_year": 2019,
+    "found_first_author": "Chakhmakhchyan",
+    "doi": "10.1364/qim.2019.s4d.1",
+    "title_similarity": 0.57,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "Phase-noise-aware training of thin-film lithium niobate interferometric meshes",
+    "year": 2024,
+    "first_author": "Brandt",
+    "found_title": "Tunable Ultranarrowband Grating Filters in Thin-Film Lithium Niobate",
+    "found_year": null,
+    "found_first_author": null,
+    "doi": "10.1021/acsphotonics.1c00383.s001",
+    "title_similarity": 0.52,
+    "status": "suspect",
+    "problems": [
+      "title_mismatch",
+      "year_mismatch",
+      "author_mismatch"
+    ]
+  },
+  {
+    "title": "An optical neural network using less than 1 photon per multiplication",
+    "year": 2022,
+    "first_author": "Wang",
+    "found_title": "An optical neural network using less than 1 photon per multiplication",
+    "found_year": 2022,
+    "found_first_author": "Wang",
+    "doi": "10.1038/s41467-021-27774-8",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Experimentally realized in situ backpropagation for deep learning in photonic neural networks",
+    "year": 2023,
+    "first_author": "Pai",
+    "found_title": "Experimentally realized in situ backpropagation for deep learning in photonic neural networks",
+    "found_year": 2023,
+    "found_first_author": "Pai",
+    "doi": "10.1126/science.ade8450",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  },
+  {
+    "title": "Superconducting Optoelectronic Circuits for Neuromorphic Computing",
+    "year": 2017,
+    "first_author": "Shainline",
+    "found_title": "Superconducting Optoelectronic Circuits for Neuromorphic Computing",
+    "found_year": 2017,
+    "found_first_author": "Shainline",
+    "doi": "10.1103/physrevapplied.7.034013",
+    "title_similarity": 1.0,
+    "status": "ok",
+    "problems": []
+  }
+]

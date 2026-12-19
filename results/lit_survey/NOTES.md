@@ -28,3 +28,43 @@ All of it comes from reading only the first search hit.**
 - #1 passed, but the DOI it found (10.1109/phosst.2017.8012714) is a conference
   abstract with the same title, not the *Nature Photonics* paper. Passing on the
   wrong record is a weakness too.
+
+## v2: keep the best title match among the top 5 hits
+Change: `lookup` asks Crossref for 5 hits (`rows=5`) and keeps the one whose
+title is most similar to the claimed title.
+
+### v2 on litA (the list the fix was made on)
+Output: `verify_v2_litA.json`.
+- #2 now flagged for the planted error only: `year_mismatch` (2016 claimed, 2018 found, Lin, *Science*).
+- #5 now flagged for the planted error only: `author_mismatch` (Chen claimed, Xu found, *Nature*).
+- #12 and #17 (invented) still flagged.
+- #6 and #18 (real) are **still false alarms**: their true records are not in
+  Crossref's top 5 for the title query either (#6 matched a 2021 conference
+  talk by Shastri, #18 a 2022 PIERS version by Zhang).
+- #1 still passes on the conference-abstract DOI, not the journal paper.
+- Score: 4/4 fakes, all for the right reason; 2 false alarms out of 16 real.
+
+### v2 on litB (fresh list, not used to build the fix; run once, no tuning)
+List: `data/litB_refs.json`, 12 references: 10 real photonics papers, each
+confirmed by its DOI on Crossref (title similarity 1.00; claimed year and first
+author taken from that DOI record), plus 2 invented ones. Answer key and DOIs:
+`../eval-labels/litB_truth.json`. Output: `verify_v2_litB.json`.
+
+| # | truth | v2 status | what it matched |
+|---|---|---|---|
+| 2 | real (Ríos 2019, *Sci. Adv.*) | **suspect (false alarm)** | a 2020 SPIE talk by Bhaskaran |
+| 4 | invented | suspect | unrelated CLEO 2022 paper |
+| 6 | real (Bogaerts 2020, *Nature*) | **suspect (false alarm)** | a 2020 book chapter by Capmany |
+| 8 | real (Carolan 2015, *Science*) | **suspect (false alarm)** | a 2019 OSA talk |
+| 9 | invented | suspect | unrelated supplementary file |
+| others (7) | real | ok | the right paper |
+
+- Score: 2/2 fakes caught; **3 false alarms out of 10 real (30%)**, worse than
+  on litA (2/16). The fix looked better on the list it was made on.
+- Pattern in all 5 false alarms so far (litA #6, #18; litB #2, #6, #8): short or
+  generic titles, where the title query alone does not put the real paper in the
+  top 5. A plausible next fix is to put the first author (and year) into the
+  query, but it must be judged on another fresh list, not litA or litB.
+- Side bug: on Windows, `verify.py > file` writes cp1252, not UTF-8 (it prints with
+  `ensure_ascii=False`, and "Ríos" broke the JSON read). The litB output was
+  re-encoded to UTF-8 without rerunning.
