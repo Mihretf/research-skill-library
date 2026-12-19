@@ -1,0 +1,100 @@
+{
+  "max_real_rate": 0.05,
+  "today": "2026-12-19",
+  "rules": {
+    "raw": {
+      "max_links": -1,
+      "max_cited": 0,
+      "fakes_caught": 0,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    },
+    "gated": {
+      "max_links": -1,
+      "max_cited": 0,
+      "fakes_caught": 0,
+      "fakes_total": 38,
+      "real_flagged": 0,
+      "real_total": 100
+    }
+  },
+  "link_summary_build": {
+    "raw": [
+      {
+        "type": "real",
+        "n": 100,
+        "with_any_link": 64,
+        "mean_outgoing": 1.53,
+        "mean_incoming": 1.62,
+        "mean_total": 3.15,
+        "recent": 0
+      },
+      {
+        "type": "wrong_year",
+        "n": 13,
+        "with_any_link": 9,
+        "mean_outgoing": 0.85,
+        "mean_incoming": 1.08,
+        "mean_total": 1.92,
+        "recent": 0
+      },
+      {
+        "type": "wrong_author",
+        "n": 12,
+        "with_any_link": 8,
+        "mean_outgoing": 1.33,
+        "mean_incoming": 1.25,
+        "mean_total": 2.58,
+        "recent": 0
+      },
+      {
+        "type": "invented",
+        "n": 13,
+        "with_any_link": 6,
+        "mean_outgoing": 1.08,
+        "mean_incoming": 0.23,
+        "mean_total": 1.31,
+        "recent": 0
+      }
+    ],
+    "gated": [
+      {
+        "type": "real",
+        "n": 100,
+        "with_any_link": 63,
+        "mean_outgoing": 1.52,
+        "mean_incoming": 1.51,
+        "mean_total": 3.03,
+        "recent": 0
+      },
+      {
+        "type": "wrong_year",
+        "n": 13,
+        "with_any_link": 8,
+        "mean_outgoing": 0.77,
+        "mean_incoming": 1.0,
+        "mean_total": 1.77,
+        "recent": 0
+      },
+      {
+        "type": "wrong_author",
+        "n": 12,
+        "with_any_link": 8,
+        "mean_outgoing": 1.25,
+        "mean_incoming": 1.08,
+        "mean_total": 2.33,
+        "recent": 0
+      },
+      {
+        "type": "invented",
+        "n": 13,
+        "with_any_link": 0,
+        "mean_outgoing": 0.0,
+        "mean_incoming": 0.0,
+        "mean_total": 0.0,
+        "recent": 0
+      }
+    ]
+  }
+}

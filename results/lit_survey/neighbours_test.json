@@ -1,0 +1,2198 @@
+{
+  "raw": {
+    "ref134": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W4285035997",
+      "cited_by": 20,
+      "recent": false
+    },
+    "ref135": {
+      "outgoing": 1,
+      "incoming": 6,
+      "total": 7,
+      "openalex_id": "W3020199533",
+      "cited_by": 156,
+      "recent": false
+    },
+    "ref136": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3127562259",
+      "cited_by": 103,
+      "recent": false
+    },
+    "ref137": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2135512375",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref138": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4307346138",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref139": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2771114131",
+      "cited_by": 331,
+      "recent": false
+    },
+    "ref140": {
+      "outgoing": 7,
+      "incoming": 3,
+      "total": 10,
+      "openalex_id": "W4402694963",
+      "cited_by": 458,
+      "recent": false
+    },
+    "ref142": {
+      "outgoing": 1,
+      "incoming": 5,
+      "total": 6,
+      "openalex_id": "W3010964076",
+      "cited_by": 46,
+      "recent": false
+    },
+    "ref143": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4403598784",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref144": {
+      "outgoing": 4,
+      "incoming": 0,
+      "total": 4,
+      "openalex_id": "W3203981982",
+      "cited_by": 13,
+      "recent": false
+    },
+    "ref145": {
+      "outgoing": 7,
+      "incoming": 2,
+      "total": 9,
+      "openalex_id": "W4391312451",
+      "cited_by": 98,
+      "recent": false
+    },
+    "ref147": {
+      "outgoing": 2,
+      "incoming": 2,
+      "total": 4,
+      "openalex_id": "W3048785337",
+      "cited_by": 68,
+      "recent": false
+    },
+    "ref148": {
+      "outgoing": 6,
+      "incoming": 0,
+      "total": 6,
+      "openalex_id": "W4415965229",
+      "cited_by": 38,
+      "recent": false
+    },
+    "ref149": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2738832874",
+      "cited_by": 9,
+      "recent": false
+    },
+    "ref150": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4404495675",
+      "cited_by": 53,
+      "recent": false
+    },
+    "ref151": {
+      "outgoing": 5,
+      "incoming": 0,
+      "total": 5,
+      "openalex_id": "W4400683714",
+      "cited_by": 30,
+      "recent": false
+    },
+    "ref152": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4321635597",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref153": {
+      "outgoing": 1,
+      "incoming": 3,
+      "total": 4,
+      "openalex_id": "W4225097819",
+      "cited_by": 39,
+      "recent": false
+    },
+    "ref155": {
+      "outgoing": 0,
+      "incoming": 11,
+      "total": 11,
+      "openalex_id": "W3045731019",
+      "cited_by": 212,
+      "recent": false
+    },
+    "ref156": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390492945",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref157": {
+      "outgoing": 1,
+      "incoming": 8,
+      "total": 9,
+      "openalex_id": "W2943528195",
+      "cited_by": 216,
+      "recent": false
+    },
+    "ref158": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W3131912773",
+      "cited_by": 10,
+      "recent": false
+    },
+    "ref159": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4399762036",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref160": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4220844009",
+      "cited_by": 20,
+      "recent": false
+    },
+    "ref161": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2096179353",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref163": {
+      "outgoing": 2,
+      "incoming": 3,
+      "total": 5,
+      "openalex_id": "W4319439240",
+      "cited_by": 112,
+      "recent": false
+    },
+    "ref164": {
+      "outgoing": 7,
+      "incoming": 1,
+      "total": 8,
+      "openalex_id": "W4389189529",
+      "cited_by": 86,
+      "recent": false
+    },
+    "ref165": {
+      "outgoing": 1,
+      "incoming": 7,
+      "total": 8,
+      "openalex_id": "W3015081725",
+      "cited_by": 279,
+      "recent": false
+    },
+    "ref166": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4401389039",
+      "cited_by": 269,
+      "recent": false
+    },
+    "ref167": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W2897941039",
+      "cited_by": 173,
+      "recent": false
+    },
+    "ref168": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2128428339",
+      "cited_by": 11,
+      "recent": false
+    },
+    "ref169": {
+      "outgoing": 2,
+      "incoming": 5,
+      "total": 7,
+      "openalex_id": "W4302287498",
+      "cited_by": 87,
+      "recent": false
+    },
+    "ref170": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4385316365",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref172": {
+      "outgoing": 2,
+      "incoming": 11,
+      "total": 13,
+      "openalex_id": "W2803706985",
+      "cited_by": 255,
+      "recent": false
+    },
+    "ref173": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2063382757",
+      "cited_by": 8,
+      "recent": false
+    },
+    "ref174": {
+      "outgoing": 13,
+      "incoming": 0,
+      "total": 13,
+      "openalex_id": "W4406100890",
+      "cited_by": 25,
+      "recent": false
+    },
+    "ref175": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390493026",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref176": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4312714398",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref177": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3192292030",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref178": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4231498522",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref179": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3081868103",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref180": {
+      "outgoing": 3,
+      "incoming": 3,
+      "total": 6,
+      "openalex_id": "W4281384453",
+      "cited_by": 34,
+      "recent": false
+    },
+    "ref181": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390189669",
+      "cited_by": 18,
+      "recent": false
+    },
+    "ref182": {
+      "outgoing": 5,
+      "incoming": 3,
+      "total": 8,
+      "openalex_id": "W4225947491",
+      "cited_by": 47,
+      "recent": false
+    },
+    "ref183": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4390941007",
+      "cited_by": 38,
+      "recent": false
+    },
+    "ref184": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4390189303",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref185": {
+      "outgoing": 2,
+      "incoming": 2,
+      "total": 4,
+      "openalex_id": "W3111554287",
+      "cited_by": 47,
+      "recent": false
+    },
+    "ref186": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4384820334",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref187": {
+      "outgoing": 5,
+      "incoming": 0,
+      "total": 5,
+      "openalex_id": "W4402231996",
+      "cited_by": 5,
+      "recent": false
+    },
+    "ref188": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4205207045",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref189": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2144969841",
+      "cited_by": 14,
+      "recent": false
+    },
+    "ref190": {
+      "outgoing": 1,
+      "incoming": 2,
+      "total": 3,
+      "openalex_id": "W3082300105",
+      "cited_by": 35,
+      "recent": false
+    },
+    "ref191": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390917100",
+      "cited_by": 30,
+      "recent": false
+    },
+    "ref192": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2890746837",
+      "cited_by": 13,
+      "recent": false
+    },
+    "ref193": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2010560014",
+      "cited_by": 46,
+      "recent": false
+    },
+    "ref194": {
+      "outgoing": 4,
+      "incoming": 2,
+      "total": 6,
+      "openalex_id": "W4289536185",
+      "cited_by": 44,
+      "recent": false
+    },
+    "ref195": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4412902051",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref196": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W3153010652",
+      "cited_by": 70,
+      "recent": false
+    },
+    "ref197": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2135217717",
+      "cited_by": 133,
+      "recent": false
+    },
+    "ref198": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4412605380",
+      "cited_by": 61,
+      "recent": false
+    },
+    "ref199": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W3013837193",
+      "cited_by": 69,
+      "recent": false
+    },
+    "ref200": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4416203961",
+      "cited_by": 6,
+      "recent": false
+    },
+    "ref201": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4386429900",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref202": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4414461557",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref203": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2890495499",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref204": {
+      "outgoing": 0,
+      "incoming": 2,
+      "total": 2,
+      "openalex_id": "W4283072048",
+      "cited_by": 160,
+      "recent": false
+    },
+    "ref205": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2046542508",
+      "cited_by": 133,
+      "recent": false
+    },
+    "ref206": {
+      "outgoing": 1,
+      "incoming": 5,
+      "total": 6,
+      "openalex_id": "W4226293750",
+      "cited_by": 106,
+      "recent": false
+    },
+    "ref207": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2517231752",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref208": {
+      "outgoing": 2,
+      "incoming": 5,
+      "total": 7,
+      "openalex_id": "W3153257371",
+      "cited_by": 87,
+      "recent": false
+    },
+    "ref209": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4321021551",
+      "cited_by": 11,
+      "recent": false
+    },
+    "ref210": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2112349418",
+      "cited_by": 8,
+      "recent": false
+    },
+    "ref211": {
+      "outgoing": 11,
+      "incoming": 2,
+      "total": 13,
+      "openalex_id": "W4389817732",
+      "cited_by": 55,
+      "recent": false
+    },
+    "ref212": {
+      "outgoing": 0,
+      "incoming": 4,
+      "total": 4,
+      "openalex_id": "W2603756415",
+      "cited_by": 109,
+      "recent": false
+    },
+    "ref213": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W3130268397",
+      "cited_by": 3,
+      "recent": false
+    },
+    "ref214": {
+      "outgoing": 0,
+      "incoming": 3,
+      "total": 3,
+      "openalex_id": "W3015841640",
+      "cited_by": 124,
+      "recent": false
+    },
+    "ref215": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2082390674",
+      "cited_by": 79,
+      "recent": false
+    },
+    "ref216": {
+      "outgoing": 0,
+      "incoming": 2,
+      "total": 2,
+      "openalex_id": "W3135765004",
+      "cited_by": 13,
+      "recent": false
+    },
+    "ref217": {
+      "outgoing": 5,
+      "incoming": 2,
+      "total": 7,
+      "openalex_id": "W4295886600",
+      "cited_by": 75,
+      "recent": false
+    },
+    "ref218": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4393174598",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref219": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W4407264281",
+      "cited_by": 31,
+      "recent": false
+    },
+    "ref220": {
+      "outgoing": 9,
+      "incoming": 4,
+      "total": 13,
+      "openalex_id": "W3163979631",
+      "cited_by": 237,
+      "recent": false
+    },
+    "ref221": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4315779548",
+      "cited_by": 25,
+      "recent": false
+    },
+    "ref222": {
+      "outgoing": 4,
+      "incoming": 1,
+      "total": 5,
+      "openalex_id": "W4311081286",
+      "cited_by": 10,
+      "recent": false
+    },
+    "ref223": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4413461362",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref224": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W3029867615",
+      "cited_by": 163,
+      "recent": false
+    },
+    "ref225": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4386428161",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref226": {
+      "outgoing": 2,
+      "incoming": 1,
+      "total": 3,
+      "openalex_id": "W3116288815",
+      "cited_by": 36,
+      "recent": false
+    },
+    "ref227": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W3166718367",
+      "cited_by": 42,
+      "recent": false
+    },
+    "ref228": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4415796174",
+      "cited_by": 7,
+      "recent": false
+    },
+    "ref229": {
+      "outgoing": 4,
+      "incoming": 7,
+      "total": 11,
+      "openalex_id": "W3165876013",
+      "cited_by": 228,
+      "recent": false
+    },
+    "ref230": {
+      "outgoing": 3,
+      "incoming": 7,
+      "total": 10,
+      "openalex_id": "W2992359756",
+      "cited_by": 161,
+      "recent": false
+    },
+    "ref231": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W1858037095",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref232": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2990543341",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref233": {
+      "outgoing": 1,
+      "incoming": 18,
+      "total": 19,
+      "openalex_id": "W2904694042",
+      "cited_by": 547,
+      "recent": false
+    },
+    "ref234": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4413535585",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref235": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4297796354",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref236": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W1965615333",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref237": {
+      "outgoing": 6,
+      "incoming": 3,
+      "total": 9,
+      "openalex_id": "W4377001550",
+      "cited_by": 77,
+      "recent": false
+    },
+    "ref238": {
+      "outgoing": 5,
+      "incoming": 3,
+      "total": 8,
+      "openalex_id": "W4294156694",
+      "cited_by": 44,
+      "recent": false
+    },
+    "ref239": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4415311772",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref240": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4226408722",
+      "cited_by": 20,
+      "recent": false
+    },
+    "ref241": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390966041",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref242": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4388214378",
+      "cited_by": 5,
+      "recent": false
+    },
+    "ref243": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4414324787",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref244": {
+      "outgoing": 2,
+      "incoming": 6,
+      "total": 8,
+      "openalex_id": "W3006951342",
+      "cited_by": 106,
+      "recent": false
+    },
+    "ref245": {
+      "outgoing": 7,
+      "incoming": 1,
+      "total": 8,
+      "openalex_id": "W4389189529",
+      "cited_by": 86,
+      "recent": false
+    },
+    "ref246": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4408091793",
+      "cited_by": 29,
+      "recent": false
+    },
+    "ref247": {
+      "outgoing": 2,
+      "incoming": 13,
+      "total": 15,
+      "openalex_id": "W2964082513",
+      "cited_by": 412,
+      "recent": false
+    },
+    "ref248": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2068590280",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref249": {
+      "outgoing": 2,
+      "incoming": 4,
+      "total": 6,
+      "openalex_id": "W4214952756",
+      "cited_by": 54,
+      "recent": false
+    },
+    "ref250": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3011851740",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref251": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W7129049892",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref252": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4214939304",
+      "cited_by": 3,
+      "recent": false
+    },
+    "ref253": {
+      "outgoing": 4,
+      "incoming": 4,
+      "total": 8,
+      "openalex_id": "W3203002989",
+      "cited_by": 94,
+      "recent": false
+    },
+    "ref254": {
+      "outgoing": 0,
+      "incoming": 37,
+      "total": 37,
+      "openalex_id": "W2739588406",
+      "cited_by": 1025,
+      "recent": false
+    },
+    "ref255": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4406034683",
+      "cited_by": 70,
+      "recent": false
+    },
+    "ref256": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2518633180",
+      "cited_by": 7,
+      "recent": false
+    },
+    "ref257": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4417526878",
+      "cited_by": 2,
+      "recent": true
+    },
+    "ref258": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2090094723",
+      "cited_by": 3,
+      "recent": false
+    },
+    "ref259": {
+      "outgoing": 5,
+      "incoming": 0,
+      "total": 5,
+      "openalex_id": "W4385413529",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref260": {
+      "outgoing": 6,
+      "incoming": 0,
+      "total": 6,
+      "openalex_id": "W4394892203",
+      "cited_by": 57,
+      "recent": false
+    },
+    "ref261": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W3081570945",
+      "cited_by": 39,
+      "recent": false
+    },
+    "ref262": {
+      "outgoing": 4,
+      "incoming": 3,
+      "total": 7,
+      "openalex_id": "W3042511445",
+      "cited_by": 35,
+      "recent": false
+    },
+    "ref263": {
+      "outgoing": 2,
+      "incoming": 1,
+      "total": 3,
+      "openalex_id": "W3214258217",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref264": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W3180004459",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref265": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2966906743",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref266": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4285530802",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref267": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4399665495",
+      "cited_by": 70,
+      "recent": false
+    },
+    "ref268": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4387771163",
+      "cited_by": 6,
+      "recent": false
+    },
+    "ref269": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4285251817",
+      "cited_by": 15,
+      "recent": false
+    },
+    "ref270": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W2984051787",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref271": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4414008772",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref272": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4392110539",
+      "cited_by": 18,
+      "recent": false
+    },
+    "ref273": {
+      "outgoing": 4,
+      "incoming": 3,
+      "total": 7,
+      "openalex_id": "W3165792778",
+      "cited_by": 31,
+      "recent": false
+    },
+    "ref274": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2898297182",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref275": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2029752115",
+      "cited_by": 1,
+      "recent": false
+    }
+  },
+  "gated": {
+    "ref134": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W4285035997",
+      "cited_by": 20,
+      "recent": false
+    },
+    "ref135": {
+      "outgoing": 1,
+      "incoming": 6,
+      "total": 7,
+      "openalex_id": "W3020199533",
+      "cited_by": 156,
+      "recent": false
+    },
+    "ref136": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3127562259",
+      "cited_by": 103,
+      "recent": false
+    },
+    "ref137": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref138": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref139": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2771114131",
+      "cited_by": 331,
+      "recent": false
+    },
+    "ref140": {
+      "outgoing": 7,
+      "incoming": 3,
+      "total": 10,
+      "openalex_id": "W4402694963",
+      "cited_by": 458,
+      "recent": false
+    },
+    "ref142": {
+      "outgoing": 1,
+      "incoming": 5,
+      "total": 6,
+      "openalex_id": "W3010964076",
+      "cited_by": 46,
+      "recent": false
+    },
+    "ref143": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4403598784",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref144": {
+      "outgoing": 4,
+      "incoming": 0,
+      "total": 4,
+      "openalex_id": "W3203981982",
+      "cited_by": 13,
+      "recent": false
+    },
+    "ref145": {
+      "outgoing": 7,
+      "incoming": 2,
+      "total": 9,
+      "openalex_id": "W4391312451",
+      "cited_by": 98,
+      "recent": false
+    },
+    "ref147": {
+      "outgoing": 2,
+      "incoming": 2,
+      "total": 4,
+      "openalex_id": "W3048785337",
+      "cited_by": 68,
+      "recent": false
+    },
+    "ref148": {
+      "outgoing": 6,
+      "incoming": 0,
+      "total": 6,
+      "openalex_id": "W4415965229",
+      "cited_by": 38,
+      "recent": false
+    },
+    "ref149": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref150": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4404495675",
+      "cited_by": 53,
+      "recent": false
+    },
+    "ref151": {
+      "outgoing": 5,
+      "incoming": 0,
+      "total": 5,
+      "openalex_id": "W4400683714",
+      "cited_by": 30,
+      "recent": false
+    },
+    "ref152": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4321635597",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref153": {
+      "outgoing": 1,
+      "incoming": 3,
+      "total": 4,
+      "openalex_id": "W4225097819",
+      "cited_by": 39,
+      "recent": false
+    },
+    "ref155": {
+      "outgoing": 0,
+      "incoming": 11,
+      "total": 11,
+      "openalex_id": "W3045731019",
+      "cited_by": 212,
+      "recent": false
+    },
+    "ref156": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390492945",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref157": {
+      "outgoing": 1,
+      "incoming": 7,
+      "total": 8,
+      "openalex_id": "W2943528195",
+      "cited_by": 216,
+      "recent": false
+    },
+    "ref158": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W3131912773",
+      "cited_by": 10,
+      "recent": false
+    },
+    "ref159": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4399762036",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref160": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4220844009",
+      "cited_by": 20,
+      "recent": false
+    },
+    "ref161": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2096179353",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref163": {
+      "outgoing": 2,
+      "incoming": 3,
+      "total": 5,
+      "openalex_id": "W4319439240",
+      "cited_by": 112,
+      "recent": false
+    },
+    "ref164": {
+      "outgoing": 7,
+      "incoming": 1,
+      "total": 8,
+      "openalex_id": "W4389189529",
+      "cited_by": 86,
+      "recent": false
+    },
+    "ref165": {
+      "outgoing": 1,
+      "incoming": 7,
+      "total": 8,
+      "openalex_id": "W3015081725",
+      "cited_by": 279,
+      "recent": false
+    },
+    "ref166": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4401389039",
+      "cited_by": 269,
+      "recent": false
+    },
+    "ref167": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W2897941039",
+      "cited_by": 173,
+      "recent": false
+    },
+    "ref168": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2128428339",
+      "cited_by": 11,
+      "recent": false
+    },
+    "ref169": {
+      "outgoing": 2,
+      "incoming": 5,
+      "total": 7,
+      "openalex_id": "W4302287498",
+      "cited_by": 87,
+      "recent": false
+    },
+    "ref170": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4385316365",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref172": {
+      "outgoing": 2,
+      "incoming": 11,
+      "total": 13,
+      "openalex_id": "W2803706985",
+      "cited_by": 255,
+      "recent": false
+    },
+    "ref173": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2063382757",
+      "cited_by": 8,
+      "recent": false
+    },
+    "ref174": {
+      "outgoing": 13,
+      "incoming": 0,
+      "total": 13,
+      "openalex_id": "W4406100890",
+      "cited_by": 25,
+      "recent": false
+    },
+    "ref175": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390493026",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref176": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4312714398",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref177": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3192292030",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref178": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4231498522",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref179": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3081868103",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref180": {
+      "outgoing": 3,
+      "incoming": 3,
+      "total": 6,
+      "openalex_id": "W4281384453",
+      "cited_by": 34,
+      "recent": false
+    },
+    "ref181": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390189669",
+      "cited_by": 18,
+      "recent": false
+    },
+    "ref182": {
+      "outgoing": 5,
+      "incoming": 3,
+      "total": 8,
+      "openalex_id": "W4225947491",
+      "cited_by": 47,
+      "recent": false
+    },
+    "ref183": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4390941007",
+      "cited_by": 38,
+      "recent": false
+    },
+    "ref184": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4390189303",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref185": {
+      "outgoing": 2,
+      "incoming": 2,
+      "total": 4,
+      "openalex_id": "W3111554287",
+      "cited_by": 47,
+      "recent": false
+    },
+    "ref186": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4384820334",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref187": {
+      "outgoing": 5,
+      "incoming": 0,
+      "total": 5,
+      "openalex_id": "W4402231996",
+      "cited_by": 5,
+      "recent": false
+    },
+    "ref188": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4205207045",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref189": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2144969841",
+      "cited_by": 14,
+      "recent": false
+    },
+    "ref190": {
+      "outgoing": 1,
+      "incoming": 2,
+      "total": 3,
+      "openalex_id": "W3082300105",
+      "cited_by": 35,
+      "recent": false
+    },
+    "ref191": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref192": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2890746837",
+      "cited_by": 13,
+      "recent": false
+    },
+    "ref193": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2010560014",
+      "cited_by": 46,
+      "recent": false
+    },
+    "ref194": {
+      "outgoing": 4,
+      "incoming": 2,
+      "total": 6,
+      "openalex_id": "W4289536185",
+      "cited_by": 44,
+      "recent": false
+    },
+    "ref195": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4412902051",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref196": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W3153010652",
+      "cited_by": 70,
+      "recent": false
+    },
+    "ref197": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2135217717",
+      "cited_by": 133,
+      "recent": false
+    },
+    "ref198": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4412605380",
+      "cited_by": 61,
+      "recent": false
+    },
+    "ref199": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W3013837193",
+      "cited_by": 69,
+      "recent": false
+    },
+    "ref200": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4416203961",
+      "cited_by": 6,
+      "recent": false
+    },
+    "ref201": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref202": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4414461557",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref203": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2890495499",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref204": {
+      "outgoing": 0,
+      "incoming": 2,
+      "total": 2,
+      "openalex_id": "W4283072048",
+      "cited_by": 160,
+      "recent": false
+    },
+    "ref205": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2046542508",
+      "cited_by": 133,
+      "recent": false
+    },
+    "ref206": {
+      "outgoing": 1,
+      "incoming": 5,
+      "total": 6,
+      "openalex_id": "W4226293750",
+      "cited_by": 106,
+      "recent": false
+    },
+    "ref207": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2517231752",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref208": {
+      "outgoing": 2,
+      "incoming": 5,
+      "total": 7,
+      "openalex_id": "W3153257371",
+      "cited_by": 87,
+      "recent": false
+    },
+    "ref209": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4321021551",
+      "cited_by": 11,
+      "recent": false
+    },
+    "ref210": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref211": {
+      "outgoing": 11,
+      "incoming": 2,
+      "total": 13,
+      "openalex_id": "W4389817732",
+      "cited_by": 55,
+      "recent": false
+    },
+    "ref212": {
+      "outgoing": 0,
+      "incoming": 4,
+      "total": 4,
+      "openalex_id": "W2603756415",
+      "cited_by": 109,
+      "recent": false
+    },
+    "ref213": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W3130268397",
+      "cited_by": 3,
+      "recent": false
+    },
+    "ref214": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref215": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2082390674",
+      "cited_by": 79,
+      "recent": false
+    },
+    "ref216": {
+      "outgoing": 0,
+      "incoming": 2,
+      "total": 2,
+      "openalex_id": "W3135765004",
+      "cited_by": 13,
+      "recent": false
+    },
+    "ref217": {
+      "outgoing": 4,
+      "incoming": 2,
+      "total": 6,
+      "openalex_id": "W4295886600",
+      "cited_by": 75,
+      "recent": false
+    },
+    "ref218": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4393174598",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref219": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W4407264281",
+      "cited_by": 31,
+      "recent": false
+    },
+    "ref220": {
+      "outgoing": 9,
+      "incoming": 4,
+      "total": 13,
+      "openalex_id": "W3163979631",
+      "cited_by": 237,
+      "recent": false
+    },
+    "ref221": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4315779548",
+      "cited_by": 25,
+      "recent": false
+    },
+    "ref222": {
+      "outgoing": 4,
+      "incoming": 1,
+      "total": 5,
+      "openalex_id": "W4311081286",
+      "cited_by": 10,
+      "recent": false
+    },
+    "ref223": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4413461362",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref224": {
+      "outgoing": 1,
+      "incoming": 1,
+      "total": 2,
+      "openalex_id": "W3029867615",
+      "cited_by": 163,
+      "recent": false
+    },
+    "ref225": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4386428161",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref226": {
+      "outgoing": 2,
+      "incoming": 1,
+      "total": 3,
+      "openalex_id": "W3116288815",
+      "cited_by": 36,
+      "recent": false
+    },
+    "ref227": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref228": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4415796174",
+      "cited_by": 7,
+      "recent": false
+    },
+    "ref229": {
+      "outgoing": 4,
+      "incoming": 7,
+      "total": 11,
+      "openalex_id": "W3165876013",
+      "cited_by": 228,
+      "recent": false
+    },
+    "ref230": {
+      "outgoing": 3,
+      "incoming": 7,
+      "total": 10,
+      "openalex_id": "W2992359756",
+      "cited_by": 161,
+      "recent": false
+    },
+    "ref231": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W1858037095",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref232": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W2990543341",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref233": {
+      "outgoing": 1,
+      "incoming": 17,
+      "total": 18,
+      "openalex_id": "W2904694042",
+      "cited_by": 547,
+      "recent": false
+    },
+    "ref234": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4413535585",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref235": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4297796354",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref236": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W1965615333",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref237": {
+      "outgoing": 6,
+      "incoming": 3,
+      "total": 9,
+      "openalex_id": "W4377001550",
+      "cited_by": 77,
+      "recent": false
+    },
+    "ref238": {
+      "outgoing": 5,
+      "incoming": 3,
+      "total": 8,
+      "openalex_id": "W4294156694",
+      "cited_by": 44,
+      "recent": false
+    },
+    "ref239": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4415311772",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref240": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4226408722",
+      "cited_by": 20,
+      "recent": false
+    },
+    "ref241": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4390966041",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref242": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4388214378",
+      "cited_by": 5,
+      "recent": false
+    },
+    "ref243": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4414324787",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref244": {
+      "outgoing": 2,
+      "incoming": 6,
+      "total": 8,
+      "openalex_id": "W3006951342",
+      "cited_by": 106,
+      "recent": false
+    },
+    "ref245": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref246": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4408091793",
+      "cited_by": 29,
+      "recent": false
+    },
+    "ref247": {
+      "outgoing": 2,
+      "incoming": 13,
+      "total": 15,
+      "openalex_id": "W2964082513",
+      "cited_by": 412,
+      "recent": false
+    },
+    "ref248": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2068590280",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref249": {
+      "outgoing": 2,
+      "incoming": 4,
+      "total": 6,
+      "openalex_id": "W4214952756",
+      "cited_by": 54,
+      "recent": false
+    },
+    "ref250": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W3011851740",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref251": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W7129049892",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref252": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4214939304",
+      "cited_by": 3,
+      "recent": false
+    },
+    "ref253": {
+      "outgoing": 3,
+      "incoming": 4,
+      "total": 7,
+      "openalex_id": "W3203002989",
+      "cited_by": 94,
+      "recent": false
+    },
+    "ref254": {
+      "outgoing": 0,
+      "incoming": 36,
+      "total": 36,
+      "openalex_id": "W2739588406",
+      "cited_by": 1025,
+      "recent": false
+    },
+    "ref255": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4406034683",
+      "cited_by": 70,
+      "recent": false
+    },
+    "ref256": {
+      "outgoing": 0,
+      "incoming": 1,
+      "total": 1,
+      "openalex_id": "W2518633180",
+      "cited_by": 7,
+      "recent": false
+    },
+    "ref257": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4417526878",
+      "cited_by": 2,
+      "recent": true
+    },
+    "ref258": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2090094723",
+      "cited_by": 3,
+      "recent": false
+    },
+    "ref259": {
+      "outgoing": 5,
+      "incoming": 0,
+      "total": 5,
+      "openalex_id": "W4385413529",
+      "cited_by": 4,
+      "recent": false
+    },
+    "ref260": {
+      "outgoing": 6,
+      "incoming": 0,
+      "total": 6,
+      "openalex_id": "W4394892203",
+      "cited_by": 57,
+      "recent": false
+    },
+    "ref261": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref262": {
+      "outgoing": 3,
+      "incoming": 3,
+      "total": 6,
+      "openalex_id": "W3042511445",
+      "cited_by": 35,
+      "recent": false
+    },
+    "ref263": {
+      "outgoing": 2,
+      "incoming": 1,
+      "total": 3,
+      "openalex_id": "W3214258217",
+      "cited_by": 2,
+      "recent": false
+    },
+    "ref264": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref265": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2966906743",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref266": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4285530802",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref267": {
+      "outgoing": 1,
+      "incoming": 0,
+      "total": 1,
+      "openalex_id": "W4399665495",
+      "cited_by": 70,
+      "recent": false
+    },
+    "ref268": {
+      "outgoing": 3,
+      "incoming": 0,
+      "total": 3,
+      "openalex_id": "W4387771163",
+      "cited_by": 6,
+      "recent": false
+    },
+    "ref269": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W4285251817",
+      "cited_by": 15,
+      "recent": false
+    },
+    "ref270": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W2984051787",
+      "cited_by": 1,
+      "recent": false
+    },
+    "ref271": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": null,
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref272": {
+      "outgoing": 2,
+      "incoming": 0,
+      "total": 2,
+      "openalex_id": "W4392110539",
+      "cited_by": 18,
+      "recent": false
+    },
+    "ref273": {
+      "outgoing": 4,
+      "incoming": 3,
+      "total": 7,
+      "openalex_id": "W3165792778",
+      "cited_by": 31,
+      "recent": false
+    },
+    "ref274": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2898297182",
+      "cited_by": 0,
+      "recent": false
+    },
+    "ref275": {
+      "outgoing": 0,
+      "incoming": 0,
+      "total": 0,
+      "openalex_id": "W2029752115",
+      "cited_by": 1,
+      "recent": false
+    }
+  }
+}

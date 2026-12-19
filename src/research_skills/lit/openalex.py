@@ -41,6 +41,7 @@ def parse_work(w):
         "doi": clean_doi(w.get("doi")),
         "title": w.get("title") or w.get("display_name") or "",
         "year": w.get("publication_year"),
+        "publication_date": w.get("publication_date"),
         "first_author": family_from_display(authors[0]) if authors else "",
         "authors": authors,
         "venue": src.get("display_name"),
@@ -64,3 +65,21 @@ def title_search(client, title, rows=5):
     """Top hits for a title query (used to confirm invented titles match nothing)."""
     data = client.get_json(API, {"search": title, "per_page": rows})
     return [parse_work(w) for w in (data or {}).get("results", [])]
+
+
+def work_by_doi(client, doi):
+    """Parsed OpenAlex record for a DOI, or None if OpenAlex does not know it."""
+    data = client.get_json(f"{API}/doi:{doi}")
+    return parse_work(data) if data else None
+
+
+def count_citing_among(client, work_id, among_ids, chunk=100):
+    """How many of among_ids cite work_id (OpenAlex filter cites:, OR-lists of <= 100 ids)."""
+    among = sorted(set(among_ids) - {work_id})
+    total = 0
+    for i in range(0, len(among), chunk):
+        part = among[i:i + chunk]
+        data = client.get_json(API, {"filter": f"cites:{work_id},openalex:{'|'.join(part)}",
+                                     "per_page": 1})
+        total += (data or {}).get("meta", {}).get("count", 0)
+    return total

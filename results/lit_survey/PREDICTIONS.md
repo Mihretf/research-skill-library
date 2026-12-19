@@ -231,3 +231,40 @@ Predictions:
    flagged); no gain, because FS is already at the ceiling on this benchmark.
 4. (Phase 2, prediction 6) FS supervised flags under half as many real TEST
    papers as v3.
+
+## Result: Phase 3 (citation neighbours)
+Files: `neighbours_rule.json` (chosen rules, BUILD link summary), `neighbours_build.json`,
+`neighbours_build.csv`; TEST (scored once): `method_neighbours.csv`,
+`neighbours_test.json`; `figures/lit/neighbours_by_type.png`.
+
+Link counts (raw best candidate; share with >= 1 in-list link, mean total):
+
+| type | BUILD linked | BUILD mean | TEST linked | TEST mean |
+|---|---|---|---|---|
+| real | 64/100 | 3.15 | 78/100 | 3.83 |
+| wrong-year | 9/13 | 1.92 | 8/12 | 3.25 |
+| wrong-author | 8/12 | 2.58 | 9/13 | 2.62 |
+| invented | 6/13 | 1.31 | 3/12 | 1.17 |
+
+Chosen rule on BUILD, both versions: never flag (max_links = -1). No (L, C) on
+the grid keeps real flagged <= 5/100 while catching any fake. On BUILD,
+16/100 real papers have 0 in-list links AND 0 citations overall, the same
+signature as a reference with no record. TEST: 0/37 fakes caught and 0/100
+real flagged, for both versions (by construction of the rule).
+
+- Prediction 1 was wrong: 64% of real BUILD papers have a link inside the list
+  (78% on TEST), not 30-50%. Still, 36/100 have none.
+- Prediction 2 held: wrong-year and wrong-author fakes look like real papers
+  (67-69% linked); none caught.
+- Prediction 3 held: raw catches 0 (<= 4). Invented titles' best candidates are
+  less connected (46% / 25% linked) but overlap heavily with real papers.
+- Prediction 4 was wrong: the title-gated version gives every invented
+  title 0 links and 0 citations, but it catches none. A rule that flags them
+  also flags the 16 isolated real papers, over the 5% limit.
+- Prediction 5: moot. Even "0 links and 0 citations" fails the limit.
+- Prediction 6 held: "recent" applied to 0 BUILD and 1 TEST reference.
+
+Lesson: in a 137-paper list drawn from one field, about a sixth of real papers
+are isolated (mostly recent conference papers nobody cites yet). "A fake has
+no neighbours" holds, but "no neighbours means fake" does not.
+Neighbours can only support other evidence, not decide alone.
