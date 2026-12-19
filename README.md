@@ -13,7 +13,8 @@ This repo plants anomalies in synthetic high-dimensional data and tries to find 
 5. **On real data, tightness alone picks the wrong group.** On three ADBench datasets plain group finds no anomalies (p@m ≤ 0.002), because clusters of normal rows are slightly tighter than the anomalies (0.760 vs 0.647 on optdigits, 0.784 vs 0.742 on musk). Choosing the group by *isolation* instead (tight and far from the other rows) gives p@m 0.99, 1.00 and 0.87 (optdigits, musk, fraud), against 0.01, 0.99 and 0.69 for the best other detector. Plain norm and SVD remain strong baselines on musk and fraud (section 3.6).
 6. **But it needs the group size, and choosing it without labels is unsolved.** Overestimating m by 2× drops the isolation detector to about 0 on all three datasets. Picking the m with the highest isolation chooses the right size only on musk, because small groups look isolated just by being small. Most of the predictions written before these real-data steps were wrong ([`results/PREDICTIONS_real.md`](results/PREDICTIONS_real.md)).
 7. **A skill can make an agent worse.** v1 lost to unaided Claude on 2 of 5 tasks; instructions mattered as much as code. Reading k = 0 as "no anomalies" made Claude answer "none" on two tasks the unaided agent solved. v2 changed what SKILL.md says k = 0 means and added two detectors, and won back one of the two (shared65: 0 → 19 / 20) while still trailing on the other (indep8: 4 / 5 vs 8 / 11) (section 3.8).
-8. **A data-validation skill decided the result when missing values fell on the anomalies.** On a task where 10 of the 20 anomaly rows had a missing value, Claude with only the anomaly-detection skill dropped those rows and found 1 / 20 on all 3 runs; with the validate-data skill added, it filled them with column medians and found 20 / 20 on all 3 runs. This worked only after fixing the skill's own rule, which said to drop rows with missing values when they are under 5% of the table (section 3.9).
+8. **A data-validation skill helped only when the gaps were quiet.** On a synthetic task where 10 of 1,000 rows had a missing value, all of them anomalies, Claude with only the anomaly-detection skill let those rows be dropped and found 1 / 20 on all 3 runs; with the validate-data skill added, it filled them with column medians and found 20 / 20 on all 3 runs. This worked only after fixing the skill's own rule, which said to drop rows with missing values when they are under 5% of the table. When gaps were large (random 1% of cells on real data, which drops 81% of musk's rows), Claude noticed and filled them with or without validate-data (section 3.9).
+9. **Instructions in a skill can override a correct detector.** On real data the group-trust rule made agents report normal rows: on musk with gaps, 3 of 4 runs reported the group detector's 100 rows, all normal, although on the same median-filled data the row-length detector ranks 96 of the 97 anomalies in its top 97 (section 3.9).
 
 ---
 
@@ -500,6 +501,17 @@ The prediction (18–20 vs 90+) was wrong in an instructive way. **All four runs
 
 All four runs filled the gaps again. Without the contiguous block, no run answered "none"; instead three of the four reported the group detector's 100 rows, none of which are anomalies, and one (with validate-data) trusted the row-length scores and caught 97. What decided it was the anomaly-detection skill's own rule, "if group quality is clearly above the null, report that group": on musk the plain group detector finds a tight cluster of normal rows (quality 0.77 against a shuffled null of about 0.10, and 0 / 97 on clean data, as in 3.6). So on real data with random gaps, the second skill was not what mattered: the agent fills the gaps either way, and the weak point is the first skill's rule for trusting the group detector. Across both musk tasks, runs without validate-data caught anomalies 0 times in 4 and runs with it 3 times in 4 (97, 36, 97, 0), but with every run filling the gaps there is no mechanism for that, and 4 runs per condition is too few to rule out chance.
 
+#### What validate-data did, and what it didn't
+
+- **Agents fill large gaps on their own.** On musk with random gaps, `detect.py` dropped 2,465 of 3,062 rows, and all 8 agent runs, with or without validate-data, noticed and filled them with medians.
+- **validate-data changed the outcome only on missing8,** where the gaps were quiet: 10 dropped rows out of 1,000. Without validate-data the agent listed the dropped rows but did not go back to them (1 / 20 on 3 of 3 runs); with it, the agent filled them (20 / 20 on 3 of 3 runs).
+- **Known limitation: on real data, the anomaly-detection skill's rule sent the agent to the wrong rows.** Skill v2 says to trust the group list when its quality beats the shuffled null. On shuffled musk with gaps, 3 of 4 runs followed that rule and reported 100 normal rows; the plain group detector finds a tight normal cluster there (3.6). The one good run trusted the row-length scores instead.
+
+#### Open questions
+
+- **Only trust the group list when another detector agrees?** On musk the agents found almost no overlap between the group list and the row-length list, and the row-length list was the right one (it catches 96 / 97 on median-filled musk). Requiring agreement would have avoided the 100 false alarms; it is untested, and would need to be judged on fresh data.
+- **At what number of dropped rows does an unaided agent stop noticing?** It refilled 2,465 dropped rows of 3,062 every time, and did not refill 10 of 1,000. The threshold in between is unknown.
+
 Sources: `results/eval_v3/random_gaps/scripts.csv`, `results/eval_v3/random_gaps/agent/` (`eval.csv`, transcripts, answers), `results/eval_v3/random_gaps/agent_shuffled/` and `results/eval_v3/PREDICTIONS.md`.
 
 ## 4. Findings
@@ -521,6 +533,7 @@ Sources: `results/eval_v3/random_gaps/scripts.csv`, `results/eval_v3/random_gaps
 - **False alarms on pure noise.** The detector uses the asymptotic Marchenko–Pastur edge with no safety margin, so at finite n the largest noise eigenvalue sometimes crosses it (1 seed in 5 at strength 0). A margin based on the Tracy–Widom distribution would control this.
 - **No standard outlier methods yet.** No Isolation Forest or robust-PCA comparison.
 - **The group detectors need m and are slow at scale.** On synthetic data a guess 4× off loses most of the advantage (3.5). On real data group_isolated needs m much more precisely, and the label-free choice of m works on 1 of 3 datasets (3.6). It also builds n × n tables (about n³ work per iteration), which is fine at n = 1000 but not at n = 100,000.
+- **The skill's group-trust rule fails on real data.** `SKILL.md` tells the agent to report the group list when its quality beats the shuffled null. On musk that list is a tight cluster of normal rows, and 3 of 4 agent runs reported it (3.9). The agent evals are also small: 1–3 runs per condition.
 - **Simplified threshold.** The formula in 2.5 uses s²·m/n for the spike size and ignores small corrections (for example, centering removes a fraction of the signal), so it only approximates where the transition sits.
 
 ## 6. Reproduce
