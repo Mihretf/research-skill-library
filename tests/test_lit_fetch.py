@@ -3,7 +3,7 @@ import json
 import pytest
 import requests
 
-from research_skills.lit.fetch import USER_AGENT, CachedClient, cache_key
+from research_skills.lit.fetch import USER_AGENT, CachedClient, RateLimited, cache_key
 
 
 class Resp:
@@ -87,6 +87,39 @@ def test_offline_raises_on_cache_miss(tmp_path):
     with pytest.raises(LookupError):
         c.get_json("https://api.example/w")
     assert calls == []
+
+
+class RespH(Resp):
+    def __init__(self, status, headers):
+        super().__init__(status)
+        self.headers = headers
+
+
+def test_long_retry_after_fails_fast(tmp_path):
+    c, calls, _ = make(tmp_path, [RespH(429, {"Retry-After": "85771"})])
+    with pytest.raises(RateLimited) as e:
+        c.get_json("https://api.example/w")
+    assert len(calls) == 1 and e.value.wait_seconds == 85771
+
+
+def test_short_retry_after_is_retried(tmp_path):
+    c, calls, _ = make(tmp_path, [RespH(429, {"Retry-After": "2"}), Resp(200, {"ok": 1})])
+    assert c.get_json("https://api.example/w") == {"ok": 1}
+    assert len(calls) == 2
+
+
+def test_openalex_key_is_sent_but_never_cached(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENALEX_API_KEY", "SECRET123")
+    c, calls, _ = make(tmp_path, [Resp(200, {"r": 1}), Resp(200, {"r": 2})])
+    c.get_json("https://api.openalex.org/works", {"search": "x"})
+    c.get_json("https://api.crossref.org/works", {"q": "x"})
+    assert calls[0]["params"] == {"search": "x", "api_key": "SECRET123"}
+    assert calls[1]["params"] == {"q": "x"}             # only OpenAlex gets the key
+    for f in tmp_path.glob("*.json"):
+        assert "SECRET123" not in f.read_text(encoding="utf-8")
+    monkeypatch.delenv("OPENALEX_API_KEY")
+    c2, calls2, _ = make(tmp_path, [], offline=True)
+    assert c2.get_json("https://api.openalex.org/works", {"search": "x"}) == {"r": 1}   # same cache entry
 
 
 def test_rate_limit_waits_between_requests(tmp_path):

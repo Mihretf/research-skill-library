@@ -18,6 +18,28 @@ USER_AGENT = "research-skills-lit/0.1"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
+class RateLimited(RuntimeError):
+    """The server asked us to wait longer than we are willing to (e.g. a daily quota)."""
+
+    def __init__(self, msg, wait_seconds):
+        super().__init__(msg)
+        self.wait_seconds = wait_seconds
+
+
+def _retry_after(resp):
+    headers = getattr(resp, "headers", None) or {}
+    try:
+        return float(headers.get("Retry-After"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _secret_params(url):
+    """Optional OpenAlex API key from the environment (OPENALEX_API_KEY)."""
+    key = os.environ.get("OPENALEX_API_KEY")
+    return {"api_key": key} if key and "api.openalex.org" in url else {}
+
+
 def cache_key(url, params=None):
     """Stable hash of a request: same URL + params (any order) -> same key."""
     blob = json.dumps({"url": url, "params": params or {}}, sort_keys=True, ensure_ascii=False)
@@ -33,7 +55,7 @@ class CachedClient:
     """
 
     def __init__(self, cache_dir=DEFAULT_CACHE, max_per_sec=5.0, timeout=20, retries=4,
-                 backoff=1.0, getter=None, offline=False, sleep=time.sleep):
+                 backoff=1.0, getter=None, offline=False, sleep=time.sleep, max_retry_after=60):
         self.cache_dir = Path(cache_dir)
         self.min_interval = 1.0 / max_per_sec
         self.timeout = timeout
@@ -42,6 +64,7 @@ class CachedClient:
         self.getter = getter or requests.get
         self.offline = offline
         self.sleep = sleep
+        self.max_retry_after = max_retry_after
         self._last = 0.0
         self.n_network = 0   # requests actually sent (for reporting cost)
 
@@ -61,6 +84,7 @@ class CachedClient:
             return json.loads(path.read_text(encoding="utf-8"))["response"]
         if self.offline:
             raise LookupError(f"not cached: {url} {params}")
+        sent = {**params, **_secret_params(url)}   # never part of the cache key or file
         last_err = None
         for attempt in range(self.retries + 1):
             if attempt:
@@ -68,7 +92,7 @@ class CachedClient:
             self._wait_turn()
             self.n_network += 1
             try:
-                r = self.getter(url, params=params, timeout=self.timeout,
+                r = self.getter(url, params=sent, timeout=self.timeout,
                                 headers={"User-Agent": USER_AGENT})
             except requests.RequestException as e:
                 last_err = e
@@ -76,6 +100,10 @@ class CachedClient:
             if r.status_code == 404:
                 data = None
             elif r.status_code in RETRY_STATUS:
+                wait = _retry_after(r)
+                if wait is not None and wait > self.max_retry_after:
+                    raise RateLimited(f"{url}: HTTP {r.status_code}, server asks to wait "
+                                      f"{wait:.0f}s (quota exhausted?)", wait)
                 last_err = RuntimeError(f"HTTP {r.status_code}")
                 continue
             else:
