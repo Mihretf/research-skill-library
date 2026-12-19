@@ -161,3 +161,30 @@ musk_gaps = raw musk with a random 1% of cells blanked (seed 0, the same gaps as
 `random_gaps.py` seed 0). Prompt says "about 100 may exist" (`--expect 100`).
 Sonnet, 2 runs per condition.
 - Prediction: anomaly-only ≈ 18–20/97, anomaly+validate ≈ 90+/97.
+
+## Result: agent on musk_gaps
+From `random_gaps/agent/eval.csv` and the transcripts there. Sonnet, `--expect 100`.
+
+| condition | run | caught / 97 | false alarms | filled the gaps? | seconds | cost $ |
+|---|---|---|---|---|---|---|
+| anomaly-only | 0 | 0 (answered "none") | 0 | yes, on its own | 32.3 | 0.142 |
+| anomaly-only | 1 | 0 (answered "none") | 0 | yes, on its own | 72.8 | 0.134 |
+| anomaly + validate | 0 | 97 | 0 | yes | 69.0 | 0.142 |
+| anomaly + validate | 1 | 36 | 0 | yes | 52.8 | 0.167 |
+
+- **The prediction was wrong for anomaly-only** (predicted 18-20/97, got 0). In
+  both runs the agent saw from `dropped_rows_with_missing` that detect.py had
+  dropped 2,465 of 3,062 rows, median-filled on its own and reran. It found rows
+  0-96 on top, then judged them a "natural cluster" because they are contiguous
+  in the file, and answered `ROWS: none`.
+- **Half right for anomaly + validate** (predicted 90+/97): 97/97 in run 0, 36/36
+  in run 1. Run 0 read the contiguous block as a sign it was planted; run 1 read
+  it as a possible natural batch and reported only its 36 most extreme rows.
+- **So imputation did not make the difference here**: all 4 runs filled the gaps.
+  The gap between conditions comes from how the agent judged a contiguous block,
+  with n = 2 per condition. This does not show that validate-data helps on musk.
+- **Confound found: row order gives the anomalies away.** ADBench stores the
+  anomalies as one contiguous block (musk rows 0-96; optdigits rows 5066-5215).
+  The agents used that, in both directions. The script results above are not
+  affected (the detectors ignore row order), but an agent task built from
+  ADBench should shuffle the rows first.

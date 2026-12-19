@@ -468,6 +468,31 @@ The effect on missing8 comes from one choice by the agent, impute vs drop, and t
 
 Sources: `results/eval_v3/` (`PREDICTIONS.md`, `eval.csv`, transcripts and answers, `scaled8_detect.json`, `scaled8_validate.json`, `missing8_detect.json`, `missing8_imputed_detect.json`) and `results/eval_v3/missing8_repeat/eval.csv`.
 
+#### Random gaps on real data
+
+missing8 was rigged: the gaps were put on anomaly rows. Here a random 1% of cells is blanked in the raw ADBench tables, with no targeting (`random_gaps.py`, seeds 0, 1, 2). A row has a gap with chance 1 − 0.99^d, so dropping rows with gaps should remove about 81% of musk (d = 166) and 47% of optdigits (d = 64).
+
+| musk (97 anomalies) | rows kept | anomalies kept | SVD caught | norm caught |
+|---|---|---|---|---|
+| clean | 3062 | 97 | 95 | 96 |
+| drop rows with gaps (`detect.py` default), seeds 0 / 1 / 2 | 597 / 576 / 591 | 20 / 18 / 18 | 20 / 18 / 18 | 20 / 18 / 18 |
+| median-fill first, seeds 0 / 1 / 2 | 3062 | 97 | 96 | 96 |
+
+- **The row loss matches the formula:** 80.5–81.2% of musk rows and 46.9–47.4% of optdigits rows are dropped.
+- **The detectors are not confused; they never see the dropped rows.** On musk, SVD and norm still rank every surviving anomaly first (AUC 1.000 on the kept rows), so the loss is entirely the ~78 anomalies thrown away before scoring. Median-filling gives back the clean numbers.
+- **optdigits can't show a loss in caught rows,** because SVD, norm and group catch 0 / 150 even on clean data (3.6). Dropping rows still lowers group's AUC from 0.794 to 0.54–0.59.
+
+**The agent on musk with gaps** (seed 0; Sonnet; the prompt said "about 100 may exist"; 2 runs per condition):
+
+| condition | caught / 97, run 1 | run 2 | false alarms |
+|---|---|---|---|
+| anomaly-detection only | 0 ("none") | 0 ("none") | 0 |
+| anomaly-detection + validate-data | 97 | 36 | 0 |
+
+The prediction (18–20 vs 90+) was wrong in an instructive way. **All four runs filled the gaps**, including both runs without validate-data: `detect.py` reports the rows it drops, and the agent saw that 2,465 of 3,062 were gone and redid the analysis with medians. The difference came later. The anomalies form rows 0–96 of the file, and **ADBench stores anomalies as one contiguous block** (optdigits: the last 150 rows). Both runs without validate-data, and the second run with it, judged that block a "natural cluster" of similar molecules and reported none or only its most extreme rows; the first run with validate-data read the same contiguity as a sign that the rows were planted. So this test does not show that validate-data helps on musk: imputation happened either way, and the outcome turned on a judgement about row order, with 2 runs per condition. An agent task built from ADBench needs its rows shuffled first. The script results above don't depend on row order.
+
+Sources: `results/eval_v3/random_gaps/scripts.csv`, `results/eval_v3/random_gaps/agent/` (`eval.csv`, transcripts, answers) and `results/eval_v3/PREDICTIONS.md`.
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.

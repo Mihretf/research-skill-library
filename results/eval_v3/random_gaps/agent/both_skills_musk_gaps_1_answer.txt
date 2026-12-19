@@ -1,0 +1,18 @@
+I found no clear set of about 100 anomalies. The only candidates are a block of extreme rows near the start of the file, and I'm not confident those are real anomalies.
+
+**Data checks**
+- The table has 3062 rows and 166 numeric columns. It has no constant columns and no duplicate rows.
+- Every column has 20–45 missing cells, and 2465 rows have at least one gap. I median-filled these rather than dropping rows.
+- The detector script drops every row with a gap by default. That left only 597 rows, so I redid the analysis on the median-filled data.
+
+**What I checked**
+- **Shared-pattern group:** the group detector reported a strong group of about 100 rows, mostly at indices 1100–3000. It scored 0.58 against a null maximum of 0.03. I don't trust it. The same direction also fits about 1,430 rows spread evenly across the whole file, so it looks like a natural data mode. It isn't a small injected group.
+- **Rows far from the centre:** these rows stand out under both the detector's norm score and my own robust scaling.
+  - 32 rows sit at robust z ≥ 4 on at least one measure, mostly rows 21–94 in the first 100 rows.
+  - The strongest, in my own scaling, are rows 31–38, 43, 46, 47, 64, 67, 77, 78 and 92–94. Rows 30, 40–42, 44, 45, 48, 59, 69, 73, 84, 87, 89 and 90 are strong under the detector's norm score. The detector also flags rows 4, 17, 21 and 29, which are weaker.
+  - These rows are adjacent and could be one unusual molecule or batch rather than injected anomalies.
+  - Past this block, extremeness fades gradually with no clear gap. Beyond it there are only possible rows, such as 588 and 503, at a weaker level.
+
+These are suspicious rows to inspect, not proven anomalies. Treat the list as low-to-moderate confidence.
+
+ROWS: 4,17,21,29,30,31,32,33,34,35,36,37,38,40,41,42,43,44,45,46,47,48,59,64,67,69,73,77,78,84,87,89,90,92,93,94

@@ -1,0 +1,10 @@
+I found a block of 97 anomalous rows, 0 to 96. I'm moderately confident in it.
+
+- **Data cleaning:** 2,465 of the 3,062 rows have at least one missing cell. The detector's default drops such rows, which would have discarded most of the table, so I filled each missing cell with its column median first. There are no non-numeric or constant columns and no duplicate rows.
+- **Main finding:** Rows 0 to 96 form one contiguous block. The SVD and norm detectors both flagged it, and the norm z-scores run from about 5 up to 15. Contiguity is a strong sign that the block was planted. It also fits the "about 100" count you gave.
+- **Group detector:** It flagged a separate set of rows around 2165 to 2975, with quality 0.77 against a shuffled-null maximum of 0.10. That set looks like a natural subpopulation of the data, not an anomaly. The table has 72 strong shared directions, so it is clearly made of structured clusters. I excluded these rows.
+- **Borderline rows:** Rows 476, 503 and 588 have norm z-scores just above 3.5. That is within what chance can produce, so I left them out.
+
+These are suspicious rows to inspect, not proven anomalies.
+
+ROWS: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96

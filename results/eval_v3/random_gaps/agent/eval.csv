@@ -1,0 +1,5 @@
+condition,task,run,answered,n_flagged,hits,precision,recall,used_skill,used_validate,n_tool_calls,tools,num_turns,seconds,cost_usd,error
+with_skill,musk_gaps,0,True,0,0,,0.0,True,False,5,"Skill,Bash,Bash,Bash,Bash",7,32.3,0.14159839999999999,
+with_skill,musk_gaps,1,True,0,0,,0.0,True,False,5,"Skill,Bash,Bash,Bash,Bash",7,72.8,0.1342006,
+both_skills,musk_gaps,0,True,97,97,1.0,1.0,True,True,6,"Skill,Skill,Bash,Bash,Bash,Bash",9,69.0,0.1419837,
+both_skills,musk_gaps,1,True,36,36,1.0,0.3711340206185567,True,True,8,"Skill,Skill,Bash,Bash,Bash,Bash,Bash,Bash",11,52.8,0.1674063,

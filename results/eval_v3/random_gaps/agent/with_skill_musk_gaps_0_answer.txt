@@ -1,0 +1,16 @@
+Status: the skill's detector dropped 2,465 of 3,062 rows because they had missing values, so I re-ran the analysis on all rows with median imputation.
+
+**Findings**
+- The first run used only 597 rows, so I didn't rely on it. Its flags were mostly rows 0–96, plus a group of rows around 1100–3000.
+- On the imputed full table, those same rows come out on top. Rows 19–96 are one contiguous block. That looks like the dataset's own cluster structure (many conformations of the same molecule), not scattered injected outliers.
+- The leading principal component explains about 34% of the variance, so the data is strongly structured.
+- After removing the top 5, 10 or 20 components, the residual scores decay smoothly (about 460, 185, 163, 134, 117 and so on). I saw no clear gap separating a distinct anomalous set.
+- No isolated rows stood out the way injected outliers usually do.
+- Missing values are spread evenly across rows (0–9 per row, mean 1.7). That fits random gaps, not a pattern of anomalies.
+
+**Caveats**
+- These are heuristic checks (a norm check and a PCA-residual check), so a subtle group of anomalies could still be hidden in the natural clusters.
+- The skill's detectors couldn't tell natural clusters from anomalies here.
+- I judge it more likely there are no anomalies than about 100.
+
+ROWS: none
