@@ -1,0 +1,13 @@
+{
+  "n_rows": 1000,
+  "n_cols": 500,
+  "numeric_cols": 500,
+  "missing_by_column": {},
+  "non_numeric_columns": [],
+  "constant_columns": [],
+  "duplicate_rows": 0,
+  "too_small": false,
+  "scale_ratio": 1072870.6,
+  "largest_scale_column": "f7",
+  "verdict": "issues: columns on very different scales (standardize before SVD)"
+}

@@ -18,3 +18,16 @@ with column f7 multiplied by 1,000,000.
 ## What would prove me wrong
 - If 1 gives 15+ of 20, then detect.py already standardizes internally,
   and the scale task doesn't test the skill.
+
+## Result: scaled8
+Files: `scaled8_detect.json`, `scaled8_validate.json` (this folder).
+Scored against `../eval-labels/scaled8_labels.npy`.
+
+- Prediction 1 was **wrong**. detect.py standardizes every column before SVD,
+  so the scaling of f7 has no effect: `svd_top_rows` 20/20, `group_top_rows` 20/20
+  (`norm_top_rows` 7/20). svd_k = 1; group_quality 0.1136 vs null 0.0499.
+  This is the "what would prove me wrong" case: scaled8 does not test the skill.
+- Prediction 2 held: validate.py flags f7, scale_ratio 1072870.6,
+  verdict "columns on very different scales (standardize before SVD)".
+- Prediction 3 is moot (detect.py already does it).
+- Predictions 4 and 5 not run yet.
