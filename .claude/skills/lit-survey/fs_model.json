@@ -1,0 +1,27 @@
+{
+  "method": "fs_supervised",
+  "threshold": 4.154755745403483,
+  "weights": {
+    "title": {
+      "high": 3.490864462773935,
+      "mid": -0.9201497087731987,
+      "low": -4.568950939319724
+    },
+    "author": {
+      "exact": 1.5037962412251142,
+      "fuzzy": -0.6789876519563106,
+      "no": -4.354136913258345
+    },
+    "year": {
+      "exact": 1.8726003677115628,
+      "near": -3.1497309661478843,
+      "off": -4.147851716269671
+    },
+    "venue": {
+      "yes": 0.010385942861567413,
+      "no": -0.41306526161637885
+    }
+  },
+  "max_real_rate_on_build": 0.05,
+  "source": "results/lit_survey/fs_params.json (fitted on the BUILD half)"
+}

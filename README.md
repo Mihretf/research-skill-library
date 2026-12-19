@@ -15,6 +15,7 @@ This repo plants anomalies in synthetic high-dimensional data and tries to find 
 7. **A skill can make an agent worse.** v1 lost to unaided Claude on 2 of 5 tasks; instructions mattered as much as code. Reading k = 0 as "no anomalies" made Claude answer "none" on two tasks the unaided agent solved. v2 changed what SKILL.md says k = 0 means and added two detectors, and won back one of the two (shared65: 0 → 19 / 20) while still trailing on the other (indep8: 4 / 5 vs 8 / 11) (section 3.8).
 8. **A data-validation skill helped only when the gaps were quiet.** On a synthetic task where 10 of 1,000 rows had a missing value, all of them anomalies, Claude with only the anomaly-detection skill let those rows be dropped and found 1 / 20 on all 3 runs; with the validate-data skill added, it filled them with column medians and found 20 / 20 on all 3 runs. This worked only after fixing the skill's own rule, which said to drop rows with missing values when they are under 5% of the table. When gaps were large (random 1% of cells on real data, which drops 81% of musk's rows), Claude noticed and filled them with or without validate-data (section 3.9).
 9. **Instructions in a skill can override a correct detector.** On real data the group-trust rule made agents report normal rows: on musk with gaps, 3 of 4 runs reported the group detector's 100 rows, all normal, although on the same median-filled data the row-length detector ranks 96 of the 97 anomalies in its top 97 (section 3.9).
+10. **A record-linkage score removes false alarms from a citation checker.** On a held-out set of 100 real papers and 37 fake citations (wrong year, wrong first author or invented title), Fellegi-Sunter scoring over Crossref + OpenAlex caught all 37 fakes and flagged 0 real papers, where the old title-search rule flagged 19. Real lists will be harder, because the benchmark makes a ±1 year a free signal. A citation-network signal could not tell fakes from real papers: 16% of real papers have no links and no citations (section 3.10).
 
 ---
 
@@ -514,6 +515,54 @@ All four runs filled the gaps again. Without the contiguous block, no run answer
 
 Sources: `results/eval_v3/random_gaps/scripts.csv`, `results/eval_v3/random_gaps/agent/` (`eval.csv`, transcripts, answers), `results/eval_v3/random_gaps/agent_shuffled/` and `results/eval_v3/PREDICTIONS.md`.
 
+### 3.10 lit-survey: catching fake citations
+
+AI agents writing literature surveys sometimes cite papers that don't exist, or real papers with the wrong year or first author. The `lit-survey` skill checks each claimed reference (title, year, first author) against Crossref and OpenAlex. The question here is which checking method catches fakes **without flagging real papers**. The setup treats this as anomaly detection: a few fakes hidden among many real references. Predictions were committed before each phase ([`results/lit_survey/PREDICTIONS.md`](results/lit_survey/PREDICTIONS.md)).
+
+**Benchmark** (`src/scripts/lit_build_bench.py`). The benchmark has 200 real papers on photonic and optical neural networks, sampled from OpenAlex, with first authors confirmed in Crossref. It adds 75 fakes: 25 with the year shifted by 1–3 (never onto any year either catalogue lists for that paper), 25 with another paper's first author, and 25 invented titles. The references were split by type with seed 0 into a BUILD half (100 real + 38 fake) and a TEST half (100 real + 37 fake). Everything was built and tuned on BUILD, and each method was scored once on TEST. The answer key lives outside the repo (`../eval-labels/`), and every API response is cached in `data/lit_bench/cache/` (git-ignored).
+
+**Methods**
+- **v2 / v3:** the skill's old rule takes the best of 5 Crossref title hits and flags a reference if the title similarity is below 0.85 or the year or first author differs. v3 also sends the author to Crossref.
+- **Fellegi-Sunter (FS)** (`src/research_skills/lit/fs.py`): record linkage. Candidates from Crossref and OpenAlex are merged by DOI, keeping every title, year and author spelling either source gives. Each clue gets a level: title high / mid / low, author exact / fuzzy / no, year exact / ±1 / off, venue yes / no. A level adds a weight log(m/u). Here m is how often the level appears when the candidate is the claimed paper, and u is how often it appears when the candidate is a different paper. A reference whose best candidate scores below the threshold is flagged. The threshold was chosen on BUILD as the one that catches the most fakes while flagging at most 5% of real papers. *Supervised* learns m and u from BUILD labels. *EM* learns them with no labels, but its threshold still uses labels. *Label-free* also sets the threshold without labels, at posterior P(match) = 0.5.
+- **Citation neighbours** (`neighbours.py`): count how many other references in the same list a paper cites or is cited by. The idea was that fakes are isolated.
+- **Combined** (`combine.py`): logistic regression on FS score + links.
+
+**Results on TEST** (scored once; [`results/lit_survey/final_test.csv`](results/lit_survey/final_test.csv)):
+
+| method | wrong year | wrong author | invented | all fakes | real flagged |
+|---|---|---|---|---|---|
+| v2 (old skill) | 12 / 12 | 13 / 13 | 12 / 12 | 37 / 37 | 19 / 100 |
+| v3 (+ author query) | 12 / 12 | 13 / 13 | 12 / 12 | 37 / 37 | 13 / 100 |
+| **FS supervised** | 12 / 12 | 13 / 13 | 12 / 12 | 37 / 37 | **0 / 100** |
+| FS EM | 12 / 12 | 13 / 13 | 12 / 12 | 37 / 37 | 0 / 100 |
+| FS EM, label-free threshold | 0 / 12 | 0 / 13 | 9 / 12 | 9 / 37 | 0 / 100 |
+| neighbours (raw / title-gated) | 0 / 12 | 0 / 13 | 0 / 12 | 0 / 37 | 0 / 100 |
+| combined (FS + links) | 12 / 12 | 13 / 13 | 12 / 12 | 37 / 37 | 0 / 100 |
+
+![Fakes caught and real papers flagged on TEST, by method](figures/lit/methods_test.png)
+
+- **Every method with a tuned threshold catches every fake; they differ in false alarms.** v2 flags 19 real papers. In 11 of them its best Crossref hit was a different record. In the other 8 it found the right record but the year or author disagreed, 6 of them on year alone (`results/lit_survey/baselines_test_false_alarms.json`). FS flags none, because it accepts any year or author spelling either catalogue gives and weighs the clues together.
+- **EM learns nearly the same weights as the supervised fit without labels** (title-high +4.9 vs +3.5, author-no −1.9 vs −4.4, year-off −2.0 vs −4.1; `results/lit_survey/fs_params.json`). But a threshold set without labels catches only invented titles.
+- **On BUILD, FS flagged 1 real paper:** "Optical Neural Networks" (Fennessy, 2018). Its generic title matched a different 1989 paper with the same title, and the real record was not among the candidates (`results/lit_survey/fs_build.json`, ref091). The trade-off curve shows how the threshold was chosen:
+
+![FS trade-off on BUILD: fakes caught vs real flagged as the threshold moves](figures/lit/tradeoff_fs_build.png)
+
+**Caveat: the years make this benchmark too easy.** Each real reference copies its OpenAlex record exactly. Each wrong-year fake avoids every year either catalogue lists. So on this benchmark a year that is off by one is a perfect fake signal, which real reference lists won't give: preprint and journal years often differ by one. FS's 0 / 100 is a best case. What should carry over is the comparison, FS against the v2 / v3 false alarms. The skill's SKILL.md therefore tells the agent to check `year_near` cases rather than reject them.
+
+**Negative result: citation neighbours don't separate fakes from real papers.** 64 of 100 real BUILD papers have a citation link to another reference in the list (78 / 100 on TEST), more than predicted. But 36 have none, and 16 of 100 have no in-list links *and* zero citations overall. To a link-based rule, those look exactly like a fake. No rule on the BUILD grid caught any fake while flagging at most 5% of real papers, so the chosen rule never flags anything. Invented titles were the least connected (25% linked on TEST) but still overlap heavily with real papers (`results/lit_survey/neighbours_rule.json`, `neighbours_test.json`). In the combined model, links get a coefficient of −0.15 against FS's −3.71 (standardized; `combined_params.json`), so they add nothing.
+
+![Share of references with any in-list citation link, by type](figures/lit/neighbours_by_type.png)
+
+**The skill now uses FS supervised.** `.claude/skills/lit-survey/verify.py` scores with the BUILD weights and threshold in `fs_model.json` (written by `src/scripts/lit_export_model.py`); the old rule stays behind `--method v2`. In `SKILL.md`, "ok" means cite it, and "suspect" means look the paper up by DOI or author and cite it only if confirmed. Never invent a DOI.
+
+#### Next questions
+- **Claim checking:** does the cited paper actually support the sentence it is attached to? Existence is only the first test.
+- **Catalogue coverage bias:** are real papers from African institutions and venues missing from Crossref / OpenAlex more often, so they get flagged as fakes more often?
+- **Agent eval:** does an agent with the skill cite fewer fakes, and drop fewer real papers, than one without it? (Not run; needs agent runs.)
+- **Harder fakes:** add ±1-year noise to real references and make fakes with near-miss titles, so that the year stops being a free signal.
+
+Sources: `results/lit_survey/` (`PREDICTIONS.md`, `final_test.csv`, `baselines_test.csv`, `method_fs.csv`, `method_neighbours.csv`, `fs_params.json`, `combined_params.json`, `neighbours_rule.json`), `figures/lit/`.
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
@@ -643,6 +692,7 @@ The experiments above are the foundation. The aim is a small, stacked library of
 - [x] **`anomaly-detection` skill**: wrap the SVD + MP detector and the norm baseline as a `SKILL.md`, with guidance on when each one applies (shared vs independent structure, what k = 0 means). Done, with the group detector added in v2; see [3.8](#38-agent-eval-claude-code-with-vs-without-the-skill).
 - [x] **`validate-data` skill**: checks shapes, missing values, scale and basic assumptions before any detector runs. The other skills build on it. Done; see [3.9](#39-validate-data-does-a-second-skill-help).
 - [x] **Agent evaluation**: give Claude Code the same planted-anomaly tasks with and without the skills, and measure precision@m / AUC and the error rate of its answers. Done for anomaly-detection; see [3.8](#38-agent-eval-claude-code-with-vs-without-the-skill).
+- [x] **`lit-survey` skill**: check that cited papers exist and match their title, year and first author, scored on a locked benchmark of real and fake citations. Done with Fellegi-Sunter scoring (37 / 37 fakes caught, 0 / 100 real papers flagged on TEST); see [3.10](#310-lit-survey-catching-fake-citations).
 
 **Next (as time allows, otherwise summer 2027)**
 - [x] **PyTorch autoencoder detector**: compare against SVD and the baseline in both modes. The open question from 3.2 was whether a nonlinear model closes the gap on independent anomalies: it does not (it stays below norm), and on shared anomalies it inverts; see [3.7](#37-autoencoder).
