@@ -268,3 +268,37 @@ Lesson: in a 137-paper list drawn from one field, about a sixth of real papers
 are isolated (mostly recent conference papers nobody cites yet). "A fake has
 no neighbours" holds, but "no neighbours means fake" does not.
 Neighbours can only support other evidence, not decide alone.
+
+## Result: Phase 4 (combined) and final TEST table
+Files: `combined_params.json`, `combined_build.csv`, `combined_test.json`,
+`baselines_test.csv` (+ `baselines_test_v2.json`, `baselines_test_v3.json`),
+`final_test.csv`, `figures/lit/methods_test.png`.
+Logistic regression, standardized coefficients: FS score -3.71, links -0.15;
+P(fake) threshold 0.356 (chosen on BUILD: 38/38 fakes, 1/100 real).
+(The first run crashed while writing JSON, before any TEST result was saved
+or printed; it was rerun with only the serialization fixed.)
+
+Final TEST table (137 references, each method scored once):
+
+| method | wrong_year | wrong_author | invented | real wrongly flagged |
+|---|---|---|---|---|
+| v2 (title search) | 12/12 | 13/13 | 12/12 | 19/100 |
+| v3 (title + author) | 12/12 | 13/13 | 12/12 | 13/100 |
+| FS supervised | 12/12 | 13/13 | 12/12 | 0/100 |
+| FS EM | 12/12 | 13/13 | 12/12 | 0/100 |
+| FS EM, label-free cut | 0/12 | 0/13 | 9/12 | 0/100 |
+| neighbours | 0/12 | 0/13 | 0/12 | 0/100 |
+| neighbours, title-gated | 0/12 | 0/13 | 0/12 | 0/100 |
+| combined (FS + links) | 12/12 | 13/13 | 12/12 | 0/100 |
+
+- Prediction 1 held: v2 and v3 catch 37/37; real flagged 19% (v2) and 13% (v3).
+- Prediction 2 held: the link coefficient is 4% of the FS coefficient in size.
+- Prediction 3 held: combined = FS supervised; the links add nothing.
+- Prediction 4 (Phase 2, prediction 6) held: FS flags 0/100 real papers vs v3's 13/100.
+
+Every fixed-threshold method catches every fake on TEST; the methods differ
+only in how many real papers they wrongly flag. With the Phase 2 caveat
+(real claims copy OpenAlex metadata exactly), the defensible conclusion is
+relative: scoring every candidate's clues (FS), using both catalogues and every year
+a record carries, removes the false alarms v2/v3 raise. The absolute 0%
+will not carry over to messy real-world reference lists.

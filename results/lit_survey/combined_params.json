@@ -1,0 +1,16 @@
+{
+  "standardized_coefs": {
+    "fs_score": -3.712047862451776,
+    "links": -0.15272933028792812
+  },
+  "intercept": -1.1340167368591607,
+  "fs_floor": -18.060553625986174,
+  "p_fake_threshold": 0.3559942779385882,
+  "build_choice": {
+    "threshold": -0.3559942779385882,
+    "fakes_caught": 38,
+    "fakes_total": 38,
+    "real_flagged": 1,
+    "real_total": 100
+  }
+}
