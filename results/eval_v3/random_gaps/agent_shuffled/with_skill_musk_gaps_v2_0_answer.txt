@@ -1,0 +1,9 @@
+Results are weak: the data is heavy-tailed, and I only have a moderate-confidence candidate set of 100 rows.
+
+- **Data problem:** the detector first dropped 2,465 of 3,062 rows because of missing values (about 1.7 per row). I median-imputed the missing cells and reran it on all 3,062 rows. Nothing else was dropped (no non-numeric or constant columns).
+- **SVD and norm (not trusted):** SVD found 72 shared directions. That is ordinary structure in this table, so it doesn't single out anomalies. Row norms have a long continuous tail, from z≈15 down through the 9s and 8s, with no gap separating a clean outlier set. Large-norm rows are probably just extreme normal rows.
+- **Group detector (used):** it found a set of rows pointing the same way, with quality 0.77 against a shuffled-data null of 0.098, about 8 times higher. I report that group. Several of its rows also appeared in the group result from the first run, which used only the complete rows (for example 39, 209, 671, 801, 1012, 1505 and 2524).
+
+These are suspicious rows to inspect, not proven anomalies, and a few of the 100 are probably false positives.
+
+ROWS: 2290,1485,2355,1220,2882,209,1735,424,2799,842,1164,1263,359,1347,2796,83,2192,1330,1407,2723,2816,2514,1727,1149,1567,1649,620,2888,2637,1331,1066,736,2326,2720,3041,651,799,1822,2232,305,1621,1693,1264,1843,2791,1226,2562,136,301,2538,1652,919,1705,3053,432,1474,2244,2295,300,671,95,39,1505,801,1835,2524,2143,1542,1818,377,1742,2332,993,1310,2983,2857,963,1704,18,2836,394,2907,1721,1012,1087,376,2943,1194,1230,2895,656,1836,1223,1380,1642,2038,1543,1062,601,1128

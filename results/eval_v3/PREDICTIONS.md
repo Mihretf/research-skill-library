@@ -196,3 +196,32 @@ the anomalies are no longer one contiguous block. Row map and labels in
 - Both conditions fill the gaps.
 - The difference between them is small.
 - The "natural cluster" reading may still lead to "none".
+
+## Result: agent on musk_gaps_v2 (rows shuffled)
+From `random_gaps/agent_shuffled/eval.csv` and the transcripts there.
+
+| condition | run | caught / 97 | rows flagged | false alarms | rows reported came from | seconds | cost $ |
+|---|---|---|---|---|---|---|---|
+| anomaly-only | 0 | 0 | 100 | 100 | group detector | 123.6 | 0.165 |
+| anomaly-only | 1 | 0 | 100 | 100 | group detector | 74.7 | 0.124 |
+| anomaly + validate | 0 | 97 | 100 | 3 | norm (z >= 3.5) | 209.0 | 0.175 |
+| anomaly + validate | 1 | 0 | 100 | 100 | group detector | 125.8 | 0.213 |
+
+- **"Both conditions fill the gaps": held.** All 4 runs saw that detect.py
+  dropped 2,465 rows, median-filled and reran on all 3,062.
+- **"The difference is small": roughly held.** 0 and 0 without validate-data;
+  97 and 0 with it. One good run in four.
+- **"'Natural cluster' may still lead to 'none'": wrong.** No run answered none.
+  Without the contiguous block, 3 of 4 runs instead reported the group detector's
+  100 rows (quality 0.77 vs shuffled null ~0.10), and none of those are anomalies.
+  The one good run trusted the norm scores instead (94 rows at z >= 4, then a drop).
+- **What decided it:** the anomaly-detection skill's own rule, "if group quality is
+  clearly above the null, report that group". On musk the plain group detector
+  finds a tight cluster of normal rows (0/97 on clean data too; section 3.6 of the
+  README), so following the rule gives 100 false alarms. validate-data has
+  nothing to do with this step.
+- Pooled over both musk tasks (8 runs): without validate-data 0 of 4 runs caught
+  any anomalies; with it 3 of 4 did (97, 36, 97, 0). All 8 filled the gaps, so
+  the filling is not the reason; with n = 4 per condition this may be chance.
+- Leak check: the only repo paths in the transcripts are the venv's location in
+  Python tracebacks; no tool call touched the repo, the labels or the row map.

@@ -1,0 +1,14 @@
+I found about 100 suspicious rows, and they form one group of rows that point the same way. The group's edges are fuzzy, so treat the list as the strongest candidates rather than an exact set.
+
+**Data changes**
+- Validation found no problem except missing values. Every column has about 20–45 gaps, and the table has 3,062 rows and 166 numeric columns.
+- The detector's default run dropped any row with a gap. That removed about 2,465 rows, so I filled each gap with its column median instead and re-ran on all 3,062 rows.
+
+**What I found**
+- **Shared direction:** After the median fill, the group detector found 100 rows with a group-quality score of 0.77. Shuffled data scores at most 0.10, so this is far above chance.
+- **Cross-check:** I removed the top 3 directions shared by all rows. Those 100 rows still agree with each other (average cosine similarity 0.53, against about 0 for random rows). I then refined the group by repeatedly re-centring on its own direction.
+- **Why it's hard to see:** These rows are not far from the centre, so the norm detector doesn't flag them.
+- **Norm and SVD lists:** These flag a different set of rows, mostly the high-norm ones. The norm scores fall off smoothly with no gap, and 72 SVD directions clear the noise edge, which points to heavy tails in the data. I didn't treat those rows as anomalies.
+- **Soft boundary:** The group's similarity scores fall off gradually. About 68 rows sit clearly inside (score above 0.7) and another 40 or so score 0.5–0.7. I kept the top 100.
+
+ROWS: 18,39,83,95,136,209,300,301,305,359,376,377,394,424,432,511,515,620,651,656,671,714,736,799,801,842,919,993,1012,1029,1062,1066,1087,1128,1149,1164,1194,1220,1226,1230,1263,1264,1310,1330,1331,1347,1380,1407,1474,1485,1505,1542,1567,1621,1649,1652,1670,1693,1704,1705,1721,1727,1735,1795,1818,1822,1835,1836,1843,2038,2091,2143,2192,2232,2244,2290,2295,2326,2355,2514,2524,2538,2562,2598,2637,2674,2720,2723,2791,2796,2799,2816,2836,2882,2888,2895,2907,2983,3041,3053

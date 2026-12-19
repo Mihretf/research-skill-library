@@ -1,0 +1,9 @@
+I'm settling on the group detector's 100 rows. The data has missing values in most rows, so I imputed them first. The skill's default run would have dropped 2,465 of 3,062 rows.
+
+- **Missing values:** 166 numeric columns, with about 1% of cells missing at random. I filled them with column medians and re-ran on all 3,062 rows. No columns were dropped.
+- **Group detector:** It found 100 rows that point the same way. The group quality is 0.77, against 0.098 for the best group found in shuffled data. That is about 8 times the chance level, so I treat it as a real planted group. The group has no overlap with the norm and SVD lists.
+- **SVD and norm:** The SVD found 72 shared directions and the norm z-scores run up to about 15. I read those as the natural heavy tails of a correlated dataset, not planted anomalies. They have no coherent group, so I did not report them.
+
+These rows are suspicious and worth inspecting, not proven anomalies.
+
+ROWS: 18,39,83,95,136,209,300,301,305,359,376,377,394,424,432,601,620,651,656,671,736,799,801,842,919,963,993,1012,1062,1066,1087,1128,1149,1164,1194,1220,1223,1226,1230,1263,1264,1310,1330,1331,1347,1380,1407,1474,1485,1505,1542,1543,1567,1621,1642,1649,1652,1693,1704,1705,1721,1727,1735,1742,1818,1822,1835,1836,1843,2038,2143,2192,2232,2244,2290,2295,2326,2332,2355,2514,2524,2538,2562,2637,2720,2723,2791,2796,2799,2816,2836,2857,2882,2888,2895,2907,2943,2983,3041,3053

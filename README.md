@@ -491,7 +491,16 @@ missing8 was rigged: the gaps were put on anomaly rows. Here a random 1% of cell
 
 The prediction (18–20 vs 90+) was wrong in an instructive way. **All four runs filled the gaps**, including both runs without validate-data: `detect.py` reports the rows it drops, and the agent saw that 2,465 of 3,062 were gone and redid the analysis with medians. The difference came later. The anomalies form rows 0–96 of the file, and **ADBench stores anomalies as one contiguous block** (optdigits: the last 150 rows). Both runs without validate-data, and the second run with it, judged that block a "natural cluster" of similar molecules and reported none or only its most extreme rows; the first run with validate-data read the same contiguity as a sign that the rows were planted. So this test does not show that validate-data helps on musk: imputation happened either way, and the outcome turned on a judgement about row order, with 2 runs per condition. An agent task built from ADBench needs its rows shuffled first. The script results above don't depend on row order.
 
-Sources: `results/eval_v3/random_gaps/scripts.csv`, `results/eval_v3/random_gaps/agent/` (`eval.csv`, transcripts, answers) and `results/eval_v3/PREDICTIONS.md`.
+**Rerun with the rows shuffled** (`musk_gaps_v2`: same gaps, rows shuffled with seed 0; 2 runs per condition):
+
+| condition | caught / 97, run 1 | run 2 | false alarms |
+|---|---|---|---|
+| anomaly-detection only | 0 | 0 | 100, 100 |
+| anomaly-detection + validate-data | 97 | 0 | 3, 100 |
+
+All four runs filled the gaps again. Without the contiguous block, no run answered "none"; instead three of the four reported the group detector's 100 rows, none of which are anomalies, and one (with validate-data) trusted the row-length scores and caught 97. What decided it was the anomaly-detection skill's own rule, "if group quality is clearly above the null, report that group": on musk the plain group detector finds a tight cluster of normal rows (quality 0.77 against a shuffled null of about 0.10, and 0 / 97 on clean data, as in 3.6). So on real data with random gaps, the second skill was not what mattered: the agent fills the gaps either way, and the weak point is the first skill's rule for trusting the group detector. Across both musk tasks, runs without validate-data caught anomalies 0 times in 4 and runs with it 3 times in 4 (97, 36, 97, 0), but with every run filling the gaps there is no mechanism for that, and 4 runs per condition is too few to rule out chance.
+
+Sources: `results/eval_v3/random_gaps/scripts.csv`, `results/eval_v3/random_gaps/agent/` (`eval.csv`, transcripts, answers), `results/eval_v3/random_gaps/agent_shuffled/` and `results/eval_v3/PREDICTIONS.md`.
 
 ## 4. Findings
 

@@ -1,0 +1,9 @@
+I found about 100 anomalous rows, and I'm fairly confident in them. They are suspicious rows to inspect, not proven anomalies.
+
+- **Missing values:** Every column (f0–f165) has roughly 20–45 missing cells. The detector's default run dropped 2,465 of 3,062 rows because of them, which could hide real anomalies. I filled each missing cell with its column median and reran on all 3,062 rows. The filled copy is in my scratchpad, so your data file is unchanged. There were no non-numeric columns, constant columns or duplicate rows.
+- **Evidence:** About 72 shared directions in the data clear the noise edge, so the SVD detector flagged many rows. The same rows also stand out on distance from the centre. The robust z-scores run from 14.9 down to about 3.5, and 94 rows have z ≥ 4. The scores then drop sharply to about 3.3 and below, which gives a natural cutoff at 100 rows. Pure noise would give about one row per 1000 at z ≥ 3.5.
+- **Group detector:** A separate group of rows also scored well above chance (quality 0.77 against a null maximum of 0.10). It overlaps almost none of the distance-based rows, and I left it out. I can't say what that group is, so it may be worth a look.
+
+I took the 100 rows with z ≥ 3.5, listed 0-based.
+
+ROWS: 38,70,78,145,148,162,172,178,201,233,259,306,316,365,426,466,504,595,608,616,644,659,675,678,681,684,700,771,819,831,850,868,906,1007,1026,1040,1063,1099,1106,1143,1175,1280,1435,1442,1462,1521,1586,1608,1609,1625,1683,1698,1703,1709,1764,1790,1791,1819,1838,1894,1897,1911,1918,1922,1931,1934,1949,1965,1966,2064,2087,2090,2107,2122,2144,2162,2292,2312,2441,2471,2511,2522,2575,2595,2602,2605,2621,2633,2635,2639,2694,2817,2829,2843,2845,2852,2942,2959,2982,3057
