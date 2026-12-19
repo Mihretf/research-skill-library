@@ -20,5 +20,8 @@ data/*.csv
 # Claude Code local settings (.claude/skills/ stays tracked)
 .claude/settings.local.json
 
+# lit-survey API response cache (rebuilt by rerunning the lit scripts; holds the raw corpus)
+data/lit_bench/cache/
+
 # Downloaded ADBench benchmarks (re-download with research_skills.real_data.load_adbench)
 data/real/

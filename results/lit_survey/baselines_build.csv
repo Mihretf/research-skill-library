@@ -1,0 +1,3 @@
+method,wrong_year_caught,wrong_year_total,wrong_year_rate,wrong_author_caught,wrong_author_total,wrong_author_rate,invented_caught,invented_total,invented_rate,all_fakes_caught,all_fakes_total,all_fakes_rate,real_flagged,real_total,real_flag_rate
+v2,9,9,1.0,11,11,1.0,15,15,1.0,35,35,1.0,25,103,0.243
+v3,9,9,1.0,11,11,1.0,15,15,1.0,35,35,1.0,15,103,0.146

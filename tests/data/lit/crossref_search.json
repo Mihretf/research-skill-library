@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "message": {
+    "items": [
+      {
+        "DOI": "10.1109/phosst.2017.8012714",
+        "title": ["Deep learning with coherent nanophotonics (abstract)"],
+        "issued": {"date-parts": [[2016]]},
+        "author": [{"family": "Harris"}]
+      },
+      {
+        "DOI": "10.1038/nphoton.2017.93",
+        "title": ["Deep learning with coherent nanophotonic circuits"],
+        "issued": {"date-parts": [[2017, 6, 12]]},
+        "author": [{"family": "Shen"}, {"family": "Harris"}]
+      },
+      {
+        "DOI": "10.1000/unrelated",
+        "title": ["Thermal crosstalk in silicon photonic meshes"],
+        "issued": {"date-parts": [[2024]]},
+        "author": [{"family": "Islam"}]
+      }
+    ]
+  }
+}

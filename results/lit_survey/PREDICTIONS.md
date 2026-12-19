@@ -36,3 +36,32 @@ What would prove me wrong:
   needs harder real entries before it is worth tuning on.
 - If v3 flags more real papers than v2, then the author string in the query
   hurts the ranking (for example names with accents or particles).
+
+## Result: Phase 1 (BUILD half only)
+Benchmark: 250 OpenAlex papers pulled (`data/lit_bench/real.json`); 50 became
+wrong-year / wrong-author sources and left the real pool; 25 invented titles
+added. 275 entries: build 138 (103 real, 9 wrong-year, 11 wrong-author,
+15 invented), test 137 (97 / 16 / 14 / 10). Invented-title check:
+`../eval-labels/lit_invented_check.json` (39/40 candidates under 0.7; the first 25 used).
+
+Scores: `results/lit_survey/baselines_build.csv`; raw output
+`baselines_build_v2.json`, `baselines_build_v3.json`; false-alarm causes
+`baselines_build_false_alarms.json`.
+
+| method | wrong_year | wrong_author | invented | real wrongly flagged |
+|---|---|---|---|---|
+| v2 | 9/9 | 11/11 | 15/15 | 25/103 (24%) |
+| v3 | 9/9 | 11/11 | 15/15 | 15/103 (15%) |
+
+- Prediction 1 held (15/15 invented).
+- Prediction 2 was wrong (too pessimistic): 9/9 wrong-year, above the predicted
+  85-95%. No second record carrying the shifted year turned up on build.
+- Prediction 3 held: 11/11.
+- Prediction 4 held: v2 flags 24% of real papers. 14 of the 25 are "wrong record
+  entirely" (title, year and author all mismatch); 7 are year only.
+- Prediction 5 held: v3 flags 15%. Adding the author mostly fixes the
+  wrong-record cases (14 -> 4); year-only disagreements stay (7 -> 8).
+- Prediction 6 held: catch rates identical.
+- Prediction 7 held: neither is near 5% real flagged.
+- Caveat: with only 9-15 fakes per type on build, "100%" has wide error bars.
+  The plain seed-0 split left wrong-year unbalanced (9 build vs 16 test).

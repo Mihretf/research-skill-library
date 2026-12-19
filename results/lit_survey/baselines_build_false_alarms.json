@@ -1,0 +1,24 @@
+{
+  "v2": {
+    "real_false_alarms": 25,
+    "by_problems": {
+      "title_mismatch+year_mismatch+author_mismatch": 14,
+      "year_mismatch": 7,
+      "year_mismatch+author_mismatch": 2,
+      "title_mismatch": 1,
+      "author_mismatch": 1
+    },
+    "matched_right_doi": 5
+  },
+  "v3": {
+    "real_false_alarms": 15,
+    "by_problems": {
+      "year_mismatch": 8,
+      "title_mismatch+year_mismatch+author_mismatch": 4,
+      "title_mismatch+year_mismatch": 1,
+      "title_mismatch": 1,
+      "author_mismatch": 1
+    },
+    "matched_right_doi": 6
+  }
+}

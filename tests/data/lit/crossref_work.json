@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "message": {
+    "DOI": "10.1038/NPHOTON.2017.93",
+    "title": ["Deep learning with coherent nanophotonic circuits"],
+    "container-title": ["Nature Photonics"],
+    "issued": {"date-parts": [[2017, 6, 12]]},
+    "published-print": {"date-parts": [[2017, 7]]},
+    "published-online": {"date-parts": [[2017, 6, 12]]},
+    "author": [
+      {"given": "Nicholas C.", "family": "Harris", "sequence": "additional"},
+      {"given": "Yichen", "family": "Shen", "sequence": "first"}
+    ]
+  }
+}

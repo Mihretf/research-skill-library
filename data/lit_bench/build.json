@@ -1,0 +1,830 @@
+[
+  {
+    "id": "ref001",
+    "title": "A Review of Optical Neural Networks",
+    "year": 2020,
+    "first_author": "Sui"
+  },
+  {
+    "id": "ref002",
+    "title": "Experimental realization of arbitrary activation functions for optical neural networks",
+    "year": 2020,
+    "first_author": "Pour Fard"
+  },
+  {
+    "id": "ref003",
+    "title": "Programmable optical neural networks",
+    "year": 1992,
+    "first_author": "Owechko"
+  },
+  {
+    "id": "ref004",
+    "title": "Asymmetrical Training for Fully-Integrated Photonic Neural Network Processors",
+    "year": 2025,
+    "first_author": "Wang"
+  },
+  {
+    "id": "ref005",
+    "title": "Photonic Neural Networks Applications",
+    "year": 2021,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref006",
+    "title": "A TeraMAC Neuromorphic Photonic Processor",
+    "year": 2018,
+    "first_author": "Nahmias"
+  },
+  {
+    "id": "ref007",
+    "title": "Optical neural networks based on optical interconnection",
+    "year": 2002,
+    "first_author": "Fu Zhanping"
+  },
+  {
+    "id": "ref008",
+    "title": "Fabry–Pérot Resonant Memristor for Neuromorphic Photonic Computing",
+    "year": 2025,
+    "first_author": "Yao"
+  },
+  {
+    "id": "ref009",
+    "title": "Unfair Photonics? How Encoding May Lead to Bias in Photonic Neural Networks",
+    "year": 2025,
+    "first_author": "de Queiroz"
+  },
+  {
+    "id": "ref010",
+    "title": "Optoacoustic Building Blocks for Photonic Neural Networks",
+    "year": 2025,
+    "first_author": "Cabello"
+  },
+  {
+    "id": "ref011",
+    "title": "Programmable photonic neural networks combining WDM with coherent linear optics",
+    "year": 2022,
+    "first_author": "Totovic"
+  },
+  {
+    "id": "ref012",
+    "title": "Neuromorphic Photonic Networks",
+    "year": 2021,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref013",
+    "title": "Neuromorphic Photonic Processor Applications",
+    "year": 2019,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref014",
+    "title": "Local learning algorithm for optical neural networks",
+    "year": 1992,
+    "first_author": "Qiao"
+  },
+  {
+    "id": "ref015",
+    "title": "Study on silicon photonic devices for photonic neural network",
+    "year": 2020,
+    "first_author": "Li"
+  },
+  {
+    "id": "ref016",
+    "title": "Roadmap on Neuromorphic Photonics",
+    "year": 2025,
+    "first_author": "Brunner"
+  },
+  {
+    "id": "ref017",
+    "title": "Experimentally realized in situ backpropagation for deep learning in photonic neural networks",
+    "year": 2023,
+    "first_author": "Pai"
+  },
+  {
+    "id": "ref018",
+    "title": "Neuromorphic Photonics Based on Phase Change Materials",
+    "year": 2023,
+    "first_author": "Li"
+  },
+  {
+    "id": "ref019",
+    "title": "Multimode fiber speckle as a random projection layer for optical extreme learning machines",
+    "year": 2021,
+    "first_author": "Stabile"
+  },
+  {
+    "id": "ref020",
+    "title": "Neuromorphic Photonics",
+    "year": 2018,
+    "first_author": "Nahmias"
+  },
+  {
+    "id": "ref021",
+    "title": "Thermally robust phase-change synapses for on-chip photonic inference",
+    "year": 2016,
+    "first_author": "de Lima"
+  },
+  {
+    "id": "ref022",
+    "title": "Chip-Based High-Dimensional Optical Neural Network",
+    "year": 2022,
+    "first_author": "Wang"
+  },
+  {
+    "id": "ref023",
+    "title": "Fidelity-Restorable Universal Linear Optics and Neuromorphic Photonics",
+    "year": 2022,
+    "first_author": "Tsakyridis"
+  },
+  {
+    "id": "ref024",
+    "title": "Event-driven adaptive optical neural network",
+    "year": 2023,
+    "first_author": "Brückerhoff-Plückelmann"
+  },
+  {
+    "id": "ref025",
+    "title": "Training Photonic Neural Networks with Dual Backpropagation",
+    "year": 2024,
+    "first_author": "Zheng"
+  },
+  {
+    "id": "ref026",
+    "title": "Training diffractive optical networks with stochastic phase noise for robust image classification",
+    "year": 2024,
+    "first_author": "Khonina"
+  },
+  {
+    "id": "ref027",
+    "title": "Diffractive optical neural networks",
+    "year": 2021,
+    "first_author": "Ozcan"
+  },
+  {
+    "id": "ref028",
+    "title": "Silicon photonic neural network applications and prospects",
+    "year": 2022,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref029",
+    "title": "Thermo-Optic Phase Shifter for Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Gebregiorgis"
+  },
+  {
+    "id": "ref030",
+    "title": "Ensemble Learning of Diffractive Optical Neural Networks",
+    "year": 2021,
+    "first_author": "Rahman"
+  },
+  {
+    "id": "ref031",
+    "title": "The utilization of photonic neural networks in the domain of quantum sensing",
+    "year": 2025,
+    "first_author": "Mengu"
+  },
+  {
+    "id": "ref032",
+    "title": "A Reliability Concern on Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Liu"
+  },
+  {
+    "id": "ref033",
+    "title": "A Comparative Study between Artificial Neural Networks and Optical Neural Networks",
+    "year": 2022,
+    "first_author": "Faris"
+  },
+  {
+    "id": "ref034",
+    "title": "Time-delay optical neural network",
+    "year": 1998,
+    "first_author": "Silveira"
+  },
+  {
+    "id": "ref035",
+    "title": "Holographic-disk-based optical neural network",
+    "year": 1992,
+    "first_author": "Kutanov"
+  },
+  {
+    "id": "ref036",
+    "title": "Emergence of Neuromorphic Photonics",
+    "year": 2017,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref037",
+    "title": "Real-time control with photonic neural networks",
+    "year": 2024,
+    "first_author": "Ferreira de Lima"
+  },
+  {
+    "id": "ref038",
+    "title": "Design for Robust and Efficient Neuromorphic Photonic Accelerator",
+    "year": 2022,
+    "first_author": "Aggarwal"
+  },
+  {
+    "id": "ref039",
+    "title": "Optical tensor cores based on time-wavelength interleaving in dispersive fiber links",
+    "year": 2023,
+    "first_author": "Wang"
+  },
+  {
+    "id": "ref040",
+    "title": "High-performance optoelectronics for integrated photonic neural networks",
+    "year": 2023,
+    "first_author": "Thomaschewski"
+  },
+  {
+    "id": "ref041",
+    "title": "Efficient On-Chip Training of Optical Neural Networks Using Genetic Algorithm",
+    "year": 2021,
+    "first_author": "Dordoev"
+  },
+  {
+    "id": "ref042",
+    "title": "Integrated platforms and techniques for photonic neural networks",
+    "year": 2025,
+    "first_author": "Zhang"
+  },
+  {
+    "id": "ref043",
+    "title": "Multimode diffractive optical neural network",
+    "year": 2024,
+    "first_author": "Zakoyan"
+  },
+  {
+    "id": "ref044",
+    "title": "Low-depth optical neural networks",
+    "year": 2022,
+    "first_author": "Zhang"
+  },
+  {
+    "id": "ref045",
+    "title": "All-optical sigmoid nonlinearity from cascaded microring resonators with Kerr bistability",
+    "year": 2020,
+    "first_author": "Zhou"
+  },
+  {
+    "id": "ref046",
+    "title": "Trends in Neuromorphic Photonics Technology",
+    "year": 2020,
+    "first_author": "Yong-Hwan"
+  },
+  {
+    "id": "ref047",
+    "title": "Calibration of a Photonic Neural Network Considering Fabrication Tolerances",
+    "year": 2023,
+    "first_author": "Düzgöl"
+  },
+  {
+    "id": "ref048",
+    "title": "Survey on Activation Functions for Optical Neural Networks",
+    "year": 2023,
+    "first_author": "Destras"
+  },
+  {
+    "id": "ref049",
+    "title": "Quantifying Power in Silicon Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Tait"
+  },
+  {
+    "id": "ref050",
+    "title": "Single-shot optical neural network",
+    "year": 2023,
+    "first_author": "Bernstein"
+  },
+  {
+    "id": "ref051",
+    "title": "Advances in neuromorphic photonics (Conference Presentation)",
+    "year": 2017,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref052",
+    "title": "Forward–forward training of an optical neural network",
+    "year": 2023,
+    "first_author": "Oguz"
+  },
+  {
+    "id": "ref053",
+    "title": "Regenerative memory in time-delayed neuromorphic photonic resonators",
+    "year": 2016,
+    "first_author": "Romeira"
+  },
+  {
+    "id": "ref054",
+    "title": "An optical neural network using less than 1 photon per multiplication",
+    "year": 2022,
+    "first_author": "Wang"
+  },
+  {
+    "id": "ref055",
+    "title": "On the Impact of Uncertainties in Silicon-Photonic Neural Networks",
+    "year": 2020,
+    "first_author": "Banerjee"
+  },
+  {
+    "id": "ref056",
+    "title": "Adversarial Attacks on an Optical Neural Network",
+    "year": 2022,
+    "first_author": "Jiao"
+  },
+  {
+    "id": "ref057",
+    "title": "Integrated Neuromorphic Photonics: Synapses, Neurons, and Neural Networks",
+    "year": 2021,
+    "first_author": "Guo"
+  },
+  {
+    "id": "ref058",
+    "title": "Advances and marine applications of optical neural network",
+    "year": 2021,
+    "first_author": "Xiong"
+  },
+  {
+    "id": "ref059",
+    "title": "Efficient training and design of photonic neural network through neuroevolution",
+    "year": 2019,
+    "first_author": "Zhang"
+  },
+  {
+    "id": "ref060",
+    "title": "Training of Photonic Neural Networks through In Situ Backpropagation",
+    "year": 2022,
+    "first_author": "Hughes"
+  },
+  {
+    "id": "ref061",
+    "title": "Training Deep Neural Networks in Situ with Neuromorphic Photonics",
+    "year": 2020,
+    "first_author": "Filipovich"
+  },
+  {
+    "id": "ref062",
+    "title": "Programmable Optical Synaptic Linking of Neuromorphic Photonic-Electronic RTD Spiking Circuits",
+    "year": 2021,
+    "first_author": "Hejda"
+  },
+  {
+    "id": "ref063",
+    "title": "Free-space optical neural network with liquid crystal metasurface weights for real-time gesture recognition",
+    "year": 2018,
+    "first_author": "Brunner"
+  },
+  {
+    "id": "ref064",
+    "title": "Scalable broadcast-and-weight architecture using cascaded add-drop filters with in situ calibration",
+    "year": 2025,
+    "first_author": "Ho"
+  },
+  {
+    "id": "ref065",
+    "title": "Neuromorphic Photonic On-Chip Computing",
+    "year": 2025,
+    "first_author": "Gupta"
+  },
+  {
+    "id": "ref066",
+    "title": "On the implementation of nonlinearities in optical neural networks: opinion",
+    "year": 2024,
+    "first_author": "Dinc"
+  },
+  {
+    "id": "ref067",
+    "title": "Online training and pruning of photonic neural networks",
+    "year": 2023,
+    "first_author": "Zhang"
+  },
+  {
+    "id": "ref068",
+    "title": "Scalable and Compact 3D Tensorized Photonic Neural Networks",
+    "year": 2021,
+    "first_author": "Xiao"
+  },
+  {
+    "id": "ref069",
+    "title": "Femtojoule Technology Roadmap for TeraMAC Neuromorphic Photonic Accelerators",
+    "year": 2020,
+    "first_author": "Dabos"
+  },
+  {
+    "id": "ref070",
+    "title": "Spike-timing-dependent plasticity in chalcogenide phase-change waveguides driven by picosecond pulses",
+    "year": 2022,
+    "first_author": "Faris"
+  },
+  {
+    "id": "ref071",
+    "title": "3D neuromorphic photonics",
+    "year": 2024,
+    "first_author": "Chen"
+  },
+  {
+    "id": "ref072",
+    "title": "Learning in Optical Neural Networks",
+    "year": 1991,
+    "first_author": "Oguz"
+  },
+  {
+    "id": "ref073",
+    "title": "All-optical non-linear activation function for neuromorphic photonic computing using semiconductor Fano lasers",
+    "year": 2020,
+    "first_author": "Rasmussen"
+  },
+  {
+    "id": "ref074",
+    "title": "Low-power optoelectronic activation functions based on germanium photodiodes and microring modulators",
+    "year": 2024,
+    "first_author": "Shastri"
+  },
+  {
+    "id": "ref075",
+    "title": "Ultrafast optical integration and pattern classification for neuromorphic photonics based on spiking VCSEL neurons",
+    "year": 2020,
+    "first_author": "Robertson"
+  },
+  {
+    "id": "ref076",
+    "title": "Machine Learning With Neuromorphic Photonics",
+    "year": 2019,
+    "first_author": "de Lima"
+  },
+  {
+    "id": "ref077",
+    "title": "Hybrid quantum-classical photonic neural networks",
+    "year": 2025,
+    "first_author": "Austin"
+  },
+  {
+    "id": "ref078",
+    "title": "Parity–time symmetric optical neural networks",
+    "year": 2021,
+    "first_author": "Deng"
+  },
+  {
+    "id": "ref079",
+    "title": "Grand challenges in neuromorphic photonics and photonic computing",
+    "year": 2024,
+    "first_author": "Morichetti"
+  },
+  {
+    "id": "ref080",
+    "title": "Photonic Neural Networks Leveraging Novel Computing Operators",
+    "year": 2025,
+    "first_author": "Cong"
+  },
+  {
+    "id": "ref081",
+    "title": "Si Microring Resonator Crossbar Array for On-Chip Inference and Training of the Optical Neural Network",
+    "year": 2021,
+    "first_author": "Ohno"
+  },
+  {
+    "id": "ref082",
+    "title": "Analysis of Diffractive Optical Neural Networks and Their Integration With Electronic Neural Networks",
+    "year": 2019,
+    "first_author": "Mengu"
+  },
+  {
+    "id": "ref083",
+    "title": "Pruning Coherent Integrated Photonic Neural Networks",
+    "year": 2023,
+    "first_author": "Xiang"
+  },
+  {
+    "id": "ref084",
+    "title": "Strategies for training optical neural networks",
+    "year": 2022,
+    "first_author": "Yang"
+  },
+  {
+    "id": "ref085",
+    "title": "Energy-Efficient Photonic Neural Networks With Waveguides",
+    "year": 2025,
+    "first_author": "Tegin"
+  },
+  {
+    "id": "ref086",
+    "title": "Multiwavelength Neuromorphic Photonics",
+    "year": 2019,
+    "first_author": "Prucnal"
+  },
+  {
+    "id": "ref087",
+    "title": "AnalogVNN: A fully modular framework for modeling and optimizing photonic neural networks",
+    "year": 2023,
+    "first_author": "Ferreira de Lima"
+  },
+  {
+    "id": "ref088",
+    "title": "Class-specific differential detection in diffractive optical neural networks improves inference accuracy",
+    "year": 2019,
+    "first_author": "Li"
+  },
+  {
+    "id": "ref089",
+    "title": "All-optical neural network with nonlinear activation functions",
+    "year": 2019,
+    "first_author": "Zuo"
+  },
+  {
+    "id": "ref090",
+    "title": "Hardware-software co-design of slimmed optical neural networks",
+    "year": 2019,
+    "first_author": "Zhao"
+  },
+  {
+    "id": "ref091",
+    "title": "Optical Neural Networks",
+    "year": 2018,
+    "first_author": "Fennessy"
+  },
+  {
+    "id": "ref092",
+    "title": "Benchmarking a Photonic Neural Network for Optical Signal Equalization",
+    "year": 2024,
+    "first_author": "v. Hünefeld"
+  },
+  {
+    "id": "ref093",
+    "title": "Controlled inhibition of spiking dynamics in VCSELs for neuromorphic photonics: theory and experiments",
+    "year": 2017,
+    "first_author": "Shi"
+  },
+  {
+    "id": "ref094",
+    "title": "Reservoir computing: a photonic neural network for information processing",
+    "year": 2010,
+    "first_author": "Paquot"
+  },
+  {
+    "id": "ref095",
+    "title": "Quantum optical neural networks",
+    "year": 2019,
+    "first_author": "Steinbrecher"
+  },
+  {
+    "id": "ref096",
+    "title": "Optical neural network for engineering design",
+    "year": 2003,
+    "first_author": "McAulay"
+  },
+  {
+    "id": "ref097",
+    "title": "All-optical nonlinear activation function for photonic neural networks [Invited]",
+    "year": 2018,
+    "first_author": "Miscuglio"
+  },
+  {
+    "id": "ref098",
+    "title": "Optical neural network with bipolar neural states",
+    "year": 1992,
+    "first_author": "Wang"
+  },
+  {
+    "id": "ref099",
+    "title": "Applications of digital micromirror devices in photonic neural networks",
+    "year": 2023,
+    "first_author": "Wang"
+  },
+  {
+    "id": "ref100",
+    "title": "Circuit modeling for neuromorphic photonics in Verilog-A as a scalable simulation platform",
+    "year": 2021,
+    "first_author": "Singh"
+  },
+  {
+    "id": "ref101",
+    "title": "Optimizing Coherent Integrated Photonic Neural Networks under Random Uncertainties",
+    "year": 2023,
+    "first_author": "Banerjee"
+  },
+  {
+    "id": "ref102",
+    "title": "Optically Readable Organic Electrochemical Synaptic Transistors for Neuromorphic Photonic Image Processing",
+    "year": 2025,
+    "first_author": "Xu"
+  },
+  {
+    "id": "ref103",
+    "title": "Progress in neuromorphic photonics",
+    "year": 2017,
+    "first_author": "Ferreira de Lima"
+  },
+  {
+    "id": "ref104",
+    "title": "Optical neural network with reconfigurable holographic interconnection",
+    "year": 1991,
+    "first_author": "Kirk"
+  },
+  {
+    "id": "ref105",
+    "title": "Neuromorphic photonics circuit for efficient multichannel signal coding",
+    "year": 2021,
+    "first_author": "Zakoyan"
+  },
+  {
+    "id": "ref106",
+    "title": "Photonic neural networks and learning machines",
+    "year": 1992,
+    "first_author": "Farhat"
+  },
+  {
+    "id": "ref107",
+    "title": "Photonic Neural Networks with Kramers–Kronig Activation",
+    "year": 2023,
+    "first_author": "Tian"
+  },
+  {
+    "id": "ref108",
+    "title": "Empowering Image Sensors with Integrated Photonic Neural Networks",
+    "year": 2024,
+    "first_author": "Nikdast"
+  },
+  {
+    "id": "ref109",
+    "title": "Neuromorphic photonics for real-time applications",
+    "year": 2020,
+    "first_author": "Prucnal"
+  },
+  {
+    "id": "ref110",
+    "title": "Hybrid electro-optic backpropagation in a programmable lithium niobate photonic processor",
+    "year": 2018,
+    "first_author": "Peng"
+  },
+  {
+    "id": "ref111",
+    "title": "Design and Simulation of Optical Neural Network",
+    "year": 2022,
+    "first_author": "Al-Hasnawi"
+  },
+  {
+    "id": "ref112",
+    "title": "Photonic reservoir computing with a single nonlinear node and polarization-encoded virtual neurons",
+    "year": 2024,
+    "first_author": "Guo"
+  },
+  {
+    "id": "ref113",
+    "title": "Analysis of Integration Technologies for High-Speed Analog Neuromorphic Photonics",
+    "year": 2023,
+    "first_author": "Marinis"
+  },
+  {
+    "id": "ref114",
+    "title": "Quantized weight encoding in microring weight banks for 8-bit photonic inference",
+    "year": 1993,
+    "first_author": "Kuratomi"
+  },
+  {
+    "id": "ref115",
+    "title": "Integrated photonic neural network based on silicon metalines",
+    "year": 2020,
+    "first_author": "Zarei"
+  },
+  {
+    "id": "ref116",
+    "title": "Nonlinear dynamics in neuromorphic photonic networks: Physical simulation in Verilog-A",
+    "year": 2024,
+    "first_author": "Pour Fard"
+  },
+  {
+    "id": "ref117",
+    "title": "3D Polymer Interconnects for Neuromorphic Photonics Technologies",
+    "year": 2023,
+    "first_author": "Andrishak"
+  },
+  {
+    "id": "ref118",
+    "title": "Holographic disk-based photonic neural network",
+    "year": 1993,
+    "first_author": "Tait"
+  },
+  {
+    "id": "ref119",
+    "title": "Programmable tanh- and ReLU-like Optoelectronic Activation Functions for Neuromorphic Photonic Circuits",
+    "year": 2023,
+    "first_author": "Pappas"
+  },
+  {
+    "id": "ref120",
+    "title": "Optical neural network and education",
+    "year": 2002,
+    "first_author": "Yu"
+  },
+  {
+    "id": "ref121",
+    "title": "VCSELs for fast neuromorphic photonic systems operating at GHz rates",
+    "year": 2020,
+    "first_author": "Hejda"
+  },
+  {
+    "id": "ref122",
+    "title": "Photonic Neural Networks: A Compact Review",
+    "year": 2023,
+    "first_author": "Ahmadi"
+  },
+  {
+    "id": "ref123",
+    "title": "Scalable Networks of Neuromorphic Photonic Integrated Circuits",
+    "year": 2022,
+    "first_author": "Xu"
+  },
+  {
+    "id": "ref124",
+    "title": "Controllable spiking patterns in long-wavelength vertical cavity surface emitting lasers for neuromorphic photonics systems",
+    "year": 2015,
+    "first_author": "Hurtado"
+  },
+  {
+    "id": "ref125",
+    "title": "Universal photonic neural networks with quantum-free data reuploading",
+    "year": 2024,
+    "first_author": "Kojima"
+  },
+  {
+    "id": "ref126",
+    "title": "Neuromorphic photonic accelerator for radio-frequency fingerprinting using delay-line reservoirs",
+    "year": 2023,
+    "first_author": "Liao"
+  },
+  {
+    "id": "ref127",
+    "title": "Neuromorphic Photonics With Coherent Linear Neurons Using Dual-IQ Modulation Cells",
+    "year": 2019,
+    "first_author": "Mourgias-Alexandris"
+  },
+  {
+    "id": "ref128",
+    "title": "Training of photonic neural networks through in situ backpropagation and gradient measurement",
+    "year": 2018,
+    "first_author": "Hughes"
+  },
+  {
+    "id": "ref129",
+    "title": "Resolution Limits in Optical Microring Modulators for Applications in Neuromorphic Photonics",
+    "year": 2024,
+    "first_author": "Kincaid"
+  },
+  {
+    "id": "ref130",
+    "title": "Primer on silicon neuromorphic photonic processors: architecture and compiler",
+    "year": 2018,
+    "first_author": "Ferreira de Lima"
+  },
+  {
+    "id": "ref131",
+    "title": "CrossLight: A Cross-Layer Optimized Silicon Photonic Neural Network Accelerator",
+    "year": 2021,
+    "first_author": "Zhan"
+  },
+  {
+    "id": "ref132",
+    "title": "PIXEL: Photonic Neural Network Accelerator",
+    "year": 2020,
+    "first_author": "Montes McNeil"
+  },
+  {
+    "id": "ref133",
+    "title": "Investigation of vertical cavity surface emitting laser dynamics for neuromorphic photonic systems",
+    "year": 2012,
+    "first_author": "Hurtado"
+  },
+  {
+    "id": "ref134",
+    "title": "Early Detection of DDoS Attacks using Photonic Neural Networks",
+    "year": 2022,
+    "first_author": "Kirtas"
+  },
+  {
+    "id": "ref135",
+    "title": "Three-dimensional waveguide interconnects for scalable integration of photonic neural networks",
+    "year": 2020,
+    "first_author": "Moughames"
+  },
+  {
+    "id": "ref136",
+    "title": "Photonic Perceptron Based on a Kerr Microcomb for High‐Speed, Scalable, Optical Neural Networks",
+    "year": 2020,
+    "first_author": "Xu"
+  },
+  {
+    "id": "ref137",
+    "title": "Monolithic indium phosphide neuron with integrated photodetector and laser for cascadable spiking",
+    "year": 1991,
+    "first_author": "Yu"
+  },
+  {
+    "id": "ref138",
+    "title": "Optical attention mechanism using interferometric dot products for transformer acceleration",
+    "year": 2022,
+    "first_author": "Zuo"
+  }
+]

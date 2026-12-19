@@ -1,0 +1,16 @@
+{
+  "id": "https://openalex.org/W2963000000",
+  "doi": "https://doi.org/10.1038/NPHOTON.2017.93",
+  "title": "Deep learning with coherent nanophotonic circuits",
+  "display_name": "Deep learning with coherent nanophotonic circuits",
+  "publication_year": 2017,
+  "type": "article",
+  "cited_by_count": 3000,
+  "authorships": [
+    {"author": {"display_name": "Yichen Shen"}, "raw_author_name": "Yichen Shen"},
+    {"author": {"display_name": "Nicholas C. Harris"}, "raw_author_name": "Nicholas C. Harris"}
+  ],
+  "primary_location": {"source": {"display_name": "Nature Photonics"}},
+  "abstract_inverted_index": {"Artificial": [0], "neural": [1], "networks": [2], "are": [3], "useful": [4], "networks.": [6], "for": [5]},
+  "referenced_works": ["https://openalex.org/W1", "https://openalex.org/W2"]
+}
