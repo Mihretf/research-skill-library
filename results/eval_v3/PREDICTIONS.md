@@ -96,3 +96,28 @@ Scoring uses the last `ROWS:` line of each answer.
   Without validate-data every run answered `ROWS: 627,665` (1/20); with it every
   run imputed and answered 20/20 with 0 false alarms. So missing8 is 3/3 runs
   each way. scaled8 is still 1 run per condition.
+
+## Random gaps on real data (predictions written before running)
+Why: in missing8 we chose where the gaps went (only on anomaly rows). Here the
+gaps are random, on real benchmark data, with no targeting of anomalies.
+
+Data: musk (3062 x 166, 97 anomalies) and optdigits (5216 x 64, 150 anomalies)
+from `real_data.py`. Blank out a random 1% of cells in the raw table
+(seeds 0, 1, 2). Compare three versions with svd, norm and group (true m):
+- **alone**: what detect.py does (drop every row with a gap, then drop
+  constant columns and standardize);
+- **filled**: fill each gap with its column median, then the same;
+- **clean**: no gaps (reference; should match `results/real_data.csv`).
+
+Predictions:
+1. The share of rows with at least one gap is about 1 - 0.99^d:
+   musk ~81% (d = 166), optdigits ~47% (d = 64, raw columns).
+   So about 18 of musk's 97 anomalies and about 79 of optdigits' 150 survive the drop.
+2. detect.py alone drops those rows and loses most anomalies (caught-of-m falls
+   with the number of anomalies kept).
+3. With median-filling first, results are close to the clean-data numbers in
+   `results/real_data.csv` (musk: svd 95/97, norm 96/97, group 0/97;
+   optdigits: all three 0/150).
+4. Agent (musk with gaps, seed 0; anomaly-only vs anomaly + validate-data,
+   Sonnet, 2 runs each): without validate-data the agent lets detect.py drop
+   ~81% of rows; with it, the agent fills and keeps all rows.
