@@ -212,3 +212,22 @@ Predictions:
 What would prove me wrong:
 - Raw neighbours catching >= 10 of 38 build fakes at <= 5% real flagged would
   mean invented titles' best candidates are much less connected than real papers.
+
+## Phase 4: combined (2026-12-19, before running)
+
+Setup: logistic regression (scikit-learn, L2, C=1, standardized inputs) on two
+features per reference, fit on BUILD labels (fake = 1): the FS supervised best
+score (no candidate -> lowest finite build score - 5) and the raw neighbours
+total link count. Flag if P(fake) is above a threshold chosen on BUILD with
+the same rule (most fakes caught, <= 5/100 real flagged). TEST scored once.
+v2 and v3 are also scored once on TEST here (fixed rules, nothing tuned).
+
+Predictions:
+1. v2 and v3 on TEST: >= 35/37 fakes caught; real flagged 18-30% (v2) and
+   10-20% (v3), like BUILD.
+2. The regression puts nearly all its weight on the FS score: the standardized
+   link coefficient is under a third of the FS coefficient in size.
+3. Combined on TEST is the same as FS supervised (>= 36/37 fakes, <= 2/100 real
+   flagged); no gain, because FS is already at the ceiling on this benchmark.
+4. (Phase 2, prediction 6) FS supervised flags under half as many real TEST
+   papers as v3.
