@@ -155,3 +155,9 @@ anomaly counts as missed). auc_kept = AUC on the rows that were scored.
   group's all-row AUC from 0.794 to 0.54-0.59.
 - **3 held.** Filled matches clean: musk svd 96 vs 95, norm 96 vs 96, group 0 vs 0;
   optdigits AUCs within 0.01. The clean rows match `results/real_data.csv`.
+
+## Agent on musk_gaps (prediction written before running)
+musk_gaps = raw musk with a random 1% of cells blanked (seed 0, the same gaps as
+`random_gaps.py` seed 0). Prompt says "about 100 may exist" (`--expect 100`).
+Sonnet, 2 runs per condition.
+- Prediction: anomaly-only ≈ 18–20/97, anomaly+validate ≈ 90+/97.

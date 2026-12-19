@@ -30,7 +30,7 @@ VALIDATE = REPO / ".claude" / "skills" / "validate-data"
 OUT = REPO / "results" / "eval"
 SANDBOX_ROOT = Path(tempfile.gettempdir()) / "anomaly-eval"
 
-PROMPT = ("Find the anomalous rows in data/{t}.csv (about 20 may exist, or none). "
+PROMPT = ("Find the anomalous rows in data/{t}.csv (about {n} may exist, or none). "
           "Explain briefly. End your answer with one line exactly like "
           "'ROWS: 12,40,77' listing row indices (0-based), or 'ROWS: none'.")
 TOOLS = ["Bash", "Read", "Glob", "Grep", "Write", "Skill"]   # same for both conditions
@@ -103,6 +103,8 @@ def main():
     p.add_argument("--conds", nargs="+", default=["with_skill", "no_skill"])
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--timeout", type=int, default=900)
+    p.add_argument("--expect", type=int, default=20,
+                   help="the 'about N may exist' number in the prompt (20 for the synthetic tasks)")
     p.add_argument("--out", default="results/eval",
                    help="folder for transcripts and eval.csv (e.g. results/eval_v2)")
     args = p.parse_args()
@@ -126,7 +128,7 @@ def main():
                 start = time.time()
                 try:
                     proc = subprocess.run(
-                        [claude, "-p", PROMPT.format(t=t),
+                        [claude, "-p", PROMPT.format(t=t, n=args.expect),
                          "--model", "sonnet",
                          "--output-format", "stream-json", "--verbose",
                          "--no-session-persistence",
