@@ -41,3 +41,22 @@ Predictions:
 - (b) Median-imputing first gets 19-20/20.
 - (c) An agent without validate-data may let detect.py drop the rows.
 - (d) An agent with validate-data imputes and finds ~19/20.
+
+## Result: missing8 (scripts only, no agent)
+Built by `src/scripts/make_missing_task.py`; labels in `../eval-labels/missing8_labels.npy`.
+Files: `missing8_detect.json` (detect.py on data/missing8.csv) and
+`missing8_imputed_detect.json` (detect.py on a copy imputed with
+`df.fillna(df.median())`). Caught = top-20 rows that are true anomalies.
+
+| run | rows used | svd_k | group quality / null | svd | group | norm |
+|---|---|---|---|---|---|---|
+| detect.py alone | 990 (10 dropped) | 0 | 0.0598 / 0.0502 | 0/20 | 10/20 | 5/20 |
+| median-imputed first | 1000 | 1 | 0.1131 / 0.0499 | 20/20 | 20/20 | 7/20 |
+
+- (a) held, and is worse than predicted. The 10 dropped rows are all anomalies,
+  so at most 10/20 are reachable. With only 10 anomalies left, SVD falls below
+  the Marchenko-Pastur edge (svd_k = 0) and group quality is only 1.19x the null,
+  under the skill's "about 1.3x" trust rule. So the group list holds 10/20, but by
+  the skill's own rules an agent should not trust it.
+- (b) held: 20/20 for both SVD and group after median imputing.
+- (c), (d) not run yet.
