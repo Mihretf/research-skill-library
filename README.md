@@ -1,8 +1,8 @@
-# research-skills
+# research-skill-library
 
 **When can you find a hidden anomaly in high-dimensional data, and when is it mathematically impossible?**
 
-This repo plants anomalies in synthetic high-dimensional data, tries to find them with a random-matrix detector (SVD + Marchenko–Pastur) and a simple baseline, and checks the results against the theoretical detection threshold. It is the first part of a planned library of Claude Code *skills* for research data work (anomaly detection, data validation, ICA). The plan is to test each skill by measuring whether an AI agent does better with it than without it.
+This repo plants anomalies in synthetic high-dimensional data and tries to find them with four detectors: a random-matrix detector (SVD + Marchenko–Pastur), a row-length baseline, a group-similarity search (the truncated power method) and an autoencoder. It checks the results against the theoretical detection threshold, then runs the same detectors on three real ADBench datasets (optdigits, musk and credit-card fraud). The detectors are packaged as a Claude Code *skill*, and an agent eval measures whether Claude finds the anomalies better with the skill than without it. It is the first part of a planned library of Claude Code skills for research data work (anomaly detection, data validation, ICA).
 
 ## Key findings
 
@@ -12,6 +12,7 @@ This repo plants anomalies in synthetic high-dimensional data, tries to find the
 4. **A group-similarity detector finds shared anomalies below the SVD threshold.** Searching for the tightest group of 20 rows that point the same way (the truncated power method) catches 67% of anomalies at strength 5.5 and 93% at 6.0, where SVD catches 4% and 19%. Its 50% point is about 1.4 units of strength earlier than SVD's. The MP/BBP threshold limits methods that look at eigenvalues; a method that uses the fact that only a few rows are involved isn't bound by it. It needs a rough guess of the group size, which SVD does not: a guess within about 2× of the truth keeps most of the advantage (85–88% at strength 6.0 for m = 10 or 40, against 93% with the true 20), and a guess 4× off loses most of it.
 5. **On real data, tightness alone picks the wrong group.** On three ADBench datasets plain group finds no anomalies (p@m ≤ 0.002), because clusters of normal rows are slightly tighter than the anomalies (0.760 vs 0.647 on optdigits, 0.784 vs 0.742 on musk). Choosing the group by *isolation* instead (tight and far from the other rows) gives p@m 0.99, 1.00 and 0.87 (optdigits, musk, fraud), against 0.01, 0.99 and 0.69 for the best other detector. Plain norm and SVD remain strong baselines on musk and fraud (section 3.6).
 6. **But it needs the group size, and choosing it without labels is unsolved.** Overestimating m by 2× drops the isolation detector to about 0 on all three datasets. Picking the m with the highest isolation chooses the right size only on musk, because small groups look isolated just by being small. Most of the predictions written before these real-data steps were wrong ([`results/PREDICTIONS_real.md`](results/PREDICTIONS_real.md)).
+7. **A skill can make an agent worse.** v1 lost to unaided Claude on 2 of 5 tasks; instructions mattered as much as code. Reading k = 0 as "no anomalies" made Claude answer "none" on two tasks the unaided agent solved. v2 changed what SKILL.md says k = 0 means and added two detectors, and won back one of the two (shared65: 0 → 19 / 20) while still trailing on the other (indep8: 4 / 5 vs 8 / 11) (section 3.8).
 
 ---
 
@@ -345,7 +346,29 @@ group_isolated works on all three datasets when it knows m, and the max-isolatio
 
 All three came from looking at these three datasets, so testing them here would be circular. They are future work, to be tested on fresh datasets with predictions written down first.
 
-### 3.7 GPU check (Colab Tesla T4)
+### 3.7 Autoencoder
+
+An autoencoder (`ae_detect.py`, PyTorch) learns to compress each row to 8 numbers and rebuild it; the score is the rebuild error. It is trained on all rows, anomalies included, since real data comes without labels. `sweep_ae.py` runs it next to the other three detectors: n = 1000, d = 500, 20 anomalies, strength 0–15, both modes, 3 seeds.
+
+![AUC vs strength for svd, norm, group and ae, shared and independent modes](figures/sweep_ae.png)
+
+| strength | shared: ae | shared: norm | independent: ae | independent: norm |
+|---|---|---|---|---|
+| 0 | 0.44 | 0.47 | 0.56 | 0.55 |
+| 5 | **0.58** | 0.67 | 0.68 | 0.76 |
+| 8 | 0.40 | 0.89 | 0.81 | 0.93 |
+| 10 | 0.30 | 0.98 | 0.86 | 0.99 |
+| 12 | 0.25 | 1.00 | 0.87 | 1.00 |
+| 15 | 0.25 | 1.00 | 0.85 | 1.00 |
+
+*AUC, mean of 3 seeds.*
+
+- **Shared mode: it peaks, then inverts.** The best AUC is 0.58 at strength 5. By strength 12–15 it falls to about 0.25, well below chance, so it ranks the anomalies as the *most* normal rows. Likely cause (not tested directly): 20 rows pushed along one shared direction are a pattern the autoencoder can learn, so it rebuilds them well, while pure noise can't be compressed. A contaminated autoencoder learns the anomaly direction as normal. It also inverts on optdigits (AUC 0.40, 3.6).
+- **Independent mode: it tracks below norm.** Here there is no shared pattern to learn, and it behaves like a noisier row-length test. It is level with norm at strengths 0–1 (0.56 vs 0.55), then falls behind and levels off at 0.85–0.87 while norm reaches 1.00.
+
+Source: `results/sweep_ae.csv`.
+
+#### GPU check (Colab Tesla T4)
 
 The autoencoder (`ae_detect.py`) takes `device="cuda"`. [`notebooks/colab_ae_gpu.ipynb`](notebooks/colab_ae_gpu.ipynb) was run once on Google Colab (torch 2.14.1+cu130, Tesla T4) to check that the GPU gives the same answers and to time it.
 
@@ -366,6 +389,47 @@ The autoencoder (`ae_detect.py`) takes `device="cuda"`. [`notebooks/colab_ae_gpu
 
 Source: [`results/colab_gpu.md`](results/colab_gpu.md) (numbers copied from the notebook output; one run each, so timings are rough).
 
+### 3.8 Agent eval: Claude Code with vs without the skill
+
+The detectors are packaged as a Claude Code skill (`.claude/skills/anomaly-detection/`: `SKILL.md` plus `detect.py`). The question is whether Claude finds the anomalies better with the skill than without it.
+
+**Setup** (`run_eval.py`):
+- **5 tasks**, each a 1000 × 500 CSV with 20 planted anomalies:
+  - **shared8:** shared mode, strength 8.
+  - **shared3:** shared mode, strength 3, below what any detector here finds reliably.
+  - **shared65:** shared mode, strength 6.5, right at the SVD edge.
+  - **indep8:** independent mode, strength 8.
+  - **messy8:** shared8 plus one missing value, a constant column and a text column.
+- **The agent:** Claude Code (`claude -p --model sonnet`), asked to find the anomalous rows and end with a `ROWS:` line.
+- **Isolation:** every run gets a fresh, empty folder in the system temp directory containing only the CSV. With the skill, the skill folder is added too.
+- **No answer key in reach:** the labels live in `../eval-labels`, outside the repo and outside every sandbox.
+- **Predictions first:** they were written down before each batch except the first v1 pair (shared8, shared3), and every task is reported win or lose (`results/eval_v1/PREDICTIONS.md`, `results/eval_v2/PREDICTIONS.md`).
+
+**Results** (hits / rows flagged; 20 anomalies per task):
+
+| task | unaided (v1) | skill v1 | skill v2 (4 runs) |
+|---|---|---|---|
+| shared8 | 20 / 20 | 19 / 19 | 19 / 19 every run |
+| shared3 | none flagged | none flagged | 0 / 1 every run (1 false alarm) |
+| shared65 | **18 / 18** | **0 (answered "none")** | 19 / 20 every run |
+| indep8 | **8 / 11** | **0 (answered "none")** | 4 / 5 every run |
+| messy8 | 20 / 20 | 20 / 20, reported only the text column | 19–20 / 20, reported all 3 data problems every run |
+
+**v1 lost to unaided Claude on 2 of 5 tasks.** On shared65 and indep8, `detect.py` found k = 0 (on shared65 the top singular value was 53.87 against an edge of 53.98), and following SKILL.md v1 Claude read that as "no anomalies" and answered `ROWS: none`. Without the skill, Claude invented its own approach. On shared65 it grew groups of 20 rows by repeatedly taking the rows most similar to the current group (the same idea as the truncated power method in 2.3b), checked the best group against pure-noise copies (score 0.091 vs 0.040–0.049), and returned 18 rows, all real. On indep8 it tested row lengths. In the v1 predictions shared65 was expected to be "close to a tie"; it was not.
+
+**v2 fixed the instructions as much as the code.** SKILL.md v2 says k = 0 means "no shared pattern above the edge", not "no anomalies". `detect.py` v2 runs all three detectors (SVD, norm, group with a column-shuffled null) and reports which one flagged each row. Results:
+- **shared65:** 19 / 20.
+- **indep8:** 4 of 5 flagged rows are real. Still behind unaided Claude's 8 of 11: v2 accepts only rows with row-length z ≥ 3.5, which trades recall for precision.
+- **shared8:** unchanged at 19 / 19.
+- **messy8:** 19–20 / 20, and every v2 answer reports the dropped text column, the dropped constant column and the row skipped for its missing value.
+- **shared3:** a new false alarm, 1 row, on every run.
+
+**Faster and cheaper on the easy task.** On shared8 the unaided run took 147 s and $0.19; with skill v1 it took 17 s and $0.096, **8.6× faster at half the cost**. The v2 repeats took 12.5–38.1 s at $0.092–0.094 each, 3.9–11.7× faster. Times are wall-clock, including the agent's own computation, and the unaided figure is a single run.
+
+**The 3-run repeat was identical** on every task except messy8, where one run left out the one row flagged only by the group detector. `detect.py` is deterministic and Claude mostly passes its output through, so the repeats show Claude isn't adding noise. They are not independent samples of the method.
+
+Sources: `results/eval_v1/` and `results/eval_v2/` (`eval.csv`, transcripts, answers, `PREDICTIONS.md`), `results/eval_v2/v1_vs_v2.txt`, `results/eval_v2_repeat/summary.txt`. The shared8 times and costs come from the `duration_ms` and `total_cost_usd` fields of the transcripts, because `results/eval_v1/eval.csv` holds only the second v1 batch.
+
 ## 4. Findings
 
 1. **Theory predicts the failure point.** The SVD + MP detector does not degrade gradually. It goes from chance to near-perfect within about 1.5 units of strength, starting close to the BBP prediction of 5.95.
@@ -375,6 +439,7 @@ Source: [`results/colab_gpu.md`](results/colab_gpu.md) (numbers copied from the 
 5. **The spectral threshold is not the limit for every method.** A group-similarity search (truncated power method) finds shared-direction anomalies about 1.4 units of strength below where SVD does. It needs the group size within about 2×, not exactly.
 6. **On real data the anomalies are not the only group.** Normal rows form tighter clusters, so the tightest group is the wrong one. Choosing the group by isolation fixes this on optdigits, musk and fraud, but only when the group size is known (3.6).
 7. **Removing structure can remove the signal.** Projecting out the strong directions before searching failed, because those directions hold 83–99% of the anomalies' own energy (3.6).
+8. **An autoencoder trained on contaminated data can learn the anomalies as normal.** On shared anomalies its AUC peaks at 0.58 (strength 5) and then inverts to about 0.25 by strength 12–15. On independent anomalies it stays below the plain row-length baseline (3.7).
 
 ## 5. Limitations
 
@@ -412,12 +477,18 @@ python src/scripts/plot_true_vs_est.py      # -> figures/sweep_true_vs_est.png (
 python src/scripts/sweep_modes.py           # -> results/sweep_modes.csv, figures/sweep_modes.png (about 1.5 minutes)
 python src/scripts/sweep_group.py           # -> results/sweep_group.csv, figures/sweep_group.png (about 1 minute)
 python src/scripts/sweep_m_guess.py         # -> results/sweep_m_guess.csv (about 1 minute)
+python src/scripts/sweep_ae.py              # -> results/sweep_ae.csv, figures/sweep_ae.png
 
 # real data (downloads ADBench files into data/real/ on first use)
 python src/scripts/run_real.py              # -> results/real_data.csv, figures/real_data.png (about 5 minutes)
 python src/scripts/diagnose_group_real.py   # -> results/group_real_diagnosis.csv (about 2 minutes)
 python src/scripts/check_group_isolated.py  # -> results/group_isolated_checks.csv (about 5 minutes)
 python src/scripts/run_auto_m.py            # -> results/group_isolated_auto_m.csv (about 15-20 minutes)
+
+# agent eval (needs the Claude Code CLI; costs about $0.10 per run; labels go to ../eval-labels)
+python src/scripts/make_csv.py shared8 shared 8     # one call per task: name, mode, strength
+python src/scripts/run_eval.py --tasks shared8 shared3 shared65 indep8 messy8 --out results/eval_new
+python src/scripts/summarize_eval.py results/eval_new --agg
 ```
 
 `pyproject.toml` has no dependency list, so `pip install -e .` on its own won't install numpy and the rest: run `requirements.txt` first. `torch` is used only by the autoencoder detector (`ae_detect.py`). If you want to skip the large download, install the other packages by hand and leave out the autoencoder.
@@ -452,7 +523,7 @@ print(k, evaluate(scores, labels))   # k = number of directions above the MP edg
 ## 8. Repository layout
 
 ```
-research-skills/
+research-skill-library/
 ├── src/
 │   ├── research_skills/
 │   │   ├── synth.py            # make_data: Gaussian noise + planted anomalies (shared / independent)
@@ -461,39 +532,39 @@ research-skills/
 │   │   ├── group_detect.py     # group_scores, group_residual_scores, group_isolated_scores, pick_m
 │   │   ├── evaluate.py         # precision@m and ROC AUC
 │   │   ├── ae_detect.py        # ae_scores: PyTorch autoencoder reconstruction error (cpu or cuda)
-│   │   ├── real_data.py        # load_adbench: optdigits, musk, fraud (cached in data/real/)
-│   │   └── ica.py, metrics.py, validate.py   # empty placeholders (roadmap)
+│   │   └── real_data.py        # load_adbench: optdigits, musk, fraud (cached in data/real/)
 │   └── scripts/
 │       ├── plot_synth.py, plot_spectrum.py, plot_transition.py
 │       ├── finite_size.py, compare_noise_fix.py, plot_true_vs_est.py
 │       ├── sweep.py, sweep_modes.py, sweep_group.py, sweep_m_guess.py, sweep_ae.py
 │       ├── run_real.py, diagnose_group_real.py, check_group_isolated.py, run_auto_m.py   # real data
-│       └── make_csv.py, run_eval.py   # agent eval: with vs without the skill
-├── tests/                      # synth, svd_detect, svd_residual, group_detect, evaluate, ae_detect, real_data (+ empty test_validate)
+│       └── make_csv.py, run_eval.py, summarize_eval.py   # agent eval: with vs without the skill
+├── tests/                      # synth, svd_detect, svd_residual, group_detect, evaluate, ae_detect, real_data
 ├── notebooks/                  # colab_ae_gpu.ipynb: autoencoder CPU vs GPU timing on Colab
-├── .claude/skills/anomaly-detection/   # first Claude Code skill: SKILL.md + detect.py (SVD + norm on any CSV)
-├── skills/                     # anomaly-detect, validate-data, fastica: SKILL.md placeholders (roadmap)
-├── results/                    # CSV outputs of the sweeps
+├── .claude/skills/
+│   ├── anomaly-detection/      # the evaluated skill: SKILL.md + detect.py (SVD, norm, group on any CSV)
+│   └── validate-data/          # data checks before analysis (written, not yet evaluated)
+├── results/                    # CSV outputs of the sweeps, real-data runs and agent evals (eval_v1, eval_v2, eval_v2_repeat)
 ├── figures/                    # PNGs used in this README
 ├── requirements.txt
 └── pyproject.toml
 ```
 
-## 9. Roadmap (planned, not done yet)
+## 9. Roadmap
 
 The experiments above are the foundation. The aim is a small, stacked library of **Claude Code skills** for research data work, each one measured rather than assumed to help.
 
 **Before the end of December 2026**
-- [ ] **`anomaly-detection` skill**: wrap the SVD + MP detector and the norm baseline as a `SKILL.md`, with guidance on when each one applies (shared vs independent structure, what k = 0 means).
+- [x] **`anomaly-detection` skill**: wrap the SVD + MP detector and the norm baseline as a `SKILL.md`, with guidance on when each one applies (shared vs independent structure, what k = 0 means). Done, with the group detector added in v2; see [3.8](#38-agent-eval-claude-code-with-vs-without-the-skill).
 - [ ] **`validate-data` skill**: checks shapes, missing values, scale and basic assumptions before any detector runs. The other skills build on it.
-- [ ] **Agent evaluation**: give Claude Code the same planted-anomaly tasks with and without the skills, and measure precision@m / AUC and the error rate of its answers.
+- [x] **Agent evaluation**: give Claude Code the same planted-anomaly tasks with and without the skills, and measure precision@m / AUC and the error rate of its answers. Done for anomaly-detection; see [3.8](#38-agent-eval-claude-code-with-vs-without-the-skill).
 
 **Next (as time allows, otherwise summer 2027)**
-- [ ] **PyTorch autoencoder detector**: compare against SVD and the baseline in both modes. The open question from 3.2 is whether a nonlinear model closes the gap on independent anomalies.
+- [x] **PyTorch autoencoder detector**: compare against SVD and the baseline in both modes. The open question from 3.2 was whether a nonlinear model closes the gap on independent anomalies: it does not (it stays below norm), and on shared anomalies it inverts; see [3.7](#37-autoencoder).
 - [ ] **`fastica` skill**: FastICA from scratch for separating mixed sources, using the same validate-data skill.
 - [ ] **Realistic synthetic data**: synthetic Ethiopian mobile-money transactions with planted fraud patterns and a distribution drift scenario, to test the detectors on data that looks like a real use case.
 - [ ] More seeds, a Tracy–Widom margin on the MP edge, and more anomaly types (scaled rows, clusters, drift).
-- [ ] A CI workflow (`.github/workflows/tests.yml` is currently empty).
+- [ ] A CI workflow that runs the tests on every push (none yet).
 
 ## References
 
